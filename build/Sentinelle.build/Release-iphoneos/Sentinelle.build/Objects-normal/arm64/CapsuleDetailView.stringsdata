@@ -1,0 +1,64 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/TimeCapsule/View/TimeCapsule/CapsuleDetailView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Capsule",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 39
+        }
+      },
+      {
+        "comment": "",
+        "key": "Message du passé",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 61
+        }
+      },
+      {
+        "comment": "",
+        "key": "Capsule scellée",
+        "location": {
+          "startingColumn": 69,
+          "startingLine": 61
+        }
+      },
+      {
+        "comment": "",
+        "key": "CRÉÉE LE",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 71
+        }
+      },
+      {
+        "comment": "",
+        "key": "Refermer pour plus tard",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 94
+        }
+      },
+      {
+        "comment": "",
+        "key": "Patience...",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 113
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ce message a été écrit pour votre futur vous. Il ne pourra être révélé que le :",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 117
+        }
+      }
+    ]
+  },
+  "version": 1
+}

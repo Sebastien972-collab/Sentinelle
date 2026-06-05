@@ -1,0 +1,16 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/CustomViews/ImageView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Fermer",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 25
+        }
+      }
+    ]
+  },
+  "version": 1
+}

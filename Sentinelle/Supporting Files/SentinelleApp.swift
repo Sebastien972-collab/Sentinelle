@@ -10,6 +10,8 @@ import SwiftData
 
 @main
 struct SentinelleApp: App {
+    @State private var dependencies = AppDependencies()
+
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Journal.self,
@@ -27,6 +29,7 @@ struct SentinelleApp: App {
     var body: some Scene {
         WindowGroup {
             MainView()
+                .environment(dependencies)
         }
         .modelContainer(sharedModelContainer)
     }

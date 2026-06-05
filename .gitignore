@@ -1,0 +1,11 @@
+.DS_Store
+
+# Xcode user data
+**/xcuserdata/
+**/*.xcuserstate
+
+# Xcode workspace user settings
+**/*.xcworkspace/xcuserdata/
+
+# Accidental nested project artifact
+Sentinelle/Sentinelle.xcodeproj/

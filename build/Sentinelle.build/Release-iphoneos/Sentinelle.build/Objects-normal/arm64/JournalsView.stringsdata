@@ -1,0 +1,96 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Mon Journal",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rechercher dans mes pensées...",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 69
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld %@",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 94
+        }
+      },
+      {
+        "comment": "",
+        "key": "Préférences",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 115
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tendances",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 107
+        }
+      },
+      {
+        "comment": "",
+        "key": "Capsules",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 110
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apparence",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 117
+        }
+      },
+      {
+        "comment": "",
+        "key": "Notifications",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 120
+        }
+      },
+      {
+        "comment": "",
+        "key": "Confidentialité",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 127
+        }
+      },
+      {
+        "comment": "",
+        "key": "À propos",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 130
+        }
+      },
+      {
+        "comment": "",
+        "key": "Appuyez sur le bouton '+' pour commencer votre premier journal.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 146
+        }
+      }
+    ]
+  },
+  "version": 1
+}

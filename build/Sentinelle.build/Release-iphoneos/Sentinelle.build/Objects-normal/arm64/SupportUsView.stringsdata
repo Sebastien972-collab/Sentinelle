@@ -1,0 +1,40 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/SettingsViews/SupportUsView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Nous soutenir",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 15
+        }
+      },
+      {
+        "comment": "",
+        "key": "Aidez-nous à continuer de développer Sentinelle et à offrir des outils pour le bien-être mental. Voici comment vous pouvez nous soutenir :",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 21
+        }
+      },
+      {
+        "comment": "",
+        "key": "Partagez Noctis avec vos proches",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tester les fonctionnalitées de Noctis avant tout le monde.",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 46
+        }
+      }
+    ]
+  },
+  "version": 1
+}

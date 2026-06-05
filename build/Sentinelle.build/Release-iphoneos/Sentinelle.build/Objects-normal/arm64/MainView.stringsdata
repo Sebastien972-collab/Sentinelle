@@ -1,0 +1,40 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/MainView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Veuillez déverrouiller l'application",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 23
+        }
+      },
+      {
+        "comment": "",
+        "key": "Déverrouiller avec Face ID",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 27
+        }
+      },
+      {
+        "comment": "",
+        "key": "Erreur d'authentification",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 40
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 174,
+          "startingLine": 40
+        }
+      }
+    ]
+  },
+  "version": 1
+}

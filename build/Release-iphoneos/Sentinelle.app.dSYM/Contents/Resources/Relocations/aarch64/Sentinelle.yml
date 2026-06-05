@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Release-iphoneos/Sentinelle.app/Sentinelle'
+relocations:     []
+...

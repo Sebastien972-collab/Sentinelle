@@ -1,0 +1,48 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/PrivacyPolicyView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Confidentialité",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "Votre vie privée avant tout",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dernière mise à jour : 21 Novembre 2024",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 79
+        }
+      },
+      {
+        "comment": "",
+        "key": "Des questions ?",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 133
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sébastien DAGUIN Group s'engage à protéger votre jardin secret numérique. Contactez-nous pour toute précision.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 137
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,72 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/SettingsViews/NotificationSettingsView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Réglages",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 111
+        }
+      },
+      {
+        "comment": "",
+        "key": "Notifications",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 42
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rappel quotidien",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 58
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tester la notification",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 73
+        }
+      },
+      {
+        "comment": "",
+        "key": "Améliore la sensation tactile lors de l'utilisation des boutons et des menus.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 100
+        }
+      },
+      {
+        "comment": "",
+        "key": "Retour haptique",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 92
+        }
+      },
+      {
+        "comment": "",
+        "key": "Notifications",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 130
+        }
+      },
+      {
+        "comment": "",
+        "key": "Configurez comment Sentinelle doit vous accompagner dans votre routine.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 134
+        }
+      }
+    ]
+  },
+  "version": 1
+}

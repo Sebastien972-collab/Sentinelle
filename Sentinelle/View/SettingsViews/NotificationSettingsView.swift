@@ -8,12 +8,10 @@
 import SwiftUI
 
 struct NotificationSettingsView: View {
-    // MARK: - Properties
+    @Environment(AppDependencies.self) private var dependencies
     @AppStorage(NotificationManager.notificationKey) private var isNotificationsEnabled: Bool = false
     @AppStorage(NotificationManager.dailyNotificationKey) private var dailyReminder: Bool = false
     @AppStorage(NotificationManager.impactFeedbackKey) private var impactFeedBack: Bool = false
-    
-    @StateObject private var notificationManager: NotificationManager = NotificationManager()
     
     // Couleur adaptative liquide pour remplacer le flou
     private var cardColor: Color {
@@ -21,6 +19,8 @@ struct NotificationSettingsView: View {
     }
 
     var body: some View {
+        let notificationManager = dependencies.notificationManager
+
         ZStack {
             // Fond immersif
             SunsetGradientView()
@@ -46,7 +46,9 @@ struct NotificationSettingsView: View {
                             .padding(.horizontal, 20)
                             .onChange(of: isNotificationsEnabled) { _, newValue in
                                 if newValue {
-                                    notificationManager.requestAuthorization()
+                                    Task {
+                                        await notificationManager.requestAuthorization()
+                                    }
                                 }
                             }
                             
@@ -64,6 +66,8 @@ struct NotificationSettingsView: View {
                                 .onChange(of: dailyReminder) { _, newValue in
                                     if newValue {
                                         notificationManager.scheduleDailyNotification()
+                                    } else {
+                                        notificationManager.cancelDailyNotification()
                                     }
                                 }
                                 
@@ -110,6 +114,14 @@ struct NotificationSettingsView: View {
         }
         .navigationTitle("Réglages")
         .navigationBarTitleDisplayMode(.inline)
+        .alert("Erreur", isPresented: Binding(
+            get: { notificationManager.showError },
+            set: { notificationManager.showError = $0 }
+        )) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(notificationManager.errorLocalizedDescription)
+        }
     }
 
     // MARK: - Subviews
@@ -155,4 +167,5 @@ struct NotificationSettingsView: View {
     NavigationStack {
         NotificationSettingsView()
     }
+    .environment(AppDependencies())
 }

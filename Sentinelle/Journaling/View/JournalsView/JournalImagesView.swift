@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct JournalImagesView: View {
-    @State var journal: Journal
+    let journal: Journal
     var body: some View {
         HStack {
             // Affiche les images
@@ -18,7 +18,6 @@ struct JournalImagesView: View {
                 // Une seule image : pleine largeur
                 NavigationLink {
                     ImageDetailView(journal: journal)
-                        .padding()
                 } label: {
                     Image(uiImage: uiImage)
                         .resizable()
@@ -39,14 +38,14 @@ struct JournalImagesView: View {
                             if let uiImage = UIImage(data: journal.imageData[index]) {
                                 NavigationLink {
                                     ImageDetailView(journal: journal, currentIndex: index)
-                                        .padding()
                                 } label: {
                                     Image(uiImage: uiImage)
                                         .resizable()
                                         .scaledToFill()
                                         .frame(height: 300)
                                         .clipShape(RoundedRectangle(cornerRadius: 10))
-                                }
+                                    }
+                                .buttonStyle(.plain)
 
                             }
                         }

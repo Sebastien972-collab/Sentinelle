@@ -9,16 +9,14 @@ import SwiftUI
 
 struct JournalRow: View {
     var journal: Journal
-    @Environment(\.modelContext) private var modelContext
+    @Environment(AppDependencies.self) private var dependencies
     @Environment(\.colorScheme) private var colorScheme
-    @State private var isEditing: Bool = false
     @State private var isExpanded: Bool = false
-    @ObservedObject var journalManager: JournalManager
-    @StateObject var manager: AppearanceManager = .shared
+    let onEdit: () -> Void
+    let onDelete: (Journal) -> Void
 
     var body: some View {
         VStack(spacing: 0) {
-            // Media en haut (sans bordures pour un look immersif)
             JournalImagesView(journal: journal)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .padding(8)
@@ -50,9 +48,8 @@ struct JournalRow: View {
                     
                     Spacer()
                     
-                    // Menu discret
                     Menu {
-                        Button("Modifier", systemImage: "pencil") { isEditing.toggle() }
+                        Button("Modifier", systemImage: "pencil") { onEdit() }
                         Button("Supprimer", systemImage: "trash", role: .destructive) {
                             deleteAction()
                         }
@@ -60,14 +57,14 @@ struct JournalRow: View {
                         Image(systemName: "ellipsis")
                             .font(.body)
                             .fontWeight(.bold)
-                            .foregroundStyle(manager.currentAccentColor)
+                            .foregroundStyle(dependencies.appearanceManager.currentAccentColor)
                             .padding(8)
                     }
                 }
             }
             .padding([.horizontal, .bottom], 16)
         }
-        .background(.ultraThinMaterial) // Look Liquid Glass
+        .background(.ultraThinMaterial)
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
@@ -79,14 +76,11 @@ struct JournalRow: View {
                 isExpanded.toggle()
             }
         }
-        .navigationDestination(isPresented: $isEditing) {
-            JournalEditorView(journalManager: journalManager, journal: journal)
-        }
     }
 
     private func deleteAction() {
         withAnimation {
-            journalManager.deleteJournal(journal, modelContext: modelContext)
+            onDelete(journal)
         }
     }
 }
@@ -95,10 +89,11 @@ struct JournalRow: View {
     NavigationStack {
         ZStack {
             SunsetGradientView()
-            JournalRow(journal: .preview1, journalManager: JournalManager())
+            JournalRow(journal: .preview1, onEdit: {}, onDelete: { _ in })
                 .frame(maxHeight: 400)
                 .padding()
             
         }
     }
+    .environment(AppDependencies())
 }

@@ -13,45 +13,61 @@ import JournalingSuggestions
 #endif
 
 struct NoteEditorView: View {
-    @FocusState private var isInputActive: Bool
+    @Environment(AppDependencies.self) private var dependencies
     @Environment(\.modelContext) private var modelContext
-    @ObservedObject var journalManager: JournalManager
     @Environment(\.dismiss) private var dismiss
-    @State private var mood: Mood = .init(type: .neutral)
     @State private var selectedItems = [PhotosPickerItem]()
-    @State private var selectedImagesData = [Data]()
     @State private var moodViewIsPresented: Bool = false
+    @State private var rephraseSheetEntry: JournalEntrySnapshot?
     @FocusState private var focusedField: Field?
+
     enum Field {
         case title, text
     }
+
+    private var canRephrase: Bool {
+        let prefs = dependencies.wellbeingAssistantService.preferences
+        let hasText = !dependencies.journalManager.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        return prefs.isEnabled && prefs.enableRephrasing && hasText
+    }
+
+    private func currentDraftSnapshot() -> JournalEntrySnapshot {
+        let draft = dependencies.journalManager.draft
+        return JournalEntrySnapshot(
+            id: UUID().uuidString,
+            date: draft.date,
+            title: draft.title,
+            text: draft.text,
+            moodType: draft.dailyMood
+        )
+    }
     
     var body: some View {
+        @Bindable var journalManager = dependencies.journalManager
+
         NavigationStack {
             VStack(spacing: 0) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 15) {
-                        TextField("Titre", text: $journalManager.journal.title)
+                        TextField("Titre", text: $journalManager.draft.title)
                             .font(.system(size: 24, weight: .bold))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.primary)
                             .focused($focusedField, equals: .title)
-                        if !selectedImagesData.isEmpty {
+                        if !journalManager.draft.imageData.isEmpty {
                             ScrollView(.horizontal, showsIndicators: false) {
                                 layoutPhotos()
                             }
                             .frame(height: 110)
                         }
                         
-                        // --- CHAMP TEXTE (COMPORTEMENT TEXTEDITOR) ---
-                        TextField("Commencer à écrire...", text: $journalManager.journal.text, axis: .vertical)
-                            .foregroundColor(.white)
+                        TextField("Commencer à écrire...", text: $journalManager.draft.text, axis: .vertical)
+                            .foregroundStyle(.primary)
                             .focused($focusedField, equals: .text)
-                            .lineLimit(5...) // Hauteur minimale de 5 lignes
+                            .lineLimit(5...)
                     }
                     .padding()
                 }
                 
-                // Barre d'outils flottante personnalisée
                 customToolbar
             }
             .background(Color(uiColor: .systemBackground).edgesIgnoringSafeArea(.all))
@@ -59,16 +75,17 @@ struct NoteEditorView: View {
                 ToolbarItemGroup(placement: .navigationBarTrailing) {
                     HStack(spacing: 20) {
                         Button(action: {
-                            journalManager.journal.dailyMood = mood.type.rawValue
-                            journalManager.updateJournals(modelContext: modelContext)
+                            journalManager.closeEditor()
                             dismiss()
                         }) {
                             Image(systemName: "arrow.uturn.backward")
                         }
                         
                         Button(action: {
-                            journalManager.addToJournal(modelContext: modelContext)
-                            dismiss()
+                            journalManager.saveDraft(modelContext: modelContext)
+                            if !journalManager.showError {
+                                dismiss()
+                            }
                         }) {
                             Image(systemName: "checkmark.circle.fill")
                                 .symbolRenderingMode(.palette)
@@ -81,20 +98,25 @@ struct NoteEditorView: View {
             }
             .transition(.opacity.combined(with: .move(edge: .bottom)))
             .toolbarRole(.editor)
+            .alert("Erreur", isPresented: $journalManager.showError) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text(journalManager.error.localizedDescription)
+            }
         }
-        
     }
-    
-    // --- SOUS-VUES ---
-    
+
     private var customToolbar: some View {
-        HStack(spacing: 25) {
+        @Bindable var journalManager = dependencies.journalManager
+
+        return HStack(spacing: 25) {
             Group {
 #if canImport(JournalingSuggestions)
                 JournalingSuggestionsPicker {
                     Image(systemName: "sparkles")
                 } onCompletion: { suggestion in
-                    self.journalManager.journal = await Journal.convertSuggestionToJournal(suggestion)
+                    let suggestionJournal = await Journal.convertSuggestionToJournal(suggestion)
+                    journalManager.draft = JournalDraft(journal: suggestionJournal)
                 }
 #endif
                 PhotosPicker(selection: $selectedItems,
@@ -102,21 +124,24 @@ struct NoteEditorView: View {
                              matching: .images) {
                     Image(systemName: "photo")
                 }
-                             .onChange(of: selectedItems) {
-                                 loadSelectedItems()
-                             }
-                
-                //                Button(action: {}) { Image(systemName: "camera") }
-                //                Button(action: {}) { Image(systemName: "waveform") }
-                //                Button(action: {}) {
-                //                    Image(systemName: "paperplane.fill").rotationEffect(.degrees(45))
-                //                }
+                .onChange(of: selectedItems) { _, _ in
+                    loadSelectedItems()
+                }
+
                 Button {
                     moodViewIsPresented.toggle()
                 } label: {
-                    Text(mood.icon)
+                    Text(Mood(type: journalManager.draft.dailyMood).icon)
                 }
-                
+
+                if canRephrase {
+                    Button {
+                        rephraseSheetEntry = currentDraftSnapshot()
+                    } label: {
+                        Image(systemName: "wand.and.stars")
+                    }
+                    .accessibilityLabel("Reformuler en plus doux")
+                }
             }
             .font(.system(size: 20))
             .foregroundColor(.primary)
@@ -130,16 +155,27 @@ struct NoteEditorView: View {
         )
         .padding(.bottom, 10)
         .sheet(isPresented: $moodViewIsPresented) {
-            MoodSelector(mood: $mood)
+            MoodSelector(mood: Binding(
+                get: { Mood(type: dependencies.journalManager.draft.dailyMood) },
+                set: { newMood in
+                    dependencies.journalManager.draft.dailyMood = newMood.type
+                }
+            ))
                 .presentationDragIndicator(.hidden)
                 .presentationDetents([.fraction(0.3)])
+        }
+        .sheet(item: $rephraseSheetEntry) { snapshot in
+            EntryRephraseSheet(entry: snapshot) { newText in
+                dependencies.journalManager.draft.text = newText
+            }
+            .environment(dependencies)
         }
     }
     
     @ViewBuilder
     private func layoutPhotos() -> some View {
         HStack(spacing: 12) {
-            ForEach(selectedImagesData, id: \.self) { data in
+            ForEach(dependencies.journalManager.draft.imageData, id: \.self) { data in
                 if let uiImage = UIImage(data: data) {
                     ZStack(alignment: .topTrailing) {
                         Image(uiImage: uiImage)
@@ -148,7 +184,6 @@ struct NoteEditorView: View {
                             .frame(width: 100, height: 100)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                         
-                        // Bouton pour supprimer une photo
                         Button(action: { removePhoto(data: data) }) {
                             Image(systemName: "xmark.circle.fill")
                                 .foregroundStyle(.white, .black.opacity(0.7))
@@ -159,12 +194,9 @@ struct NoteEditorView: View {
             }
         }
     }
-    
-    // --- LOGIQUE ---
-    
+
     private func loadSelectedItems() {
         Task {
-            // Pour cet exemple, on recrée la liste, mais on pourrait aussi ajouter les nouvelles
             var newImages = [Data]()
             for item in selectedItems {
                 if let data = try? await item.loadTransferable(type: Data.self) {
@@ -172,15 +204,14 @@ struct NoteEditorView: View {
                 }
             }
             await MainActor.run {
-                self.selectedImagesData = newImages
+                dependencies.journalManager.draft.imageData = newImages
             }
         }
     }
     
     private func removePhoto(data: Data) {
-        if let index = selectedImagesData.firstIndex(of: data) {
-            selectedImagesData.remove(at: index)
-            // On retire aussi de selectedItems pour garder la synchro avec le Picker
+        if let index = dependencies.journalManager.draft.imageData.firstIndex(of: data) {
+            dependencies.journalManager.draft.imageData.remove(at: index)
             if index < selectedItems.count {
                 selectedItems.remove(at: index)
             }
@@ -189,5 +220,6 @@ struct NoteEditorView: View {
 }
 
 #Preview {
-    NoteEditorView(journalManager: .init())
+    NoteEditorView()
+        .environment(AppDependencies())
 }

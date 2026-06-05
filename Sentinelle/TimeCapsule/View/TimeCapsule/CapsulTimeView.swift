@@ -8,13 +8,13 @@
 import SwiftUI
 
 struct CapsulTimeView: View {
+    @Environment(AppDependencies.self) private var dependencies
     @State private var message: String = ""
     @State private var selectedDate = Date()
     @State private var isMessageSaved = false
     @FocusState private var isFocused: Bool
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
-    @StateObject private var capsuleTimeManager = TimeCapsuleManager.shared
     
     var body: some View {
         NavigationStack {
@@ -128,7 +128,7 @@ struct CapsulTimeView: View {
             withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) {
                 UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
                 isMessageSaved = true
-                capsuleTimeManager.addCapsule(message: message, openDate: selectedDate, modelContext: modelContext)
+                dependencies.timeCapsuleManager.addCapsule(message: message, openDate: selectedDate, modelContext: modelContext)
             }
             
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {

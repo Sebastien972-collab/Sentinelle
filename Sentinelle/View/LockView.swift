@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct LockView: View {
-    @ObservedObject var authentication: LocalAuthenticationManager
+    let authentication: LocalAuthenticationManager
     @State private var animateIcon: Bool = false
     
     // Couleur adaptative liquide
@@ -18,6 +18,8 @@ struct LockView: View {
     }
 
     var body: some View {
+        @Bindable var authentication = authentication
+
         ZStack {
             // Fond immersif (Sunset Gradient)
             SunsetGradientView()
@@ -44,7 +46,7 @@ struct LockView: View {
                             .font(.system(.title, design: .serif, weight: .bold))
                             .foregroundStyle(.white)
                         
-                        Text("Veuillez déverrouiller pour accéder à vos journaux.")
+                        Text(authentication.shouldShowPasscodeEntry ? "Entrez votre code pour accéder à vos journaux." : "Veuillez déverrouiller pour accéder à vos journaux.")
                             .font(.subheadline)
                             .foregroundStyle(.white.opacity(0.7))
                             .multilineTextAlignment(.center)
@@ -54,29 +56,74 @@ struct LockView: View {
                 
                 Spacer()
                 
-                // BOUTON D'ACTION
-                Button {
-                    withAnimation {
-                        animateIcon.toggle()
-                        authentication.authenticate()
+                if authentication.shouldShowPasscodeEntry {
+                    VStack(spacing: 18) {
+                        PasscodePadView(
+                            passcodeLength: authentication.passcodeLength,
+                            enteredDigits: authentication.enteredPasscode.count,
+                            onDigit: authentication.appendPasscodeDigit(_:),
+                            onDelete: authentication.removeLastPasscodeDigit
+                        )
+                        .padding(.horizontal, 24)
+
+                        if authentication.isAuthEnabled {
+                            Button {
+                                withAnimation {
+                                    animateIcon.toggle()
+                                    authentication.authenticate()
+                                }
+                            } label: {
+                                Text("Réessayer avec Face ID / Touch ID")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 20)
+                                    .padding(.vertical, 12)
+                                    .background(.white.opacity(0.12))
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: "faceid")
-                            .font(.title2)
-                        Text("Déverrouiller")
-                            .fontWeight(.bold)
+                } else {
+                    // BOUTON D'ACTION
+                    Button {
+                        withAnimation {
+                            animateIcon.toggle()
+                            authentication.authenticate()
+                        }
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "faceid")
+                                .font(.title2)
+                            Text(authentication.isAuthenticating ? "Déverrouillage..." : "Déverrouiller")
+                                .fontWeight(.bold)
+                        }
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 18)
+                        .background(
+                            LinearGradient(colors: [.blue, .blue.opacity(0.7)], startPoint: .top, endPoint: .bottom)
+                        )
+                        .clipShape(Capsule())
+                        .shadow(color: .black.opacity(0.15), radius: 10, x: 0, y: 5)
                     }
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 18)
-                    .background(
-                        LinearGradient(colors: [.blue, .blue.opacity(0.7)], startPoint: .top, endPoint: .bottom)
-                    )
-                    .clipShape(Capsule())
-                    .shadow(color: .black.opacity(0.15), radius: 10, x: 0, y: 5)
+                    .disabled(authentication.isAuthenticating)
+                    .padding(.horizontal, 40)
+
+                    if authentication.isPasscodeEnabled {
+                        Button {
+                            authentication.resetEnteredPasscode()
+                            withAnimation {
+                                authentication.isShowingPasscodePad = true
+                            }
+                        } label: {
+                            Text("Utiliser le code numérique")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.white.opacity(0.92))
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
-                .padding(.horizontal, 40)
                 
                 // PETITE NOTE DE CONFIDENTIALITÉ
                 Label("Vos données sont cryptées localement", systemImage: "checkmark.shield.fill")
@@ -85,9 +132,9 @@ struct LockView: View {
                     .padding(.bottom, 20)
             }
         }
-        .onAppear {
-            // Déclenchement automatique de l'auth à l'arrivée
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+        .task {
+            if authentication.authenticationState == .loggedOut && !authentication.shouldShowPasscodeEntry {
+                try? await Task.sleep(for: .milliseconds(350))
                 authentication.authenticate()
             }
         }
@@ -96,7 +143,11 @@ struct LockView: View {
                 title: Text("Authentification"),
                 message: Text(authentication.error?.localizedDescription ?? "Échec de la reconnaissance."),
                 dismissButton: .default(Text("Réessayer")) {
-                    authentication.authenticate()
+                    if authentication.shouldShowPasscodeEntry {
+                        authentication.resetEnteredPasscode()
+                    } else {
+                        authentication.authenticate()
+                    }
                 }
             )
         }

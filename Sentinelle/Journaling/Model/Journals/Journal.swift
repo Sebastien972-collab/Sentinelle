@@ -108,33 +108,3 @@ class Journal: Identifiable {
     
     
 }
-extension Array where Element == Journal {
-    func moodFrequency() -> [(String, Int)] {
-        var frequency: [String: Int] = [:]
-        for journal in self {
-            frequency[journal.dailyMood, default: 0] += 1
-        }
-        return frequency.sorted(by: { $0.value > $1.value })
-    }
-    
-    func entriesPerMonth() -> [(String, Int)] {
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "MMMM yyyy"
-        
-        var monthlyEntries: [String: Int] = [:]
-        for journal in self {
-            let month = dateFormatter.string(from: journal.date)
-            monthlyEntries[month, default: 0] += 1
-        }
-        return monthlyEntries.sorted(by: { $0.key < $1.key })
-    }
-    
-    func wordsPerDay() -> [(Date, Int)] {
-        var wordCounts: [Date: Int] = [:]
-        for journal in self {
-            let day = Calendar.current.startOfDay(for: journal.date)
-            wordCounts[day, default: 0] += journal.wordCount()
-        }
-        return wordCounts.sorted(by: { $0.key < $1.key })
-    }
-}

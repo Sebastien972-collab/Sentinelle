@@ -12,7 +12,12 @@
 
 /* Begin PBXFileReference section */
 		63D20FA72CD6D32800BAA3B1 /* Sentinelle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sentinelle.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CF3179752FD2BF2D003B0CB9 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 		CF4A519E2F313BC4003BB358 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		CF8C5B192F6DBA6C0045AF26 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
+		CF8E737B2FD2DE9F005CD2C4 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
+		CFB203142F579EAF004906A0 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
+		CFEEAEF42FC72A1600BFC361 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -61,6 +66,31 @@
 			children = (
 				63D20FA72CD6D32800BAA3B1 /* Sentinelle.app */,
 			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CF3179762FD2BF2D003B0CB9 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CF8C5B1A2F6DBA6C0045AF26 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CF8E737C2FD2DE9F005CD2C4 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CFB203152F579EAF004906A0 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CFEEAEF52FC72A1600BFC361 /* Products */ = {
+			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
 		};
@@ -116,6 +146,28 @@
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 63D20FA82CD6D32800BAA3B1 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = CF8E737C2FD2DE9F005CD2C4 /* Products */;
+					ProjectRef = CF8E737B2FD2DE9F005CD2C4 /* Sentinelle.xcodeproj */;
+				},
+				{
+					ProductGroup = CFEEAEF52FC72A1600BFC361 /* Products */;
+					ProjectRef = CFEEAEF42FC72A1600BFC361 /* Sentinelle.xcodeproj */;
+				},
+				{
+					ProductGroup = CFB203152F579EAF004906A0 /* Products */;
+					ProjectRef = CFB203142F579EAF004906A0 /* Sentinelle.xcodeproj */;
+				},
+				{
+					ProductGroup = CF3179762FD2BF2D003B0CB9 /* Products */;
+					ProjectRef = CF3179752FD2BF2D003B0CB9 /* Sentinelle.xcodeproj */;
+				},
+				{
+					ProductGroup = CF8C5B1A2F6DBA6C0045AF26 /* Products */;
+					ProjectRef = CF8C5B192F6DBA6C0045AF26 /* Sentinelle.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				63D20FA62CD6D32800BAA3B1 /* Sentinelle */,
@@ -155,6 +207,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_ASSET_PATHS = "\"Sentinelle/Preview Content\"";
+				DEVELOPMENT_TEAM = P9TXP3LGTK;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -178,7 +231,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -196,6 +249,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_ASSET_PATHS = "\"Sentinelle/Preview Content\"";
+				DEVELOPMENT_TEAM = P9TXP3LGTK;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -219,7 +273,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;

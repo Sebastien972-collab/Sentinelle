@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>colors</key>
+	<array>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACColorNameSilver</string>
+			<key>relativePath</key>
+			<string>./Colors/Silver.colorset</string>
+			<key>swiftSymbol</key>
+			<string>silver</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACColorNameCustomBackground</string>
+			<key>relativePath</key>
+			<string>./Colors/customBackground.colorset</string>
+			<key>swiftSymbol</key>
+			<string>customBackground</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACColorNameCustomBlue</string>
+			<key>relativePath</key>
+			<string>./Colors/customBlue.colorset</string>
+			<key>swiftSymbol</key>
+			<string>customBlue</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACColorNameCustomWhite</string>
+			<key>relativePath</key>
+			<string>./Colors/customWhite.colorset</string>
+			<key>swiftSymbol</key>
+			<string>customWhite</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACColorNameGold</string>
+			<key>relativePath</key>
+			<string>./Colors/gold.colorset</string>
+			<key>swiftSymbol</key>
+			<string>gold</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACColorNameLightGold</string>
+			<key>relativePath</key>
+			<string>./Colors/lightGold.colorset</string>
+			<key>swiftSymbol</key>
+			<string>lightGold</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACColorNameMetallicGold</string>
+			<key>relativePath</key>
+			<string>./Colors/metallicGold.colorset</string>
+			<key>swiftSymbol</key>
+			<string>metallicGold</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACColorNameSuggestionPurple</string>
+			<key>relativePath</key>
+			<string>./Colors/suggestionPurple.colorset</string>
+			<key>swiftSymbol</key>
+			<string>suggestionPurple</string>
+		</dict>
+	</array>
+	<key>images</key>
+	<array>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameNoir</string>
+			<key>relativePath</key>
+			<string>./Noir.imageset</string>
+			<key>swiftSymbol</key>
+			<string>noir</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameKh3</string>
+			<key>relativePath</key>
+			<string>./kh3.imageset</string>
+			<key>swiftSymbol</key>
+			<string>kh3</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameLogoApp</string>
+			<key>relativePath</key>
+			<string>./logoApp.imageset</string>
+			<key>swiftSymbol</key>
+			<string>logoApp</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameMonLogo</string>
+			<key>relativePath</key>
+			<string>./monLogo.imageset</string>
+			<key>swiftSymbol</key>
+			<string>monLogo</string>
+		</dict>
+	</array>
+	<key>symbols</key>
+	<array/>
+</dict>
+</plist>

@@ -9,16 +9,13 @@ import SwiftUI
 import SwiftData
 
 struct JournalsView: View {
-    // MARK: - Properties
-    @StateObject private var journalManager: JournalManager = JournalManager()
+    @Environment(AppDependencies.self) private var dependencies
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Journal.date, order: .reverse) private var journals: [Journal]
     @Namespace private var animationNamespace
-    
+
     @State private var searchText: String = ""
-    @StateObject private var themeManager = AppearanceManager.shared
-    
-    // Logique de recherche optimisée
+
     var searchResult: [Journal] {
         if searchText.isEmpty {
             return journals
@@ -34,9 +31,10 @@ struct JournalsView: View {
 
     // MARK: - Body
     var body: some View {
+        @Bindable var journalManager = dependencies.journalManager
+
         NavigationStack {
             ZStack(alignment: .bottomTrailing) {
-                // Fond immersif Liquid Glass
                 SunsetGradientView()
                     .ignoresSafeArea()
 
@@ -47,7 +45,13 @@ struct JournalsView: View {
                         LazyVStack(spacing: 18) {
                             headerInfoView
                             ForEach(searchResult) { journal in
-                                JournalRow(journal: journal, journalManager: journalManager)
+                                JournalRow(
+                                    journal: journal,
+                                    onEdit: { journalManager.startEditing(journal) },
+                                    onDelete: { journalToDelete in
+                                        journalManager.deleteJournal(journalToDelete, modelContext: modelContext)
+                                    }
+                                )
                             }
                         }
                         .padding(.horizontal)
@@ -56,7 +60,6 @@ struct JournalsView: View {
                     }
                 }
                 
-                // Bouton Plus Flottant (Zone de confort du pouce)
                 plusButtonOverlay
                     .padding(.trailing, 20)
                     .padding(.bottom, 20)
@@ -79,12 +82,14 @@ struct JournalsView: View {
     // MARK: - Subviews
     
     private var plusButtonOverlay: some View {
-        PlusButtonView {
-            journalManager.managerIsPresented.toggle()
+        @Bindable var journalManager = dependencies.journalManager
+
+        return PlusButtonView {
+            journalManager.startCreating()
         }
         .matchedGeometryEffect(id: "plusButton", in: animationNamespace)
-        .navigationDestination(isPresented: $journalManager.managerIsPresented) {
-            NoteEditorView(journalManager: journalManager)
+        .navigationDestination(isPresented: $journalManager.isEditorPresented) {
+            NoteEditorView()
                 .navigationTransition(.zoom(sourceID: "plusButton", in: animationNamespace))
         }
     }
@@ -103,7 +108,7 @@ struct JournalsView: View {
         Menu {
             // SECTION 1 : Valeur ajoutée et contenu
             Section {
-                NavigationLink(destination: StatisticsView(journals: journals)) {
+                NavigationLink(destination: TrendsView()) {
                     Label("Tendances", systemImage: "chart.bar.fill")
                 }
                 NavigationLink(destination: CapsuleListView()) {
@@ -113,6 +118,9 @@ struct JournalsView: View {
             
             // SECTION 2 : Personnalisation et confort
             Section("Préférences") {
+                NavigationLink(destination: WellbeingAssistantSettingsView()) {
+                    Label("Assistant", systemImage: "sparkles")
+                }
                 NavigationLink(destination: AppearanceSettingsView()) {
                     Label("Apparence", systemImage: "paintbrush.fill")
                 }
@@ -134,7 +142,7 @@ struct JournalsView: View {
             Image(systemName: "ellipsis.circle")
                 .symbolRenderingMode(.hierarchical)
                 .font(.title2)
-                .foregroundStyle(themeManager.currentTitleColor)
+                .foregroundStyle(dependencies.appearanceManager.currentTitleColor)
         }
     }
 
@@ -155,5 +163,5 @@ struct JournalsView: View {
 
 #Preview {
     JournalsView()
-        .environmentObject(TimeCapsuleManager.shared)
+        .environment(AppDependencies())
 }

@@ -1,0 +1,32 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/CustomViews/CapsuleTimeButton.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Ouvrir la Capsule Temporelle",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 24
+        }
+      },
+      {
+        "comment": "",
+        "key": "Qu'est ce que c'est ?",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 42
+        }
+      },
+      {
+        "comment": "",
+        "key": "La capsule temporelle est un espace unique où vous pouvez écrire un message pour votre futur vous. Partagez vos pensées, vos rêves ou même vos défis du moment, et fixez une date pour rouvrir cette capsule. À la date choisie, vous recevrez votre message, comme une lettre venue du passé. ",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 50
+        }
+      }
+    ]
+  },
+  "version": 1
+}

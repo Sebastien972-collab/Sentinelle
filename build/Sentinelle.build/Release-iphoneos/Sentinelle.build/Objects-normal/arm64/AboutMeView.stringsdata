@@ -1,0 +1,56 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/SettingsViews/AboutMeView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "À propos",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 108
+        }
+      },
+      {
+        "comment": "",
+        "key": "Version 1.0 • Fait avec ❤️",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 100
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sébastien",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 40
+        }
+      },
+      {
+        "comment": "",
+        "key": "Développeur iOS & Créateur de Sentinelle",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 44
+        }
+      },
+      {
+        "comment": "",
+        "key": "Soutenir le projet",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 72
+        }
+      },
+      {
+        "comment": "",
+        "key": "Visiter mon portfolio",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 86
+        }
+      }
+    ]
+  },
+  "version": 1
+}

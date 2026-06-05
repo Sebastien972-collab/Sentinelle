@@ -15,17 +15,14 @@ struct CapsuleListView: View {
         case open = "Ouvertes"
     }
     
-    @EnvironmentObject var capsuleManager: TimeCapsuleManager
-    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \TimeCapsule.openDate, order: .reverse) private var capsules: [TimeCapsule]
     @State private var selection: Selection = .all
     
-    // Filtrage optimisé
     var capsuleFilter: [TimeCapsule] {
-        let sorted = capsuleManager.capsules.sorted { $0.openDate > $1.openDate }
         switch selection {
-        case .all: return sorted
-        case .open: return sorted.filter { $0.isOpened }
-        case .closed: return sorted.filter { !$0.isOpened }
+        case .all: return capsules
+        case .open: return capsules.filter { $0.isOpened }
+        case .closed: return capsules.filter { !$0.isOpened }
         }
     }
     
@@ -42,7 +39,7 @@ struct CapsuleListView: View {
                 .padding()
                 .background(.ultraThinMaterial)
                 
-                if capsuleManager.capsules.isEmpty {
+                if capsules.isEmpty {
                     emptyStateView
                 } else {
                     ScrollView(showsIndicators: false) {
@@ -69,9 +66,6 @@ struct CapsuleListView: View {
                         .symbolRenderingMode(.hierarchical)
                 }
             }
-        }
-        .onAppear {
-            capsuleManager.fetchCapsules(modelContext)
         }
     }
     
@@ -147,5 +141,5 @@ struct CapsuleCard: View {
 }
 #Preview {
     CapsuleListView()
-        .environmentObject(TimeCapsuleManager.shared)
+        .environment(AppDependencies())
 }

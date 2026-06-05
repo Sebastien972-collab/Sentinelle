@@ -1,0 +1,16 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView/JournalsManagerSheetView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Annuler",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 58
+        }
+      }
+    ]
+  },
+  "version": 1
+}

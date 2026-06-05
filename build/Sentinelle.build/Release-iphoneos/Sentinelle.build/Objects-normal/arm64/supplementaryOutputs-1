@@ -1,0 +1,12 @@
+{
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/Model/Journals/Journal.swift" : {
+    "abi-baseline-json" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle.abi.json",
+    "const-values" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-primary.swiftconstvalues",
+    "dependencies" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-primary.d",
+    "diagnostics" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-primary.dia",
+    "objc-header" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-Swift.h",
+    "swiftdoc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle.swiftdoc",
+    "swiftmodule" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle.swiftmodule",
+    "swiftsourceinfo" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle.swiftsourceinfo"
+  }
+}

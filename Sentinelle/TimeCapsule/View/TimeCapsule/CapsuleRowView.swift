@@ -49,6 +49,5 @@ struct CapsuleRowView: View {
 #Preview {
     Form {
         CapsuleRowView(capsule: TimeCapsule(message: "Sebby est le meilleur", openDate: .now))
-            .environmentObject(TimeCapsuleManager.shared)
     }
 }

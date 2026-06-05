@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct CapsuleDetailView: View {
-    @StateObject var capsuleManager: TimeCapsuleManager = .shared
     @Bindable var capsule: TimeCapsule
     @Environment(\.dismiss) var dismiss
 

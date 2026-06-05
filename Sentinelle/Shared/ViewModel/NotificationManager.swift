@@ -8,33 +8,36 @@
 import Foundation
 import UIKit
 import UserNotifications
+import Observation
 
-class NotificationManager: ObservableObject {
+@MainActor
+@Observable
+final class NotificationManager {
     static let notificationKey = "isNotificationEnabled"
     static let dailyNotificationKey = "dailyNotificationEnabled"
     static let timeCapsuleNotificationKey = "timeCapsuleNotificationEnabled"
     static let impactFeedbackKey = "impactFeedbackEnabled"
-    @Published var errorLocalzedDescription: String  = ""
-    @Published var showError: Bool = false
-    
+    var errorLocalizedDescription: String  = ""
+    var showError: Bool = false
+
     func notifcationContent(title: String, body: String) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
         return content
     }
-    
-    func requestAuthorization() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { success, error in
-            if success {
-                UserDefaults.standard.set(true, forKey: NotificationManager.notificationKey)
-            } else if let error {
-                UserDefaults.standard.set(false, forKey: NotificationManager.notificationKey)
-                self.errorLocalzedDescription = error.localizedDescription
-                self.showError = true
-            }
+
+    func requestAuthorization() async {
+        do {
+            let success = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
+            UserDefaults.standard.set(success, forKey: NotificationManager.notificationKey)
+        } catch {
+            UserDefaults.standard.set(false, forKey: NotificationManager.notificationKey)
+            errorLocalizedDescription = error.localizedDescription
+            showError = true
         }
     }
+
     func sendTestNotification() {
         let content = UNMutableNotificationContent()
         content.title = "Rendez-vous quotidien"
@@ -48,39 +51,38 @@ class NotificationManager: ObservableObject {
         let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
 
         // Ajouter la notification au centre de notification
-        UNUserNotificationCenter.current().add(request) { error in
+        UNUserNotificationCenter.current().add(request) { [weak self] error in
             if let error = error {
-                print("Erreur lors de l'envoi de la notification : \(error.localizedDescription)")
-                self.errorLocalzedDescription = error.localizedDescription
-                self.showError = true
-            } else {
-                print("Notification envoyée avec succès !")
-            }
-        }
-    }
-    func scheduleNotification(title: String, body: String, date: Date) {
-        guard UserDefaults.standard.bool(forKey: NotificationManager.timeCapsuleNotificationKey) else { return }
-            let content = UNMutableNotificationContent()
-            content.title = title
-            content.body = body
-            content.sound = .default
-
-            // Créer un déclencheur basé sur la date
-            let triggerDate = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
-            let trigger = UNCalendarNotificationTrigger(dateMatching: triggerDate, repeats: false)
-
-            // Identifier unique pour la notification
-            let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-
-            // Ajouter la notification au centre de notifications
-            UNUserNotificationCenter.current().add(request) { error in
-                if let error = error {
-                    print("Erreur lors de la planification de la notification : \(error.localizedDescription)")
-                } else {
-                    print("Notification planifiée pour le \(date)")
+                Task { @MainActor in
+                    self?.errorLocalizedDescription = error.localizedDescription
+                    self?.showError = true
                 }
             }
         }
+    }
+
+    func scheduleNotification(identifier: String = UUID().uuidString, title: String, body: String, date: Date) {
+        guard UserDefaults.standard.bool(forKey: NotificationManager.timeCapsuleNotificationKey) else { return }
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+
+        let triggerDate = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: triggerDate, repeats: false)
+
+        let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
+
+        UNUserNotificationCenter.current().add(request) { [weak self] error in
+            if let error = error {
+                Task { @MainActor in
+                    self?.errorLocalizedDescription = error.localizedDescription
+                    self?.showError = true
+                }
+            }
+        }
+    }
+
     func scheduleDailyNotification() {
         guard UserDefaults.standard.bool(forKey: NotificationManager.dailyNotificationKey) else { return }
         let content = UNMutableNotificationContent()
@@ -101,15 +103,18 @@ class NotificationManager: ObservableObject {
         let request = UNNotificationRequest(identifier: "dailyNotification", content: content, trigger: trigger)
 
         // Ajouter la notification au centre de notification
-        UNUserNotificationCenter.current().add(request) { error in
+        UNUserNotificationCenter.current().add(request) { [weak self] error in
             if let error = error {
-                print("Erreur lors de la planification de la notification : \(error.localizedDescription)")
-                self.errorLocalzedDescription = error.localizedDescription
-                self.showError = true
-            } else {
-                print("Notification quotidienne planifiée à 20h.")
+                Task { @MainActor in
+                    self?.errorLocalizedDescription = error.localizedDescription
+                    self?.showError = true
+                }
             }
         }
+    }
+
+    func cancelDailyNotification() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["dailyNotification"])
     }
     
     static func triggerImpactFeedback() {
@@ -120,13 +125,17 @@ class NotificationManager: ObservableObject {
         
     }
     // MARK: - Programmer une notification
-     func scheduleNotification(for capsule: TimeCapsule) {
-         scheduleNotification(title:  "Capsule temporelle prête à être ouverte !", body: "Votre capsule créée le \(capsule.creationDate.formatted()) est maintenant disponible.", date: capsule.openDate)
+    func scheduleNotification(for capsule: TimeCapsule) {
+        scheduleNotification(
+            identifier: capsule.id.uuidString,
+            title: "Capsule temporelle prête à être ouverte !",
+            body: "Votre capsule créée le \(capsule.creationDate.formatted()) est maintenant disponible.",
+            date: capsule.openDate
+        )
     }
 
     // MARK: - Annuler une notification
-     func cancelNotification(for capsule: TimeCapsule) {
+    func cancelNotification(for capsule: TimeCapsule) {
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [capsule.id.uuidString])
     }
 }
-

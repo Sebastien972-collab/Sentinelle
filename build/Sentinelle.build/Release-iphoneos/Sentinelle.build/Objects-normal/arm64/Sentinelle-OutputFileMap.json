@@ -1,0 +1,271 @@
+{
+  "" : {
+    "const-values" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-primary.swiftconstvalues",
+    "dependencies" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-primary.d",
+    "diagnostics" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-primary.dia",
+    "emit-module-dependencies" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-primary-emit-module.dia",
+    "pch" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Sentinelle-primary.swiftdeps"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/JournalManager.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalManager.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalManager.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalManager.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/Model/Journals/Journal.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Journal.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Journal.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Journal.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/Model/Journals/Mood.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Mood.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Mood.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Mood.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalsView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalsView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalsView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView/GridItemView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/GridItemView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/GridItemView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/GridItemView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView/GridsView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/GridsView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/GridsView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/GridsView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView/JournalEditorView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalEditorView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalEditorView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalEditorView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView/JournalImagesView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalImagesView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalImagesView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalImagesView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView/JournalRow.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalRow.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalRow.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalRow.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView/JournalsManagerSheetView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalsManagerSheetView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalsManagerSheetView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalsManagerSheetView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView/MoodsView/MoodSelector.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MoodSelector.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MoodSelector.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MoodSelector.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Journaling/View/JournalsView/MoodsView/MoodSelectorButton.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MoodSelectorButton.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MoodSelectorButton.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MoodSelectorButton.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Shared/CustomError/AuthentificationError.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AuthentificationError.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AuthentificationError.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AuthentificationError.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Shared/CustomError/JournalError.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalError.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalError.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/JournalError.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Shared/CustomError/WeekEnum.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/WeekEnum.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/WeekEnum.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/WeekEnum.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Shared/UtilsView/SafariView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SafariView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SafariView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SafariView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Shared/ViewModel/AppearanceManager.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AppearanceManager.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AppearanceManager.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AppearanceManager.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Shared/ViewModel/LocalAuthenticationManager.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LocalAuthenticationManager.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LocalAuthenticationManager.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LocalAuthenticationManager.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Shared/ViewModel/MoodStatisticsManager.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MoodStatisticsManager.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MoodStatisticsManager.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MoodStatisticsManager.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Shared/ViewModel/NotificationManager.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/NotificationManager.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/NotificationManager.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/NotificationManager.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/Supporting Files/SentinelleApp.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SentinelleApp.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SentinelleApp.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SentinelleApp.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/TimeCapsule/Model/TimeCapsule/TimeCapsule.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/TimeCapsule.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/TimeCapsule.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/TimeCapsule.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/TimeCapsule/Model/TimeCapsuleManager.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/TimeCapsuleManager.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/TimeCapsuleManager.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/TimeCapsuleManager.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/TimeCapsule/View/TimeCapsule/CapsulTimeView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsulTimeView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsulTimeView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsulTimeView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/TimeCapsule/View/TimeCapsule/CapsuleDetailView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleDetailView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleDetailView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleDetailView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/TimeCapsule/View/TimeCapsule/CapsuleListView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleListView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleListView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleListView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/TimeCapsule/View/TimeCapsule/CapsuleRowView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleRowView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleRowView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleRowView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/ColorsView/LinearGradientBackGroundView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LinearGradientBackGroundView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LinearGradientBackGroundView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LinearGradientBackGroundView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/ColorsView/SunsetGradientView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SunsetGradientView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SunsetGradientView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SunsetGradientView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/CustomViews/CapsuleTimeButton.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleTimeButton.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleTimeButton.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CapsuleTimeButton.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/CustomViews/ImageDetailView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageDetailView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageDetailView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageDetailView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/CustomViews/ImageRoundedRecatangleView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageRoundedRecatangleView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageRoundedRecatangleView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageRoundedRecatangleView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/CustomViews/ImageView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/CustomViews/PlusButtonView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/PlusButtonView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/PlusButtonView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/PlusButtonView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/Graphics/CamembertView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CamembertView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CamembertView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/CamembertView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/Graphics/HumeurFréquenciesView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/HumeurFréquenciesView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/HumeurFréquenciesView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/HumeurFréquenciesView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/LandingPageView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LandingPageView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LandingPageView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LandingPageView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/PrivacyPolicyView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/PrivacyPolicyView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/PrivacyPolicyView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/PrivacyPolicyView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/StatisticView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/StatisticView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/StatisticView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/StatisticView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/Themes/ImageTheme.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageTheme.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageTheme.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/ImageTheme.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/Component/Themes/WallpaperStore.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/WallpaperStore.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/WallpaperStore.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/WallpaperStore.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/LockView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LockView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LockView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/LockView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/MainView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MainView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MainView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/MainView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/SettingsViews/AboutMeView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AboutMeView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AboutMeView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AboutMeView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/SettingsViews/AppearanceSettingsView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AppearanceSettingsView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AppearanceSettingsView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/AppearanceSettingsView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/SettingsViews/NoteEditorView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/NoteEditorView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/NoteEditorView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/NoteEditorView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/SettingsViews/NotificationSettingsView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/NotificationSettingsView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/NotificationSettingsView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/NotificationSettingsView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/SettingsViews/SecurityView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SecurityView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SecurityView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SecurityView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/SettingsViews/SupportUsView.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SupportUsView.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SupportUsView.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/SupportUsView.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/WalllpapersStore/Model/Wallpapers/Wallpaper.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Wallpaper.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Wallpaper.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/Wallpaper.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/WalllpapersStore/View/WallpapersView/WallpaperRow.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/WallpaperRow.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/WallpaperRow.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/WallpaperRow.o"
+  },
+  "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "index-unit-output-path" : "/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/build/Sentinelle.build/Release-iphoneos/Sentinelle.build/Objects-normal/arm64/GeneratedAssetSymbols.o"
+  }
+}

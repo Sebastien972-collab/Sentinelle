@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct PlusButtonView: View {
-    @StateObject var manager: AppearanceManager = .shared
+    @Environment(AppDependencies.self) private var dependencies
     var action: () -> Void
     var body: some View {
         Button {
@@ -21,7 +21,7 @@ struct PlusButtonView: View {
                 .frame(width: 30, height: 30)
                 .foregroundStyle(.white)
                 .background {
-                    manager.currentPlusButtonColor
+                    dependencies.appearanceManager.currentPlusButtonColor
                         .frame(width: 60, height: 60)
                         .overlay {
                             Circle()
@@ -42,5 +42,5 @@ struct PlusButtonView: View {
             print("Tapped")
         })
     }
-    
+    .environment(AppDependencies())
 }

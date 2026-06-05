@@ -79,13 +79,3 @@ struct Mood: Hashable, Equatable {
     }
 }
 
-// Modèle pour les graphiques (Charts)
-struct MoodFrequency: Identifiable, Equatable {
-    let id = UUID()
-    let moodType: MoodType
-    let frequency: Int // Utiliser Int pour des comptes réels d'entrées
-    
-    // Pour l'affichage dans les graphiques
-    var label: String { moodType.rawValue }
-    var icon: String { moodType.info.icon }
-}

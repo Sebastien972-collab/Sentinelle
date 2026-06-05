@@ -1,0 +1,24 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/TimeCapsule/View/TimeCapsule/CapsuleRowView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%@ %@",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Créer le:",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 18
+        }
+      }
+    ]
+  },
+  "version": 1
+}

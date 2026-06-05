@@ -8,11 +8,14 @@
 import SwiftUI
 
 struct AppearanceSettingsView: View {
-    // MARK: - Properties
-    @StateObject var manager: AppearanceManager = .shared
+    @Environment(AppDependencies.self) private var dependencies
     @Namespace private var animationNamespace
     
     let gridLayout = [GridItem(.adaptive(minimum: 45), spacing: 20)]
+
+    private var manager: AppearanceManager {
+        dependencies.appearanceManager
+    }
     
     var body: some View {
         ZStack {
@@ -46,7 +49,10 @@ struct AppearanceSettingsView: View {
                             
                             Spacer()
                             
-                            Toggle("", isOn: $manager.themeCustomEnable)
+                            Toggle("", isOn: Binding(
+                                get: { manager.themeCustomEnabled },
+                                set: { manager.themeCustomEnabled = $0 }
+                            ))
                                 .labelsHidden()
                                 .tint(manager.currentAccentColor)
                         }
@@ -55,7 +61,7 @@ struct AppearanceSettingsView: View {
                         .background(.ultraThinMaterial)
                         .clipShape(RoundedRectangle(cornerRadius: 20))
                         
-                        if manager.themeCustomEnable {
+                        if manager.themeCustomEnabled {
                             colorPickerGrid
                                 .transition(.move(edge: .top).combined(with: .opacity))
                         }
@@ -174,4 +180,5 @@ struct AppearanceSettingsView: View {
     NavigationStack {
         AppearanceSettingsView()
     }
+    .environment(AppDependencies())
 }

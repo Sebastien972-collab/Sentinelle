@@ -1,0 +1,56 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/TimeCapsule/View/TimeCapsule/CapsuleListView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Mes Capsules",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "Filtre",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Aucune capsule",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 82
+        }
+      },
+      {
+        "comment": "",
+        "key": "Créez votre premier message pour le futur en appuyant sur le bouton +.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 84
+        }
+      },
+      {
+        "comment": "",
+        "key": "Capsule Ouverte",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 107
+        }
+      },
+      {
+        "comment": "",
+        "key": "Prévue pour le",
+        "location": {
+          "startingColumn": 61,
+          "startingLine": 107
+        }
+      }
+    ]
+  },
+  "version": 1
+}

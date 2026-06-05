@@ -1,0 +1,24 @@
+{
+  "source": "/Users/sebastiendaguin/Documents/Developpement/IOS/Sentinelle/Sentinelle/View/SettingsViews/NoteEditorView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Titre",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Commencer à écrire...",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 45
+        }
+      }
+    ]
+  },
+  "version": 1
+}

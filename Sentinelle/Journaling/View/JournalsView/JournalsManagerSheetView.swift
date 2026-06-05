@@ -11,22 +11,21 @@ import JournalingSuggestions
 #endif
 
 struct JournalsManagerSheetView: View {
-    @ObservedObject var journalsManager: JournalManager
-    @State private var journal = Journal.preview1
-    @State var suggestionContent = [UIImage]()
-    @State var launchEditorWithSuggestion: Bool = false
+    @Environment(AppDependencies.self) private var dependencies
     let buttonTitle = "Montrer mes événements personnels"
 
     var body: some View {
+        @Bindable var journalsManager = dependencies.journalManager
+
         NavigationStack {
             ZStack {
                 SunsetGradientView()
                 VStack {
                     AddJournalButtonView(title: "Ajouter au journal", systemImageName: "square.and.pencil") {
-                        journalsManager.isEditing.toggle()
+                        journalsManager.startCreating()
                     }
-                    .navigationDestination(isPresented: $journalsManager.isEditing) {
-                        JournalEditorView(journalManager: journalsManager)
+                    .navigationDestination(isPresented: $journalsManager.isEditorPresented) {
+                        JournalEditorView()
                     }
 #if canImport(JournalingSuggestions)
                     JournalingSuggestionsPicker {
@@ -42,11 +41,9 @@ struct JournalsManagerSheetView: View {
                             )
                             .padding()
                     } onCompletion: { suggestion in
-                        self.journal = await Journal.convertSuggestionToJournal(suggestion)
-                        launchEditorWithSuggestion.toggle()
-                    }
-                    .navigationDestination(isPresented: $launchEditorWithSuggestion) {
-                        JournalEditorView(journalManager: journalsManager, journal: journal )
+                        let journal = await Journal.convertSuggestionToJournal(suggestion)
+                        journalsManager.draft = JournalDraft(journal: journal)
+                        journalsManager.isEditorPresented = true
                     }
 #endif
                     Spacer()
@@ -56,7 +53,7 @@ struct JournalsManagerSheetView: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Annuler") {
-                            journalsManager.managerIsPresented.toggle()
+                            journalsManager.closeEditor()
                         }
                     }
                 }
@@ -66,7 +63,8 @@ struct JournalsManagerSheetView: View {
 }
 
 #Preview {
-    JournalsManagerSheetView(journalsManager: .preview)
+    JournalsManagerSheetView()
+        .environment(AppDependencies())
 }
 
 

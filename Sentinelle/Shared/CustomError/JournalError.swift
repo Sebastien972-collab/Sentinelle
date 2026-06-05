@@ -8,15 +8,15 @@
 import Foundation
 
 enum JournalError: Error {
-    case uknown, fieldIsEmpty
+    case unknown, fieldIsEmpty
 }
 extension JournalError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .fieldIsEmpty:
-            return "Le champ text ne peut pas être vide."
-        case .uknown:
-            return "Unknown error."
+            return "Le contenu du journal ne peut pas être vide."
+        case .unknown:
+            return "Une erreur inconnue est survenue."
         }
     }
 }
