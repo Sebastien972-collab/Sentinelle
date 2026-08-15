@@ -8,15 +8,45 @@
 
 /* Begin PBXBuildFile section */
 		CF4A519F2F313BC4003BB358 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = CF4A519E2F313BC4003BB358 /* README.md */; };
+		CFAE000000000000000000A2 /* SentinelleWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CFAE000000000000000000A1 /* SentinelleWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CFAE000000000000000000A6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 63D20F9F2CD6D32800BAA3B1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CFAE000000000000000000B0;
+			remoteInfo = SentinelleWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CFAE000000000000000000A5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CFAE000000000000000000A2 /* SentinelleWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		63D20FA72CD6D32800BAA3B1 /* Sentinelle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sentinelle.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF3179752FD2BF2D003B0CB9 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
+		CF354B1F2FECC13200D4E057 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 		CF4A519E2F313BC4003BB358 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		CF8490772FECC01C00D1C216 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 		CF8C5B192F6DBA6C0045AF26 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 		CF8E737B2FD2DE9F005CD2C4 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
+		CFAE000000000000000000A1 /* SentinelleWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SentinelleWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFB203142F579EAF004906A0 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
+		CFBC892830309157001F17AE /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
+		CFE9F0042FECC1D50042FA33 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 		CFEEAEF42FC72A1600BFC361 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -27,6 +57,13 @@
 				Info.plist,
 			);
 			target = 63D20FA62CD6D32800BAA3B1 /* Sentinelle */;
+		};
+		CFAE000000000000000000A4 /* Exceptions for "SentinelleWidget" folder in "SentinelleWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CFAE000000000000000000B0 /* SentinelleWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -39,10 +76,25 @@
 			path = Sentinelle;
 			sourceTree = "<group>";
 		};
+		CFAE000000000000000000A3 /* SentinelleWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CFAE000000000000000000A4 /* Exceptions for "SentinelleWidget" folder in "SentinelleWidgetExtension" target */,
+			);
+			path = SentinelleWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		63D20FA42CD6D32800BAA3B1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CFAE000000000000000000B3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -57,7 +109,9 @@
 			children = (
 				CF4A519E2F313BC4003BB358 /* README.md */,
 				63D20FA92CD6D32800BAA3B1 /* Sentinelle */,
+				CFAE000000000000000000A3 /* SentinelleWidget */,
 				63D20FA82CD6D32800BAA3B1 /* Products */,
+				CFBC888F30309156001F17AE /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -65,11 +119,22 @@
 			isa = PBXGroup;
 			children = (
 				63D20FA72CD6D32800BAA3B1 /* Sentinelle.app */,
+				CFAE000000000000000000A1 /* SentinelleWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
 		CF3179762FD2BF2D003B0CB9 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CF354B202FECC13200D4E057 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CF8490782FECC01C00D1C216 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -89,6 +154,31 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		CFBC888F30309156001F17AE /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				CF8E737B2FD2DE9F005CD2C4 /* Sentinelle.xcodeproj */,
+				CFE9F0042FECC1D50042FA33 /* Sentinelle.xcodeproj */,
+				CFEEAEF42FC72A1600BFC361 /* Sentinelle.xcodeproj */,
+				CFB203142F579EAF004906A0 /* Sentinelle.xcodeproj */,
+				CF8490772FECC01C00D1C216 /* Sentinelle.xcodeproj */,
+				CF3179752FD2BF2D003B0CB9 /* Sentinelle.xcodeproj */,
+				CF354B1F2FECC13200D4E057 /* Sentinelle.xcodeproj */,
+				CF8C5B192F6DBA6C0045AF26 /* Sentinelle.xcodeproj */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+		CFBC892930309157001F17AE /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CFE9F0052FECC1D50042FA33 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		CFEEAEF52FC72A1600BFC361 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
@@ -104,10 +194,12 @@
 				63D20FA32CD6D32800BAA3B1 /* Sources */,
 				63D20FA42CD6D32800BAA3B1 /* Frameworks */,
 				63D20FA52CD6D32800BAA3B1 /* Resources */,
+				CFAE000000000000000000A5 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				CFAE000000000000000000A7 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				63D20FA92CD6D32800BAA3B1 /* Sentinelle */,
@@ -118,6 +210,28 @@
 			productName = Sentinelle;
 			productReference = 63D20FA72CD6D32800BAA3B1 /* Sentinelle.app */;
 			productType = "com.apple.product-type.application";
+		};
+		CFAE000000000000000000B0 /* SentinelleWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFAE000000000000000000B1 /* Build configuration list for PBXNativeTarget "SentinelleWidgetExtension" */;
+			buildPhases = (
+				CFAE000000000000000000B2 /* Sources */,
+				CFAE000000000000000000B3 /* Frameworks */,
+				CFAE000000000000000000B4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CFAE000000000000000000A3 /* SentinelleWidget */,
+			);
+			name = SentinelleWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = SentinelleWidgetExtension;
+			productReference = CFAE000000000000000000A1 /* SentinelleWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -148,10 +262,6 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = CF8E737C2FD2DE9F005CD2C4 /* Products */;
-					ProjectRef = CF8E737B2FD2DE9F005CD2C4 /* Sentinelle.xcodeproj */;
-				},
-				{
 					ProductGroup = CFEEAEF52FC72A1600BFC361 /* Products */;
 					ProjectRef = CFEEAEF42FC72A1600BFC361 /* Sentinelle.xcodeproj */;
 				},
@@ -160,17 +270,38 @@
 					ProjectRef = CFB203142F579EAF004906A0 /* Sentinelle.xcodeproj */;
 				},
 				{
+					ProductGroup = CF8490782FECC01C00D1C216 /* Products */;
+					ProjectRef = CF8490772FECC01C00D1C216 /* Sentinelle.xcodeproj */;
+				},
+				{
 					ProductGroup = CF3179762FD2BF2D003B0CB9 /* Products */;
 					ProjectRef = CF3179752FD2BF2D003B0CB9 /* Sentinelle.xcodeproj */;
+				},
+				{
+					ProductGroup = CF354B202FECC13200D4E057 /* Products */;
+					ProjectRef = CF354B1F2FECC13200D4E057 /* Sentinelle.xcodeproj */;
 				},
 				{
 					ProductGroup = CF8C5B1A2F6DBA6C0045AF26 /* Products */;
 					ProjectRef = CF8C5B192F6DBA6C0045AF26 /* Sentinelle.xcodeproj */;
 				},
+				{
+					ProductGroup = CF8E737C2FD2DE9F005CD2C4 /* Products */;
+					ProjectRef = CF8E737B2FD2DE9F005CD2C4 /* Sentinelle.xcodeproj */;
+				},
+				{
+					ProductGroup = CFE9F0052FECC1D50042FA33 /* Products */;
+					ProjectRef = CFE9F0042FECC1D50042FA33 /* Sentinelle.xcodeproj */;
+				},
+				{
+					ProductGroup = CFBC892930309157001F17AE /* Products */;
+					ProjectRef = CFBC892830309157001F17AE /* Sentinelle.xcodeproj */;
+				},
 			);
 			projectRoot = "";
 			targets = (
 				63D20FA62CD6D32800BAA3B1 /* Sentinelle */,
+				CFAE000000000000000000B0 /* SentinelleWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -184,6 +315,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CFAE000000000000000000B4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -194,7 +332,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CFAE000000000000000000B2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CFAE000000000000000000A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CFAE000000000000000000B0 /* SentinelleWidgetExtension */;
+			targetProxy = CFAE000000000000000000A6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		63D20FB92CD6D32A00BAA3B1 /* Debug */ = {
@@ -205,7 +358,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = Sentinelle/Sentinelle.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Sentinelle/Preview Content\"";
 				DEVELOPMENT_TEAM = P9TXP3LGTK;
 				ENABLE_APP_SANDBOX = YES;
@@ -214,8 +367,11 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Sentinelle/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Noctis;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Déverrouillez l'application en utilisant Face ID. Et gardez vos secrets cachés";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Noctis peut lire vos états d'esprit pour enrichir vos tendances de bien-être.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Noctis enregistre l'humeur de vos entrées de journal dans Apple Santé (État d'esprit).";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen.storyboard";
@@ -226,7 +382,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.6;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -247,7 +403,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = Sentinelle/Sentinelle.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Sentinelle/Preview Content\"";
 				DEVELOPMENT_TEAM = P9TXP3LGTK;
 				ENABLE_APP_SANDBOX = YES;
@@ -256,8 +412,11 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Sentinelle/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Noctis;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Déverrouillez l'application en utilisant Face ID. Et gardez vos secrets cachés";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Noctis peut lire vos états d'esprit pour enrichir vos tendances de bien-être.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Noctis enregistre l'humeur de vos entrées de journal dans Apple Santé (État d'esprit).";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen.storyboard";
@@ -268,7 +427,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.6;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -404,6 +563,64 @@
 			};
 			name = Release;
 		};
+		CFAE000000000000000000B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SentinelleWidget/SentinelleWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P9TXP3LGTK;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SentinelleWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Noctis;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry.SentinelleWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CFAE000000000000000000B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SentinelleWidget/SentinelleWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P9TXP3LGTK;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SentinelleWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Noctis;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry.SentinelleWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -421,6 +638,15 @@
 			buildConfigurations = (
 				63D20FB92CD6D32A00BAA3B1 /* Debug */,
 				63D20FBA2CD6D32A00BAA3B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CFAE000000000000000000B1 /* Build configuration list for PBXNativeTarget "SentinelleWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CFAE000000000000000000B5 /* Debug */,
+				CFAE000000000000000000B6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

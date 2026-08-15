@@ -76,6 +76,10 @@ struct JournalsView: View {
                     mainMenu
                 }
             }
+            .task {
+                // Met à jour la série d'écriture affichée par le widget (changement de jour, synchro iCloud…).
+                journalManager.refreshStreak(modelContext: modelContext)
+            }
         }
     }
 

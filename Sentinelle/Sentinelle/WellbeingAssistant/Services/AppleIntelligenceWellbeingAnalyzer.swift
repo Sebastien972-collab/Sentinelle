@@ -3,6 +3,39 @@ import Foundation
 import FoundationModels
 #endif
 
+private actor FoundationModelRequestLimiter {
+    static let shared = FoundationModelRequestLimiter()
+
+    private let maxConcurrentRequests = 1
+    private var activeRequests = 0
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+
+    func perform<T: Sendable>(_ operation: @Sendable () async throws -> T) async throws -> T {
+        await acquireSlot()
+        defer { releaseSlot() }
+        return try await operation()
+    }
+
+    private func acquireSlot() async {
+        if activeRequests < maxConcurrentRequests {
+            activeRequests += 1
+            return
+        }
+
+        await withCheckedContinuation { continuation in
+            waiters.append(continuation)
+        }
+    }
+
+    private func releaseSlot() {
+        guard !waiters.isEmpty else {
+            activeRequests -= 1
+            return
+        }
+        waiters.removeFirst().resume()
+    }
+}
+
 /// Moteur d'analyse basé sur Apple Intelligence (Foundation Models).
 ///
 /// Toute requête au modèle système est encadrée par :
@@ -95,9 +128,12 @@ struct AppleIntelligenceWellbeingAnalyzer: WellbeingAnalyzing {
         #if canImport(FoundationModels)
         if #available(iOS 26.0, *) {
             do {
-                let session = LanguageModelSession(instructions: Self.systemInstructions)
-                let response = try await session.respond(to: prompt)
-                let text = response.content.trimmingCharacters(in: .whitespacesAndNewlines)
+                let responseText = try await FoundationModelRequestLimiter.shared.perform {
+                    let session = LanguageModelSession(instructions: Self.systemInstructions)
+                    let response = try await session.respond(to: prompt)
+                    return response.content
+                }
+                let text = responseText.trimmingCharacters(in: .whitespacesAndNewlines)
                 return text.isEmpty ? nil : text
             } catch {
                 return nil

@@ -18,6 +18,16 @@ final class JournalManager {
     var error: JournalError = .unknown
 
     private var editingJournal: Journal?
+    private let healthMoodService: HealthKitMoodService
+    private let streakStore: StreakStore
+
+    init(
+        healthMoodService: HealthKitMoodService = HealthKitMoodService(),
+        streakStore: StreakStore = StreakStore()
+    ) {
+        self.healthMoodService = healthMoodService
+        self.streakStore = streakStore
+    }
 
     func startCreating() {
         editingJournal = nil
@@ -57,6 +67,12 @@ final class JournalManager {
 
         do {
             try modelContext.save()
+            let mood = draft.dailyMood
+            let entryDate = draft.date
+            Task { [healthMoodService] in
+                await healthMoodService.saveDailyMood(mood, for: entryDate)
+            }
+            refreshStreak(modelContext: modelContext)
             closeEditor()
         } catch {
             self.error = .unknown
@@ -68,10 +84,17 @@ final class JournalManager {
         modelContext.delete(journal)
         do {
             try modelContext.save()
+            refreshStreak(modelContext: modelContext)
         } catch {
             self.error = .unknown
             self.showError = true
         }
+    }
+
+    /// Recalcule la série d'écriture et la publie pour le widget.
+    func refreshStreak(modelContext: ModelContext) {
+        let journals = (try? modelContext.fetch(FetchDescriptor<Journal>())) ?? []
+        streakStore.update(entryDates: journals.map(\.date))
     }
 
     func closeEditor() {

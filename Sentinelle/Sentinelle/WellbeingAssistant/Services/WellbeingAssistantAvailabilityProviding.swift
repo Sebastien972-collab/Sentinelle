@@ -1,6 +1,6 @@
 import Foundation
 
-protocol WellbeingAssistantAvailabilityProviding {
+protocol WellbeingAssistantAvailabilityProviding: Sendable {
     var isAppleIntelligenceSupportedByDevice: Bool { get }
     var isAppleIntelligenceAvailable: Bool { get }
     var canShowAppleIntelligenceSettings: Bool { get }

@@ -10,10 +10,11 @@ import SwiftData
 
 @Model
 class TimeCapsule: Identifiable {
-    @Attribute(.unique) var id: UUID
-    var message: String
-    var creationDate: Date
-    var openDate: Date
+    // CloudKit ne supporte pas @Attribute(.unique) et impose une valeur par défaut sur chaque propriété.
+    var id: UUID = UUID()
+    var message: String = ""
+    var creationDate: Date = Date.now
+    var openDate: Date = Date.now
     var isOpened: Bool = false
     
     init(message: String, openDate: Date) {

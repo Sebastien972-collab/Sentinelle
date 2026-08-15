@@ -194,9 +194,13 @@ final class TrendsViewModel {
         isLoading = true
         defer { isLoading = false }
 
-        assistantSummary = try? await assistantService.trendSummary(from: snapshots, period: selectedPeriod)
-        assistantSuggestions = (try? await assistantService.reflectionSuggestions(forPeriod: snapshots)) ?? []
-        assistantAdvices = (try? await assistantService.advices(from: snapshots, period: selectedPeriod)) ?? []
+        async let summaryResult = try? assistantService.trendSummary(from: snapshots, period: selectedPeriod)
+        async let suggestionsResult = try? assistantService.reflectionSuggestions(forPeriod: snapshots)
+        async let advicesResult = try? assistantService.advices(from: snapshots, period: selectedPeriod)
+
+        assistantSummary = await summaryResult
+        assistantSuggestions = await suggestionsResult ?? []
+        assistantAdvices = await advicesResult ?? []
     }
 
     // MARK: - Local metric helpers (used both for sections and summary)

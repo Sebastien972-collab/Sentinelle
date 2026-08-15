@@ -14,12 +14,13 @@ import UIKit
 
 @Model
 class Journal: Identifiable {
+    // CloudKit impose une valeur par défaut (ou un optionnel) sur chaque propriété persistée.
     var id: String = UUID().uuidString
-    var date: Date
-    var title: String
-    var text: String
-    var dailyMood: String
-    var imageData: [Data]
+    var date: Date = Date.now
+    var title: String = ""
+    var text: String = ""
+    var dailyMood: String = MoodType.neutral.rawValue
+    var imageData: [Data] = []
     
     init(date: Date, title: String, text: String, dailyMood: MoodType) {
         self.date = date
