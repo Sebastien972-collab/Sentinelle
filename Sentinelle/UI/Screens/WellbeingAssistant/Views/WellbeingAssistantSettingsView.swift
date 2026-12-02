@@ -67,12 +67,7 @@ struct WellbeingAssistantSettingsView: View {
             get: { viewModel.preferences.isEnabled },
             set: { viewModel.setEnabled($0) }
         )) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Activer l'assistant").font(.body)
-                Text("Aide à la rédaction, suggestions et synthèses.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+            Text("Activer l'assistant").font(.body)
         }
         .padding()
         .background(.ultraThinMaterial)
@@ -116,17 +111,6 @@ struct WellbeingAssistantSettingsView: View {
             Label("Détails", systemImage: "slider.horizontal.3")
                 .font(.headline)
 
-            Toggle(isOn: Binding(
-                get: { viewModel.preferences.enableRephrasing },
-                set: { viewModel.setRephrasingEnabled($0) }
-            )) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Aide à la rédaction")
-                    Text("Nécessite Apple Intelligence. Vous validez chaque proposition avant de remplacer votre texte.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
             Toggle(isOn: Binding(
                 get: { viewModel.preferences.enableReflectionSuggestions },
                 set: { viewModel.setReflectionEnabled($0) }

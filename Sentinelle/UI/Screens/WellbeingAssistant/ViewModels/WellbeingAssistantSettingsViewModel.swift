@@ -27,16 +27,13 @@ final class WellbeingAssistantSettingsViewModel {
     var appleIntelligenceStatusMessage: String? {
         guard shouldShowAppleIntelligenceOption else { return nil }
         if canEnableAppleIntelligence {
-            return String(localized: "Apple Intelligence est disponible sur cet appareil pour l'aide à la rédaction et les synthèses.")
+            return String(localized: "Apple Intelligence est disponible pour les synthèses.")
         }
-        return String(localized: "Apple Intelligence n'est pas disponible actuellement. Les suggestions et analyses locales restent accessibles ; la reformulation est indisponible.")
+        return String(localized: "Les suggestions et les synthèses sont disponibles en mode local.")
     }
 
     var introMessage: String {
-        if shouldShowAppleIntelligenceOption {
-            return String(localized: "Apple Intelligence peut corriger, reformuler, fluidifier ou raccourcir vos entrées, sur cet appareil. Vous choisissez toujours si vous appliquez une proposition.")
-        }
-        return String(localized: "Les suggestions et synthèses restent disponibles localement. La reformulation nécessite un appareil compatible avec Apple Intelligence.")
+        String(localized: "Retrouvez des suggestions de réflexion et des synthèses de vos entrées.")
     }
 
     var privacyFooter: String {
@@ -70,12 +67,6 @@ final class WellbeingAssistantSettingsViewModel {
         if value {
             updated.useAdvancedIntelligenceIfAvailable = false
         }
-        service.updatePreferences(updated)
-    }
-
-    func setRephrasingEnabled(_ value: Bool) {
-        var updated = service.preferences
-        updated.enableRephrasing = value
         service.updatePreferences(updated)
     }
 

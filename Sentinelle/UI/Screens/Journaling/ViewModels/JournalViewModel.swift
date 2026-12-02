@@ -9,6 +9,7 @@ import Foundation
 import Observation
 import SwiftData
 import PhotosUI
+import SwiftUI
 #if canImport(JournalingSuggestions)
 import JournalingSuggestions
 #endif
@@ -28,7 +29,6 @@ final class JournalViewModel {
 
     private var editingJournal: Journal?
     var isEditing: Bool { editingJournal != nil }
-    var draftIdentifier: String { draftSessionID.uuidString }
     private let healthMoodService: HealthKitMoodService
     private let streakStore: StreakStore
     private let photoLoader: any JournalPhotoLoading
