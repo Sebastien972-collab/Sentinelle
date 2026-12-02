@@ -6,7 +6,7 @@ struct ImageDetailView: View {
     private let initialID: UUID
 
     init(journal: Journal, currentIndex: Int = 0) {
-        let photos = journal.imageData.map { JournalPhoto(data: $0) }
+        let photos = journal.mediaPhotos
         _photos = State(initialValue: photos)
         initialID = photos.indices.contains(currentIndex) ? photos[currentIndex].id : (photos.first?.id ?? UUID())
     }

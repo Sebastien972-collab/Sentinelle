@@ -15,6 +15,7 @@ struct SentinelleApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Journal.self,
+            JournalVideo.self,
             TimeCapsule.self,
         ])
         let cloudConfiguration = ModelConfiguration(

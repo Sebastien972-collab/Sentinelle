@@ -22,37 +22,13 @@ private struct JournalMomentCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top, spacing: 12) {
-                if let artwork = moment.artworkData {
-                    JournalPhotoThumbnail(id: moment.id, data: artwork)
-                        .frame(width: 56, height: 56)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .accessibilityHidden(true)
+                if moment.kind == .song {
+                    JournalSongButton(moment: moment) {
+                        header.padding(.trailing, 44)
+                    }
                 } else {
-                    Image(systemName: moment.kind.symbolName)
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
-                        .frame(width: 28)
-                        .accessibilityHidden(true)
+                    header
                 }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(moment.title)
-                        .font(.headline)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let subtitle = moment.subtitle, !subtitle.isEmpty {
-                        Text(subtitle)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    if let date = moment.date {
-                        Text(date, format: .dateTime.day().month().year().hour().minute())
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityElement(children: .combine)
 
                 if let onRemove {
                     Button(role: .destructive) { onRemove(moment.id) } label: {
@@ -132,6 +108,42 @@ private struct JournalMomentCard: View {
         .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
     }
 
+    private var header: some View {
+        HStack(alignment: .top, spacing: 12) {
+            if let artwork = moment.artworkData {
+                JournalPhotoThumbnail(id: moment.id, data: artwork)
+                    .frame(width: 56, height: 56)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .accessibilityHidden(true)
+            } else {
+                Image(systemName: moment.kind.symbolName)
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+                    .frame(width: 28)
+                    .accessibilityHidden(true)
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(moment.title)
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let subtitle = moment.subtitle, !subtitle.isEmpty {
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let date = moment.date {
+                    Text(date, format: .dateTime.day().month().year().hour().minute())
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+        }
+    }
+
     private var routeCoordinates: [CLLocationCoordinate2D] {
         (moment.route ?? []).filter(\.isValid).map {
             CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude)
@@ -153,7 +165,7 @@ private struct JournalMomentCard: View {
     }
 }
 
-private extension JournalMoment.Kind {
+extension JournalMoment.Kind {
     var symbolName: String {
         switch self {
         case .reflection: "text.bubble"

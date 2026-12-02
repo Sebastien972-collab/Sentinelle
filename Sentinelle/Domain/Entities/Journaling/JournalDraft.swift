@@ -16,8 +16,17 @@ struct JournalDraft {
 
     /// Keeps the existing SwiftData image storage and call sites compatible.
     var imageData: [Data] {
-        get { photos.compactMap(\.data) }
+        get { photos.filter { !$0.isVideo }.compactMap(\.data) }
         set { photos = newValue.map { JournalPhoto(data: $0) } }
+    }
+
+    var videoByteCount: Int { photos.reduce(0) { $0 + ($1.video?.byteCount ?? 0) } }
+
+    /// Keep the legacy image bytes intact. Movies use separate external storage.
+    func applyMedia(to journal: Journal) {
+        journal.imageData = imageData
+        journal.mediaOrder = photos.map { ($0.isVideo ? "v" : "p") + $0.id.uuidString }
+        journal.videos = photos.compactMap(\.video)
     }
 
     var hasUnfinishedPhotos: Bool { photos.contains { $0.data == nil } }
@@ -43,7 +52,7 @@ struct JournalDraft {
         title = journal.title
         text = journal.text
         dailyMood = MoodType(rawValue: journal.dailyMood) ?? .neutral
-        photos = journal.imageData.map { JournalPhoto(data: $0) }
+        photos = journal.mediaPhotos
         originalMomentsData = journal.momentsData
         moments = journal.moments
     }
@@ -72,9 +81,15 @@ struct JournalDraft {
         }
         var skipped = 0
         for data in suggestion.imageData {
-            guard !photos.contains(where: { $0.data == data }) else { continue }
+            guard !photos.contains(where: { !$0.isVideo && $0.data == data }) else { continue }
             guard remainingPhotoCapacity > 0 else { skipped += 1; continue }
             photos.append(JournalPhoto(data: data))
+        }
+        for imported in suggestion.videos {
+            guard !photos.contains(where: { $0.video?.fingerprint == imported.fingerprint }) else { continue }
+            guard remainingPhotoCapacity > 0,
+                  videoByteCount + imported.data.count <= JournalVideoImport.maximumTotalBytes else { skipped += 1; continue }
+            photos.append(JournalPhoto(video: JournalVideo(id: UUID(), imported: imported)))
         }
         for moment in suggestion.moments where !moments.contains(where: { $0.hasSameContent(as: moment) }) {
             moments.append(moment)

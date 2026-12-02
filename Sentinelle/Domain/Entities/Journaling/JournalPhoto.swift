@@ -2,7 +2,7 @@ import Foundation
 
 /// A stable editing identity is separate from the persisted image bytes.
 /// Failed imports retain their slot so retrying cannot change selection order.
-struct JournalPhoto: Identifiable, Equatable, Sendable {
+struct JournalPhoto: Identifiable, Equatable {
     enum ImportState: Equatable, Sendable {
         case waiting
         case loading
@@ -12,6 +12,8 @@ struct JournalPhoto: Identifiable, Equatable, Sendable {
 
     let id: UUID
     var data: Data?
+    var video: JournalVideo?
+    var isVideo: Bool = false
     var sourceIdentifier: String?
     var state: ImportState
 
@@ -22,7 +24,14 @@ struct JournalPhoto: Identifiable, Equatable, Sendable {
         state = .ready
     }
 
-    init(id: UUID = UUID(), sourceIdentifier: String?) {
+    init(video: JournalVideo, sourceIdentifier: String? = nil) {
+        self.init(id: video.id, data: video.posterData, sourceIdentifier: sourceIdentifier)
+        self.video = video
+        isVideo = true
+    }
+
+    init(id: UUID = UUID(), sourceIdentifier: String?, isVideo: Bool = false) {
+        self.isVideo = isVideo
         self.id = id
         data = nil
         self.sourceIdentifier = sourceIdentifier

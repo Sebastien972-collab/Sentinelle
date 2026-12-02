@@ -17,9 +17,11 @@ struct JournalRow: View {
 
     var body: some View {
         let moments = journal.moments
+        let media = journal.mediaPhotos
+        let hasCarousel = !media.isEmpty || !moments.isEmpty
         VStack(spacing: 0) {
-            if !journal.imageData.isEmpty {
-                JournalImagesView(journal: journal)
+            if hasCarousel {
+                JournalPhotoCarousel(photos: media, moments: moments)
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                     .padding(8)
             }
@@ -73,7 +75,13 @@ struct JournalRow: View {
                     }
                 }
             }
-            .padding(.top, journal.imageData.isEmpty ? 16 : 0)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                    isExpanded.toggle()
+                }
+            }
+            .padding(.top, hasCarousel ? 0 : 16)
             .padding([.horizontal, .bottom], 16)
         }
         .background(.ultraThinMaterial)
@@ -83,11 +91,6 @@ struct JournalRow: View {
                 .stroke(.white.opacity(colorScheme == .dark ? 0.1 : 0.5), lineWidth: 0.5)
         )
         .shadow(color: .black.opacity(0.1), radius: 10, x: 0, y: 5)
-        .onTapGesture {
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
-                isExpanded.toggle()
-            }
-        }
     }
 
     private func deleteAction() {

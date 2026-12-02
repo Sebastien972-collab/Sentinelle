@@ -54,11 +54,20 @@ struct JournalMoment: Identifiable, Codable, Equatable, Sendable {
     var artworkData: Data?
     var isEventHost: Bool?
     var isWorkLocation: Bool?
+    var songArtist: String?
+    var songAlbum: String?
+    var sharedItemID: UUID?
 
     /// Importing an already shared moment should not duplicate it solely because of a new UUID.
     func hasSameContent(as other: JournalMoment) -> Bool {
         var candidate = other
         candidate.id = id
+        // Legacy songs carry the same artist/album display subtitle without separate fields.
+        if kind == .song && (songArtist == nil && songAlbum == nil ||
+                             candidate.songArtist == nil && candidate.songAlbum == nil) {
+            candidate.songArtist = songArtist
+            candidate.songAlbum = songAlbum
+        }
         return self == candidate
     }
 }
