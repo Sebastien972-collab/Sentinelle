@@ -8,10 +8,23 @@
 import SwiftUI
 import SwiftData
 
+@MainActor
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    let telemetry = TelemetryPreferences()
+
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -> Bool {
+        telemetry.start()
+        return true
+    }
+}
+
 @main
 struct SentinelleApp: App {
     @State private var dependencies = AppDependencies()
-
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Journal.self,
@@ -37,7 +50,7 @@ struct SentinelleApp: App {
             do {
                 return try ModelContainer(for: schema, configurations: [localConfiguration])
             } catch {
-                fatalError("Could not create ModelContainer: \(error)")
+                fatalError("Could not open the journal database")
             }
         }
     }()
@@ -46,6 +59,7 @@ struct SentinelleApp: App {
         WindowGroup {
             MainView()
                 .environment(dependencies)
+                .environment(delegate.telemetry)
         }
         .modelContainer(sharedModelContainer)
     }

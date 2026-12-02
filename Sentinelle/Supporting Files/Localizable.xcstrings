@@ -1,6 +1,102 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Partage facultatif avec Google Firebase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional sharing with Google Firebase"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partage facultatif avec Google Firebase"
+          }
+        }
+      }
+    },
+    "Partager les statistiques d’utilisation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share usage statistics"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager les statistiques d’utilisation"
+          }
+        }
+      }
+    },
+    "Analytics mesure les ouvertures et la durée d’utilisation avec un identifiant d’installation. Google peut estimer votre région à partir de la connexion." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analytics measures app opens and usage time using an installation identifier. Google may estimate your region from your connection."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analytics mesure les ouvertures et la durée d’utilisation avec un identifiant d’installation. Google peut estimer votre région à partir de la connexion."
+          }
+        }
+      }
+    },
+    "Partager les rapports de plantage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share crash reports"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager les rapports de plantage"
+          }
+        }
+      }
+    },
+    "À partir du prochain lancement, Crashlytics peut transmettre la trace du plantage, un identifiant d’installation et les versions de l’app et du système pour aider à corriger les erreurs." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starting next launch, Crashlytics can send the crash stack trace, an installation identifier, and the app and operating system versions to help fix errors."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À partir du prochain lancement, Crashlytics peut transmettre la trace du plantage, un identifiant d’installation et les versions de l’app et du système pour aider à corriger les erreurs."
+          }
+        }
+      }
+    },
+    "Ces choix sont modifiables ici à tout moment. Le contenu du journal, les photos et les données Santé sont exclus du partage. Les données servent uniquement aux statistiques et au diagnostic." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change these choices here at any time. Journal content, photos and Health data are excluded from sharing. Data is used only for statistics and diagnostics."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces choix sont modifiables ici à tout moment. Le contenu du journal, les photos et les données Santé sont exclus du partage. Les données servent uniquement aux statistiques et au diagnostic."
+          }
+        }
+      }
+    },
     "" : {
       "localizations" : {
         "fr" : {

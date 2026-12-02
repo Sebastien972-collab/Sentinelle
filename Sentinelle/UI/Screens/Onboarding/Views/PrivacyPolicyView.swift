@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct PrivacyPolicyView: View {
+    @Environment(TelemetryPreferences.self) private var telemetry
+
     // Couleur adaptative liquide
     private var cardColor: Color {
         Color(uiColor: .systemBackground).opacity(0.85)
@@ -26,6 +28,7 @@ struct PrivacyPolicyView: View {
                     
                     // HIGHLIGHTS (Résumé rapide pour l'utilisateur pressé)
                     highlightsGrid
+                    telemetrySection
                     
                     // CONTENU DÉTAILLÉ
                     VStack(spacing: 20) {
@@ -64,6 +67,39 @@ struct PrivacyPolicyView: View {
     }
 
     // MARK: - Subviews
+
+    private var telemetrySection: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Partage facultatif avec Google Firebase")
+                .font(.headline)
+            Toggle(isOn: Binding(get: { telemetry.sharesUsage }, set: telemetry.setSharesUsage)) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Partager les statistiques d’utilisation")
+                    Text("Analytics mesure les ouvertures et la durée d’utilisation avec un identifiant d’installation. Google peut estimer votre région à partir de la connexion.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            Divider()
+
+            Toggle(isOn: Binding(get: { telemetry.sharesCrashes }, set: telemetry.setSharesCrashes)) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Partager les rapports de plantage")
+                    Text("À partir du prochain lancement, Crashlytics peut transmettre la trace du plantage, un identifiant d’installation et les versions de l’app et du système pour aider à corriger les erreurs.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            Text("Ces choix sont modifiables ici à tout moment. Le contenu du journal, les photos et les données Santé sont exclus du partage. Les données servent uniquement aux statistiques et au diagnostic.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .padding(20)
+        .background(cardColor)
+        .clipShape(RoundedRectangle(cornerRadius: 24))
+    }
 
     private var headerSection: some View {
         VStack(spacing: 8) {
@@ -148,5 +184,6 @@ struct PrivacyPolicyView: View {
 #Preview {
     NavigationStack {
         PrivacyPolicyView()
+            .environment(TelemetryPreferences())
     }
 }

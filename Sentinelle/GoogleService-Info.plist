@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyCJbs7eSmpOveIS9x2HwXUiri9TcCV8nJI</string>
+	<key>GCM_SENDER_ID</key>
+	<string>361511656027</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.sebastiendaguin.-MySentry</string>
+	<key>PROJECT_ID</key>
+	<string>sentinelle-91f49</string>
+	<key>STORAGE_BUCKET</key>
+	<string>sentinelle-91f49.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:361511656027:ios:6c19c51692afdd62ed7d7e</string>
+</dict>
+</plist>

@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		CF4A519F2F313BC4003BB358 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = CF4A519E2F313BC4003BB358 /* README.md */; };
+		CF89E55230C0CC7D00877E3C /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = CF89E55130C0CC7D00877E3C /* FirebaseAnalyticsCore */; };
+		CF89E55430C0CC7D00877E3C /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = CF89E55330C0CC7D00877E3C /* FirebaseCrashlytics */; };
 		CFAE000000000000000000A2 /* SentinelleWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CFAE000000000000000000A1 /* SentinelleWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -45,6 +47,7 @@
 /* Begin PBXFileReference section */
 		63D20FA72CD6D32800BAA3B1 /* Sentinelle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sentinelle.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF4A519E2F313BC4003BB358 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		CF89E48830C0C50A00877E3C /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 		CFAE000000000000000000A1 /* SentinelleWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SentinelleWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFAE000000000000000000C8 /* SentinelleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SentinelleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -56,6 +59,13 @@
 				Info.plist,
 			);
 			target = 63D20FA62CD6D32800BAA3B1 /* Sentinelle */;
+		};
+		CF89E54F30C0CBD400877E3C /* Exceptions for "Sentinelle" folder in "SentinelleWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"GoogleService-Info.plist",
+			);
+			target = CFAE000000000000000000B0 /* SentinelleWidgetExtension */;
 		};
 		CFAE000000000000000000A4 /* Exceptions for "SentinelleWidget" folder in "SentinelleWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -78,6 +88,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				63D20FB72CD6D32A00BAA3B1 /* Exceptions for "Sentinelle" folder in "Sentinelle" target */,
+				CF89E54F30C0CBD400877E3C /* Exceptions for "Sentinelle" folder in "SentinelleWidgetExtension" target */,
 			);
 			path = Sentinelle;
 			sourceTree = "<group>";
@@ -105,6 +116,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CF89E55230C0CC7D00877E3C /* FirebaseAnalyticsCore in Frameworks */,
+				CF89E55430C0CC7D00877E3C /* FirebaseCrashlytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -146,6 +159,11 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		CF89E48930C0C50A00877E3C /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -168,6 +186,8 @@
 			);
 			name = Sentinelle;
 			packageProductDependencies = (
+				CF89E55130C0CC7D00877E3C /* FirebaseAnalyticsCore */,
+				CF89E55330C0CC7D00877E3C /* FirebaseCrashlytics */,
 			);
 			productName = Sentinelle;
 			productReference = 63D20FA72CD6D32800BAA3B1 /* Sentinelle.app */;
@@ -247,9 +267,18 @@
 			);
 			mainGroup = 63D20F9E2CD6D32800BAA3B1;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CF89E55030C0CC7D00877E3C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 63D20FA82CD6D32800BAA3B1 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = CF89E48930C0C50A00877E3C /* Products */;
+					ProjectRef = CF89E48830C0C50A00877E3C /* Sentinelle.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				63D20FA62CD6D32800BAA3B1 /* Sentinelle */,
@@ -329,6 +358,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = Sentinelle/Sentinelle.entitlements;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Sentinelle/Preview Content\"";
@@ -338,6 +368,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Sentinelle/Info.plist;
+				OTHER_LDFLAGS = ("$(inherited)", "-ObjC");
 				INFOPLIST_KEY_CFBundleDisplayName = Noctis;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
@@ -374,6 +405,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = Sentinelle/Sentinelle.entitlements;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Sentinelle/Preview Content\"";
@@ -383,6 +415,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Sentinelle/Info.plist;
+				OTHER_LDFLAGS = ("$(inherited)", "-ObjC");
 				INFOPLIST_KEY_CFBundleDisplayName = Noctis;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
@@ -677,6 +710,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CF89E55030C0CC7D00877E3C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CF89E55130C0CC7D00877E3C /* FirebaseAnalyticsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CF89E55030C0CC7D00877E3C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsCore;
+		};
+		CF89E55330C0CC7D00877E3C /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CF89E55030C0CC7D00877E3C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 63D20F9F2CD6D32800BAA3B1 /* Project object */;
 }
