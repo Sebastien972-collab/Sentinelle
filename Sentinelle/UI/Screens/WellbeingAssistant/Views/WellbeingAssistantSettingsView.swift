@@ -69,7 +69,7 @@ struct WellbeingAssistantSettingsView: View {
         )) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Activer l'assistant").font(.body)
-                Text("Reformulations, suggestions et synthèses douces.")
+                Text("Aide à la rédaction, suggestions et synthèses.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -88,7 +88,7 @@ struct WellbeingAssistantSettingsView: View {
                 get: { viewModel.preferences.useAdvancedIntelligenceIfAvailable && viewModel.canEnableAppleIntelligence },
                 set: { viewModel.setUseAdvancedIntelligence($0) }
             )) {
-                Text("Utiliser les fonctionnalités intelligentes avancées")
+                Text("Utiliser Apple Intelligence sur cet appareil")
             }
             .disabled(!viewModel.canEnableAppleIntelligence)
 
@@ -96,7 +96,7 @@ struct WellbeingAssistantSettingsView: View {
                 get: { viewModel.preferences.preferLocalAnalysisOnly },
                 set: { viewModel.setPreferLocalAnalysisOnly($0) }
             )) {
-                Text("Préférer l'analyse locale uniquement")
+                Text("Utiliser les analyses sans Apple Intelligence")
             }
 
             if let status = viewModel.appleIntelligenceStatusMessage {
@@ -120,7 +120,12 @@ struct WellbeingAssistantSettingsView: View {
                 get: { viewModel.preferences.enableRephrasing },
                 set: { viewModel.setRephrasingEnabled($0) }
             )) {
-                Text("Reformulations apaisantes")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Aide à la rédaction")
+                    Text("Nécessite Apple Intelligence. Vous validez chaque proposition avant de remplacer votre texte.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
             Toggle(isOn: Binding(
                 get: { viewModel.preferences.enableReflectionSuggestions },

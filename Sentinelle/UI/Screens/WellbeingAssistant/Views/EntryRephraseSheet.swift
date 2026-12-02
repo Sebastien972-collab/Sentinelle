@@ -1,109 +1,153 @@
 import SwiftUI
 
-/// Feuille de prévisualisation d'une reformulation avant remplacement.
-/// L'utilisateur garde le contrôle : aucune modification sans validation.
+/// Chaque proposition reste séparée du brouillon jusqu'à une validation explicite.
 struct EntryRephraseSheet: View {
     @Environment(AppDependencies.self) private var dependencies
     @Environment(\.dismiss) private var dismiss
     @State private var viewModel: EntryAssistantViewModel?
+    @State private var selectedMode: JournalRewriteMode = .rephrase
+    @State private var generationNumber = 0
+    @State private var showsOriginal = false
 
     let entry: JournalEntrySnapshot
     let onApply: (String) -> Void
+
+    private var requestID: String {
+        "\(entry.id)-\(selectedMode.rawValue)-\(generationNumber)"
+    }
 
     var body: some View {
         NavigationStack {
             ZStack {
                 SunsetGradientView().ignoresSafeArea()
-                ScrollView(showsIndicators: false) {
-                    if let viewModel {
-                        content(for: viewModel)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        modePicker
+                        Text("Votre texte reste inchangé tant que vous n'appliquez pas la proposition. Le traitement se fait sur cet appareil.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                        originalCard
+                        if let viewModel {
+                            stateCard(for: viewModel)
+                        }
                     }
+                    .padding(20)
                 }
             }
-            .navigationTitle("Reformulation")
+            .navigationTitle("Aide à la rédaction")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Fermer") { dismiss() }
+                    Button("Fermer") {
+                        viewModel?.cancel()
+                        dismiss()
+                    }
                 }
             }
-            .onAppear {
-                if viewModel == nil {
-                    viewModel = EntryAssistantViewModel(service: dependencies.wellbeingAssistantService)
-                }
-                Task { await viewModel?.rephrase(entry: entry) }
+            .task(id: requestID) {
+                let model = viewModel ?? EntryAssistantViewModel(service: dependencies.wellbeingAssistantService)
+                viewModel = model
+                await model.rephrase(entry: entry, mode: selectedMode)
             }
+            .onDisappear { viewModel?.cancel() }
         }
     }
 
-    @ViewBuilder
-    private func content(for viewModel: EntryAssistantViewModel) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
-            disclaimerCard
-
-            originalCard
-            stateCard(for: viewModel)
+    private var modePicker: some View {
+        Picker("Action de rédaction", selection: $selectedMode) {
+            ForEach(JournalRewriteMode.allCases) { mode in
+                Text(mode.title).tag(mode)
+            }
         }
-        .padding(20)
-    }
-
-    private var disclaimerCard: some View {
-        Text("La reformulation reste à titre indicatif et n'est jamais appliquée sans votre validation.")
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-            .padding()
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.ultraThinMaterial)
-            .clipShape(RoundedRectangle(cornerRadius: 18))
+        .pickerStyle(.menu)
+        .frame(minHeight: 44)
+        .accessibilityHint("Choisir une action prépare une nouvelle proposition.")
     }
 
     private var originalCard: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Votre texte")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+        DisclosureGroup("Votre texte", isExpanded: $showsOriginal) {
             Text(entry.text)
                 .font(.body)
+                .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 8)
         }
         .padding()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
     }
 
     @ViewBuilder
     private func stateCard(for viewModel: EntryAssistantViewModel) -> some View {
         switch viewModel.rephraseState {
-        case .idle, .loading:
-            AssistantStateView(kind: .loading)
-        case .ready(let result):
+        case .idle:
             VStack(alignment: .leading, spacing: 12) {
-                Text("Proposition")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Text(result.rephrasedText)
-                    .font(.body)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                Button {
-                    onApply(result.rephrasedText)
-                    dismiss()
-                } label: {
-                    Label("Utiliser cette reformulation", systemImage: "checkmark.circle.fill")
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(.tint, in: RoundedRectangle(cornerRadius: 14))
-                        .foregroundStyle(.white)
-                }
-                .buttonStyle(.plain)
+                Text("Votre texte a été conservé.")
+                retryButton(title: "Préparer une proposition")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        case .loading:
+            VStack(alignment: .leading, spacing: 16) {
+                ProgressView("Préparation de votre proposition…")
+                    .accessibilityLabel("Préparation de votre proposition")
+                Button("Annuler la génération") { viewModel.cancel() }
+                    .buttonStyle(.bordered)
+                    .frame(minHeight: 44)
             }
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.ultraThinMaterial)
-            .clipShape(RoundedRectangle(cornerRadius: 18))
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+        case .ready(let result):
+            proposalCard(result, viewModel: viewModel)
         case .error(let message):
-            AssistantStateView(kind: .error(message))
+            VStack(alignment: .leading, spacing: 12) {
+                Label("Proposition indisponible", systemImage: "info.circle")
+                    .font(.headline)
+                Text(message)
+                    .foregroundStyle(.secondary)
+                retryButton(title: "Réessayer")
+            }
+            .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
         }
+    }
+
+    private func proposalCard(_ result: WellbeingRephraseResult, viewModel: EntryAssistantViewModel) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Proposition")
+                .font(.headline)
+            Text(result.rephrasedText)
+                .font(.body)
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Button {
+                // Protection si le mode a changé avant le démarrage de sa tâche.
+                guard result.originalText == entry.text, result.mode == selectedMode else { return }
+                onApply(result.rephrasedText)
+                viewModel.cancel()
+                dismiss()
+            } label: {
+                Label("Appliquer la proposition", systemImage: "checkmark")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(result.mode != selectedMode)
+
+            retryButton(title: "Nouvelle proposition")
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private func retryButton(title: LocalizedStringKey) -> some View {
+        Button(title) {
+            viewModel?.cancel()
+            generationNumber += 1
+        }
+            .buttonStyle(.bordered)
+            .frame(minHeight: 44)
     }
 }

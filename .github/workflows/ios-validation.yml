@@ -1,0 +1,100 @@
+name: iOS validation
+
+on:
+  workflow_dispatch:
+  # Validate the feature branch before this new workflow exists on main.
+  push:
+    branches: [feat/journal-experience-enhancements]
+  pull_request:
+    branches: [main]
+    paths:
+      - "Sentinelle/**"
+      - "SentinelleTests/**"
+      - "Sentinelle.xcodeproj/**"
+      - ".github/workflows/ios-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-validation-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Inspect Xcode and the project
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcodebuild -list -project Sentinelle.xcodeproj
+
+      - name: Select an available iPhone simulator
+        id: destination
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+
+          devices = json.loads(subprocess.check_output(
+              ["xcrun", "simctl", "list", "devices", "available", "--json"], text=True
+          ))["devices"]
+          candidates = []
+          for runtime, entries in devices.items():
+              version = re.search(r"\.iOS-(\d+)(?:-(\d+))?", runtime)
+              if not version or int(version.group(1)) < 26:
+                  continue
+              for device in entries:
+                  if device.get("isAvailable") and device["name"].startswith("iPhone"):
+                      candidates.append((
+                          int(version.group(1)), int(version.group(2) or 0),
+                          device["name"], device["udid"]
+                      ))
+          if not candidates:
+              raise SystemExit("No available iPhone simulator running iOS 26 or later.")
+          major, minor, name, udid = sorted(candidates, reverse=True)[0]
+          print(f"Using {name}, iOS {major}.{minor}: {udid}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"udid={udid}\n")
+          PY
+
+      - name: Build and run XCTest
+        shell: bash
+        env:
+          SENTINELLE_SIMULATOR_ID: ${{ steps.destination.outputs.udid }}
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Sentinelle.xcodeproj \
+            -scheme Sentinelle \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$SENTINELLE_SIMULATOR_ID" \
+            -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 60 \
+            -maximum-test-execution-time-allowance 120 \
+            -derivedDataPath "$RUNNER_TEMP/SentinelleDerivedData" \
+            -resultBundlePath "$RUNNER_TEMP/SentinelleTests.xcresult" \
+            CODE_SIGNING_ALLOWED=NO \
+            test 2>&1 | tee "$RUNNER_TEMP/Sentinelle-tests.log"
+
+      - name: Preserve build logs and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinelle-ios-validation
+          path: |
+            ${{ runner.temp }}/Sentinelle-tests.log
+            ${{ runner.temp }}/SentinelleTests.xcresult
+          if-no-files-found: warn
+          retention-days: 7

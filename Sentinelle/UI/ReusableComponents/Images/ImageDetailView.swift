@@ -1,185 +1,24 @@
-//
-//  ImageDetailView.swift
-//  Sentinelle
-//
-//  Created by Sebby on 16/12/2024.
-//
-
 import SwiftUI
 
+/// Compatibility wrapper for callers opening a saved entry's attachments.
 struct ImageDetailView: View {
-    let journal: Journal
-    @State private var currentIndex: Int
-    @State private var isControlsVisible: Bool = true
-    @Environment(\.dismiss) private var dismiss
-
-    private let feedback = UISelectionFeedbackGenerator()
+    @State private var photos: [JournalPhoto]
+    private let initialID: UUID
 
     init(journal: Journal, currentIndex: Int = 0) {
-        self.journal = journal
-        _currentIndex = State(initialValue: currentIndex)
-    }
-
-    private var uiImages: [UIImage] {
-        journal.imageData.compactMap { UIImage(data: $0) }
-    }
-
-    private var currentImageData: Data? {
-        guard currentIndex >= 0, currentIndex < journal.imageData.count else {
-            return nil
-        }
-        return journal.imageData[currentIndex]
+        let photos = journal.imageData.map { JournalPhoto(data: $0) }
+        _photos = State(initialValue: photos)
+        initialID = photos.indices.contains(currentIndex) ? photos[currentIndex].id : (photos.first?.id ?? UUID())
     }
 
     var body: some View {
-        ZStack {
-            Color.black
-                .ignoresSafeArea()
-                .onTapGesture {
-                    withAnimation(.easeInOut(duration: 0.25)) {
-                        isControlsVisible.toggle()
-                    }
-                }
-
-            TabView(selection: $currentIndex) {
-                ForEach(uiImages.indices, id: \.self) { index in
-                    ZoomableScrollView {
-                        Image(uiImage: uiImages[index])
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                    }
-                    .tag(index)
-                }
-            }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            .onChange(of: currentIndex) { _, _ in
-                feedback.selectionChanged()
-            }
-
-            VStack {
-                headerOverlay
-                Spacer()
-                if isControlsVisible && !uiImages.isEmpty {
-                    thumbnailBar
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
-            }
-        }
-        .navigationBarBackButtonHidden(true)
-        .onAppear {
-            feedback.prepare()
-            if uiImages.isEmpty {
-                dismiss()
-                return
-            }
-            currentIndex = min(max(currentIndex, 0), uiImages.count - 1)
-        }
-    }
-
-    private var headerOverlay: some View {
-        HStack(alignment: .top) {
-            Button(action: { dismiss() }) {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 18, weight: .semibold))
-                    .padding(12)
-                    .background(.ultraThinMaterial)
-                    .clipShape(Circle())
-            }
-            
-            Spacer()
-            
-            VStack(spacing: 4) {
-                Text("\(currentIndex + 1) / \(uiImages.count)")
-                    .font(.system(.caption, design: .monospaced, weight: .bold))
-                Text(journal.dateFormated())
-                    .font(.caption2)
-                    .textCase(.uppercase)
-                    .opacity(0.7)
-            }
-            .padding(.vertical, 8)
-            .padding(.horizontal, 16)
-            .background(.ultraThinMaterial)
-            .clipShape(Capsule())
-            
-            Spacer()
-            
-            if let currentImageData {
-                ShareLink(item: currentImageData, preview: SharePreview("Photo du journal")) {
-                    Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 18, weight: .semibold))
-                        .padding(12)
-                        .background(.ultraThinMaterial)
-                        .clipShape(Circle())
-                }
-            } else {
-                Image(systemName: "square.and.arrow.up")
-                    .font(.system(size: 18, weight: .semibold))
-                    .padding(12)
-                    .background(.ultraThinMaterial)
-                    .clipShape(Circle())
-                    .opacity(0.4)
-            }
-        }
-        .foregroundStyle(.white)
-        .padding(.horizontal)
-        .padding(.top, 50)
-        .opacity(isControlsVisible ? 1 : 0)
-    }
-
-    private var thumbnailBar: some View {
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(uiImages.indices, id: \.self) { index in
-                        thumbnailItem(index: index)
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
-            }
-            .onChange(of: currentIndex) { _, newValue in
-                withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
-                    proxy.scrollTo(newValue, anchor: .center)
-                }
-            }
-        }
-        .background(.ultraThinMaterial.opacity(0.8))
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .padding(.horizontal, 10)
-        .padding(.bottom, 30)
-        .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(.white.opacity(0.1), lineWidth: 0.5)
-        )
-    }
-
-    @ViewBuilder
-    private func thumbnailItem(index: Int) -> some View {
-        let isSelected = currentIndex == index
-        
-        Image(uiImage: uiImages[index])
-            .resizable()
-            .aspectRatio(contentMode: .fill)
-            .frame(width: isSelected ? 55 : 42, height: isSelected ? 55 : 42)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(isSelected ? .white : .clear, lineWidth: 2)
-            )
-            .scaleEffect(isSelected ? 1.0 : 0.9)
-            .opacity(isSelected ? 1.0 : 0.6)
-            .onTapGesture {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                    currentIndex = index
-                }
-            }
-            .animation(.interactiveSpring, value: currentIndex)
+        JournalPhotoViewer(photos: photos, selectedID: initialID)
     }
 }
 
-// MARK: - Moteur de Zoom Pro avec Double Tap
 struct ZoomableScrollView<Content: View>: UIViewRepresentable {
     private var content: Content
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     init(@ViewBuilder content: () -> Content) { self.content = content() }
 
     func makeUIView(context: Context) -> UIScrollView {
@@ -215,18 +54,22 @@ struct ZoomableScrollView<Content: View>: UIViewRepresentable {
     }
 
     func makeCoordinator() -> Coordinator {
-        return Coordinator(hostingController: UIHostingController(rootView: content))
+        return Coordinator(hostingController: UIHostingController(rootView: content), reduceMotion: reduceMotion)
     }
 
     func updateUIView(_ uiView: UIScrollView, context: Context) {
         context.coordinator.hostingController.rootView = content
+        context.coordinator.reduceMotion = reduceMotion
     }
 
     class Coordinator: NSObject, UIScrollViewDelegate {
         var hostingController: UIHostingController<Content>
 
-        init(hostingController: UIHostingController<Content>) {
+        var reduceMotion: Bool
+
+        init(hostingController: UIHostingController<Content>, reduceMotion: Bool) {
             self.hostingController = hostingController
+            self.reduceMotion = reduceMotion
         }
 
         func viewForZooming(in scrollView: UIScrollView) -> UIView? {
@@ -236,16 +79,10 @@ struct ZoomableScrollView<Content: View>: UIViewRepresentable {
         @objc func handleDoubleTap(_ gesture: UITapGestureRecognizer) {
             guard let scrollView = gesture.view as? UIScrollView else { return }
             if scrollView.zoomScale > 1 {
-                scrollView.setZoomScale(1, animated: true)
+                scrollView.setZoomScale(1, animated: !reduceMotion)
             } else {
-                scrollView.setZoomScale(3, animated: true)
+                scrollView.setZoomScale(3, animated: !reduceMotion)
             }
         }
-    }
-}
-
-#Preview {
-    NavigationStack {
-        ImageDetailView(journal: .preview1)
     }
 }

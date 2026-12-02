@@ -16,6 +16,7 @@ struct JournalRow: View {
     let onDelete: (Journal) -> Void
 
     var body: some View {
+        let moments = journal.moments
         VStack(spacing: 0) {
             JournalImagesView(journal: journal)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -39,6 +40,14 @@ struct JournalRow: View {
                     .lineLimit(isExpanded ? nil : 3)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
+
+                if isExpanded {
+                    JournalMomentsView(moments: moments)
+                } else if !moments.isEmpty {
+                    Label("Moments ajoutés : \(moments.count)", systemImage: "sparkles")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
 
                 HStack {
                     Text(journal.date, style: .date)

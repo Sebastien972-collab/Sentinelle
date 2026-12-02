@@ -30,7 +30,7 @@ final class WellbeingAssistantServiceTests: XCTestCase {
         }
     }
 
-    func test_appleIntelligenceUnsupported_forcesLocalSource() async throws {
+    func test_appleIntelligenceUnsupported_reportsUnavailableForRewriting() async {
         let service = WellbeingAssistantService(
             availabilityProvider: MockWellbeingAssistantAvailabilityProvider(
                 isAppleIntelligenceSupportedByDevice: false,
@@ -38,18 +38,22 @@ final class WellbeingAssistantServiceTests: XCTestCase {
             ),
             preferencesStore: ephemeralStore()
         )
-        // Préférence utilisateur "Apple Intelligence" activée mais appareil non compatible :
-        // doit basculer automatiquement sur local.
+        // Les analyses restent locales, mais aucun faux texte de remplacement
+        // ne doit être fabriqué pour une reformulation indisponible.
         var prefs = WellbeingAssistantPreferences.default
         prefs.useAdvancedIntelligenceIfAvailable = true
         service.updatePreferences(prefs)
 
         XCTAssertFalse(service.shouldUseAppleIntelligence)
 
-        let result = try await service.rephraseEntry(
-            JournalEntrySnapshotFactory.make(text: "Journée chargée")
-        )
-        XCTAssertEqual(result.source, .local)
+        do {
+            _ = try await service.rephraseEntry(JournalEntrySnapshotFactory.make(text: "Journée chargée"))
+            XCTFail("Expected unavailable error")
+        } catch let error as AssistantError {
+            XCTAssertEqual(error, .unavailable)
+        } catch {
+            XCTFail("Unexpected error: \(error)")
+        }
     }
 
     func test_appleIntelligenceSupportedButUnavailable_doesNotUseAdvanced() {
@@ -76,6 +80,28 @@ final class WellbeingAssistantServiceTests: XCTestCase {
         prefs.preferLocalAnalysisOnly = true
         service.updatePreferences(prefs)
         XCTAssertFalse(service.shouldUseAppleIntelligence)
+    }
+
+    func test_localOnlyPreferenceDoesNotReturnAReplacementForTheJournal() async {
+        let service = WellbeingAssistantService(
+            availabilityProvider: MockWellbeingAssistantAvailabilityProvider(
+                isAppleIntelligenceSupportedByDevice: true,
+                isAppleIntelligenceAvailable: true
+            ),
+            preferencesStore: ephemeralStore()
+        )
+        var preferences = WellbeingAssistantPreferences.default
+        preferences.preferLocalAnalysisOnly = true
+        service.updatePreferences(preferences)
+
+        do {
+            _ = try await service.rephraseEntry(JournalEntrySnapshotFactory.make(text: "Journée calme"), mode: .correct)
+            XCTFail("Expected a preference error, not a heuristic replacement")
+        } catch let error as AssistantError {
+            XCTAssertEqual(error, .rephrasingDisabledByPreference)
+        } catch {
+            XCTFail("Unexpected error: \(error)")
+        }
     }
 
     func test_disablingAssistant_alsoDisablesAdvancedFlag() {

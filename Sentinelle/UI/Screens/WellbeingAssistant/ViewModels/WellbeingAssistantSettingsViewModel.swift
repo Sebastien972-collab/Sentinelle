@@ -27,20 +27,20 @@ final class WellbeingAssistantSettingsViewModel {
     var appleIntelligenceStatusMessage: String? {
         guard shouldShowAppleIntelligenceOption else { return nil }
         if canEnableAppleIntelligence {
-            return "Les fonctionnalités intelligentes avancées sont disponibles sur cet appareil."
+            return String(localized: "Apple Intelligence est disponible sur cet appareil pour l'aide à la rédaction et les synthèses.")
         }
-        return "Les fonctionnalités intelligentes avancées ne sont pas disponibles actuellement sur cet appareil. Noctis utilise l'analyse locale."
+        return String(localized: "Apple Intelligence n'est pas disponible actuellement. Les suggestions et analyses locales restent accessibles ; la reformulation est indisponible.")
     }
 
     var introMessage: String {
         if shouldShowAppleIntelligenceOption {
-            return "Noctis peut utiliser des fonctionnalités intelligentes avancées lorsque votre appareil les prend en charge. Vous pouvez aussi choisir de conserver une analyse locale uniquement."
+            return String(localized: "Apple Intelligence peut corriger, reformuler, fluidifier ou raccourcir vos entrées, sur cet appareil. Vous choisissez toujours si vous appliquez une proposition.")
         }
-        return "Noctis peut vous proposer des suggestions et des synthèses générées localement à partir de vos entrées, tags et humeurs."
+        return String(localized: "Les suggestions et synthèses restent disponibles localement. La reformulation nécessite un appareil compatible avec Apple Intelligence.")
     }
 
     var privacyFooter: String {
-        "Noctis privilégie l'analyse locale lorsque c'est possible. Vous pouvez désactiver l'assistant à tout moment."
+        String(localized: "L'assistant traite vos textes sur cet appareil. Vous pouvez le désactiver à tout moment.")
     }
 
     // MARK: - Actions

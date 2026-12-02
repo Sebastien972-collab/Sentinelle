@@ -28,7 +28,7 @@ struct WellbeingAssistantAvailabilityState: Equatable {
 
 /// Source effective utilisée pour produire un résultat. Permet aux vues
 /// d'expliquer à l'utilisateur d'où vient une analyse, sans exposer de détails techniques.
-enum WellbeingAnalysisSource: Equatable {
+enum WellbeingAnalysisSource: Equatable, Sendable {
     case local
     case appleIntelligence
 }

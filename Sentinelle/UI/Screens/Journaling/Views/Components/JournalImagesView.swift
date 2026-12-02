@@ -1,64 +1,24 @@
-//
-//  JournalImagesView.swift
-//  Sentinelle
-//
-//  Created by Sebby on 02/12/2024.
-//
-
 import SwiftUI
 
 struct JournalImagesView: View {
     let journal: Journal
+    @State private var photos: [JournalPhoto] = []
+
     var body: some View {
-        HStack {
-            // Affiche les images
-            if journal.imageData.count == 1,
-               let imageData = journal.imageData.first,
-               let uiImage = UIImage(data: imageData) {
-                // Une seule image : pleine largeur
-                NavigationLink {
-                    ImageDetailView(journal: journal)
-                } label: {
-                    Image(uiImage: uiImage)
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-                        .frame(maxWidth: .infinity, maxHeight: 300)
-                        .clipped()
-                        .clipShape(RoundedRectangle(cornerRadius:10.5))
-                        .padding(3)
+        Group {
+            if !photos.isEmpty {
+                JournalPhotoCarousel(photos: photos)
+            }
+        }
+        .onChange(of: journal.imageData, initial: true) { _, data in
+            // Reuse identities when the author reorders the saved attachments.
+            var previous = photos
+            photos = data.map { bytes in
+                if let index = previous.firstIndex(where: { $0.data == bytes }) {
+                    return previous.remove(at: index)
                 }
-
-                
-                
-            } else if journal.imageData.count > 1 {
-                // Plusieurs images : grille horizontale
-                ScrollView(.horizontal) {
-                    LazyHGrid(rows: [GridItem(.flexible(minimum: 100))], spacing: 10) {
-                        ForEach(0..<journal.imageData.count, id: \.self) { index in
-                            if let uiImage = UIImage(data: journal.imageData[index]) {
-                                NavigationLink {
-                                    ImageDetailView(journal: journal, currentIndex: index)
-                                } label: {
-                                    Image(uiImage: uiImage)
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(height: 300)
-                                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                                    }
-                                .buttonStyle(.plain)
-
-                            }
-                        }
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: 300)
-                .background(Color.gray.opacity(0.1))
-                .padding()
+                return JournalPhoto(data: bytes)
             }
         }
     }
-}
-
-#Preview {
-    JournalImagesView(journal: .preview1)
 }

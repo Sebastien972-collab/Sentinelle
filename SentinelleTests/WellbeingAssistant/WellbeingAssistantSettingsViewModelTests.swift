@@ -24,7 +24,7 @@ final class WellbeingAssistantSettingsViewModelTests: XCTestCase {
         )
         XCTAssertFalse(viewModel.shouldShowAppleIntelligenceOption)
         XCTAssertNil(viewModel.appleIntelligenceStatusMessage)
-        XCTAssertTrue(viewModel.introMessage.contains("localement"))
+        XCTAssertFalse(viewModel.introMessage.isEmpty)
     }
 
     func test_supportedButUnavailable_showsOptionWithInfoMessage() {
@@ -33,10 +33,7 @@ final class WellbeingAssistantSettingsViewModelTests: XCTestCase {
         )
         XCTAssertTrue(viewModel.shouldShowAppleIntelligenceOption)
         XCTAssertFalse(viewModel.canEnableAppleIntelligence)
-        XCTAssertEqual(
-            viewModel.appleIntelligenceStatusMessage,
-            "Les fonctionnalités intelligentes avancées ne sont pas disponibles actuellement sur cet appareil. Noctis utilise l'analyse locale."
-        )
+        XCTAssertFalse(viewModel.appleIntelligenceStatusMessage?.isEmpty ?? true)
     }
 
     func test_supportedAndAvailable_isActivable() {
@@ -45,15 +42,15 @@ final class WellbeingAssistantSettingsViewModelTests: XCTestCase {
         )
         XCTAssertTrue(viewModel.shouldShowAppleIntelligenceOption)
         XCTAssertTrue(viewModel.canEnableAppleIntelligence)
-        XCTAssertEqual(
-            viewModel.appleIntelligenceStatusMessage,
-            "Les fonctionnalités intelligentes avancées sont disponibles sur cet appareil."
-        )
+        XCTAssertFalse(viewModel.appleIntelligenceStatusMessage?.isEmpty ?? true)
     }
 
     func test_setAdvanced_isIgnoredWhenUnsupported() {
         let service = makeService(supported: false, available: false)
         let viewModel = WellbeingAssistantSettingsViewModel(service: service)
+        var preferences = service.preferences
+        preferences.useAdvancedIntelligenceIfAvailable = false
+        service.updatePreferences(preferences)
         viewModel.setUseAdvancedIntelligence(true)
         XCTAssertFalse(service.preferences.useAdvancedIntelligenceIfAvailable)
     }

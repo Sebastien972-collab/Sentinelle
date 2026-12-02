@@ -17,14 +17,18 @@ final class LocalWellbeingAnalyzerTests: XCTestCase {
         }
     }
 
-    func test_rephrase_returnsLocalSource() async throws {
+    func test_rephrase_doesNotFabricateAHeuristicReplacement() async {
         let analyzer = LocalWellbeingAnalyzer()
-        let result = try await analyzer.rephraseEntry(
-            JournalEntrySnapshotFactory.make(text: "Journée très chargée, j'ai du mal à tout gérer.")
-        )
-        XCTAssertEqual(result.source, .local)
-        XCTAssertFalse(result.rephrasedText.isEmpty)
-        XCTAssertTrue(result.rephrasedText.contains("Cette journée"))
+        do {
+            _ = try await analyzer.rephraseEntry(
+                JournalEntrySnapshotFactory.make(text: "Journée très chargée, j'ai du mal à tout gérer.")
+            )
+            XCTFail("A heuristic must not replace the author's words with advice")
+        } catch let error as AssistantError {
+            XCTAssertEqual(error, .unavailable)
+        } catch {
+            XCTFail("Unexpected error: \(error)")
+        }
     }
 
     // MARK: - Reflection suggestions

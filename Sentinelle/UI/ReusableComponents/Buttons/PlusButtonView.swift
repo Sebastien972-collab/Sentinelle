@@ -9,29 +9,28 @@ import SwiftUI
 
 struct PlusButtonView: View {
     @Environment(AppDependencies.self) private var dependencies
+    @ScaledMetric(relativeTo: .body) private var diameter: CGFloat = 60
+
     var action: () -> Void
+
     var body: some View {
         Button {
             NotificationManager.triggerImpactFeedback()
             action()
         } label: {
             Image(systemName: "plus")
-                .resizable()
-                .aspectRatio(contentMode: .fill)
-                .frame(width: 30, height: 30)
-                .foregroundStyle(.white)
-                .background {
-                    dependencies.appearanceManager.currentPlusButtonColor
-                        .frame(width: 60, height: 60)
-                        .overlay {
-                            Circle()
-                                .stroke(Color.white, lineWidth: 3)
-                        }
-                        .shadow(radius: 5)
-                        .clipShape(Circle())
-                }
+                .font(.system(size: 26, weight: .semibold))
+                .foregroundStyle(.primary)
+                .frame(width: max(60, min(diameter, 80)), height: max(60, min(diameter, 80)))
+                .contentShape(Circle())
+                .glassEffect(
+                    .regular.tint(dependencies.appearanceManager.currentPlusButtonColor).interactive(),
+                    in: .circle
+                )
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(.plain)
+        .accessibilityLabel("Ajouter une entrée")
+        .accessibilityHint("Ouvre une nouvelle page de journal.")
     }
 }
 
