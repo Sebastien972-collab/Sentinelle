@@ -32,7 +32,7 @@ struct MoodTagCorrelationView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Souvent associé à \(correlation.dominantMood.rawValue.lowercased())")
                     .font(.footnote)
-                Text("\(correlation.occurrences) sur \(correlation.totalForTag) apparition\(correlation.totalForTag > 1 ? "s" : "")")
+                Text("\(correlation.occurrences) sur \(correlation.totalForTag) apparition")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }

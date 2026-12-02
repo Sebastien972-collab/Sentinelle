@@ -3,12 +3,17 @@
   "strings" : {
     "CFBundleDisplayName" : {
       "comment" : "Bundle display name",
-      "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Noctis"
+            "state" : "machine_translated",
+            "value" : "Sentinelle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sentinelle"
           }
         }
       }
@@ -20,6 +25,12 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : "Sentinelle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
             "value" : "Sentinelle"
           }
         }
@@ -36,44 +47,59 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Écoutez les morceaux de votre journal dans l’app avec Apple Music."
+            "state" : "machine_translated",
+            "value" : "Écoutez les morceaux de votre journal dans l’app avec Apple Music."
           }
         }
       }
     },
     "NSFaceIDUsageDescription" : {
       "comment" : "Privacy - Face ID Usage Description",
-      "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Déverrouillez l'application en utilisant Face ID. Et gardez vos secrets cachés"
+            "state" : "machine_translated",
+            "value" : "Use Face ID to unlock the app and keep your journal private."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Utilisez Face ID pour déverrouiller l’app et préserver la confidentialité de votre journal."
           }
         }
       }
     },
     "NSHealthShareUsageDescription" : {
       "comment" : "Privacy - Health Share Usage Description",
-      "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Noctis peut lire vos états d'esprit pour enrichir vos tendances de bien-être."
+            "state" : "machine_translated",
+            "value" : "Sentinelle can read your states of mind to enrich your well-being trends."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sentinelle peut lire vos états d’esprit pour enrichir vos tendances de bien-être."
           }
         }
       }
     },
     "NSHealthUpdateUsageDescription" : {
       "comment" : "Privacy - Health Update Usage Description",
-      "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Noctis enregistre l'humeur de vos entrées de journal dans Apple Santé (État d'esprit)."
+            "state" : "machine_translated",
+            "value" : "Sentinelle saves the moods from your journal entries to State of Mind in Apple Health."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sentinelle enregistre l’humeur de vos entrées de journal dans Santé (État d’esprit)."
           }
         }
       }

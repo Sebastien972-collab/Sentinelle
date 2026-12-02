@@ -12,19 +12,19 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		CFAE000000000000000000CA /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 63D20F9F2CD6D32800BAA3B1 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 63D20FA62CD6D32800BAA3B1;
-			remoteInfo = Sentinelle;
-		};
 		CFAE000000000000000000A6 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 63D20F9F2CD6D32800BAA3B1 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = CFAE000000000000000000B0;
 			remoteInfo = SentinelleWidgetExtension;
+		};
+		CFAE000000000000000000CA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 63D20F9F2CD6D32800BAA3B1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 63D20FA62CD6D32800BAA3B1;
+			remoteInfo = Sentinelle;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -43,29 +43,14 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		CFAE000000000000000000C8 /* SentinelleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SentinelleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		63D20FA72CD6D32800BAA3B1 /* Sentinelle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sentinelle.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		CF3179752FD2BF2D003B0CB9 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
-		CF354B1F2FECC13200D4E057 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 		CF4A519E2F313BC4003BB358 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		CF8490772FECC01C00D1C216 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
-		CF8C5B192F6DBA6C0045AF26 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
-		CF8E737B2FD2DE9F005CD2C4 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
+		CF89E2E330C0BCBF00877E3C /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 		CFAE000000000000000000A1 /* SentinelleWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SentinelleWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		CFB203142F579EAF004906A0 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
-		CFBC892830309157001F17AE /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
-		CFE9F0042FECC1D50042FA33 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
-		CFEEAEF42FC72A1600BFC361 /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
+		CFAE000000000000000000C8 /* SentinelleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SentinelleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		CFAE000000000000000000CB /* Exceptions for "SentinelleTests" folder in "SentinelleTests" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				README.md,
-			);
-			target = CFAE000000000000000000C0 /* SentinelleTests */;
-		};
 		63D20FB72CD6D32A00BAA3B1 /* Exceptions for "Sentinelle" folder in "Sentinelle" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -80,17 +65,16 @@
 			);
 			target = CFAE000000000000000000B0 /* SentinelleWidgetExtension */;
 		};
+		CFAE000000000000000000CB /* Exceptions for "SentinelleTests" folder in "SentinelleTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				README.md,
+			);
+			target = CFAE000000000000000000C0 /* SentinelleTests */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		CFAE000000000000000000C7 /* SentinelleTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				CFAE000000000000000000CB /* Exceptions for "SentinelleTests" folder in "SentinelleTests" target */,
-			);
-			path = SentinelleTests;
-			sourceTree = "<group>";
-		};
 		63D20FA92CD6D32800BAA3B1 /* Sentinelle */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -107,16 +91,17 @@
 			path = SentinelleWidget;
 			sourceTree = "<group>";
 		};
+		CFAE000000000000000000C7 /* SentinelleTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CFAE000000000000000000CB /* Exceptions for "SentinelleTests" folder in "SentinelleTests" target */,
+			);
+			path = SentinelleTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		CFAE000000000000000000C3 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		63D20FA42CD6D32800BAA3B1 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -125,6 +110,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		CFAE000000000000000000B3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CFAE000000000000000000C3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -142,7 +134,6 @@
 				CFAE000000000000000000A3 /* SentinelleWidget */,
 				CFAE000000000000000000C7 /* SentinelleTests */,
 				63D20FA82CD6D32800BAA3B1 /* Products */,
-				CFBC888F30309156001F17AE /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -156,62 +147,7 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		CF3179762FD2BF2D003B0CB9 /* Products */ = {
-			isa = PBXGroup;
-			name = Products;
-			sourceTree = "<group>";
-		};
-		CF354B202FECC13200D4E057 /* Products */ = {
-			isa = PBXGroup;
-			name = Products;
-			sourceTree = "<group>";
-		};
-		CF8490782FECC01C00D1C216 /* Products */ = {
-			isa = PBXGroup;
-			name = Products;
-			sourceTree = "<group>";
-		};
-		CF8C5B1A2F6DBA6C0045AF26 /* Products */ = {
-			isa = PBXGroup;
-			name = Products;
-			sourceTree = "<group>";
-		};
-		CF8E737C2FD2DE9F005CD2C4 /* Products */ = {
-			isa = PBXGroup;
-			name = Products;
-			sourceTree = "<group>";
-		};
-		CFB203152F579EAF004906A0 /* Products */ = {
-			isa = PBXGroup;
-			name = Products;
-			sourceTree = "<group>";
-		};
-		CFBC888F30309156001F17AE /* Recovered References */ = {
-			isa = PBXGroup;
-			children = (
-				CF8E737B2FD2DE9F005CD2C4 /* Sentinelle.xcodeproj */,
-				CFE9F0042FECC1D50042FA33 /* Sentinelle.xcodeproj */,
-				CFEEAEF42FC72A1600BFC361 /* Sentinelle.xcodeproj */,
-				CFB203142F579EAF004906A0 /* Sentinelle.xcodeproj */,
-				CF8490772FECC01C00D1C216 /* Sentinelle.xcodeproj */,
-				CF3179752FD2BF2D003B0CB9 /* Sentinelle.xcodeproj */,
-				CF354B1F2FECC13200D4E057 /* Sentinelle.xcodeproj */,
-				CF8C5B192F6DBA6C0045AF26 /* Sentinelle.xcodeproj */,
-			);
-			name = "Recovered References";
-			sourceTree = "<group>";
-		};
-		CFBC892930309157001F17AE /* Products */ = {
-			isa = PBXGroup;
-			name = Products;
-			sourceTree = "<group>";
-		};
-		CFE9F0052FECC1D50042FA33 /* Products */ = {
-			isa = PBXGroup;
-			name = Products;
-			sourceTree = "<group>";
-		};
-		CFEEAEF52FC72A1600BFC361 /* Products */ = {
+		CF89E2E430C0BCBF00877E3C /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -219,29 +155,6 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		CFAE000000000000000000C0 /* SentinelleTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = CFAE000000000000000000C1 /* Build configuration list for PBXNativeTarget "SentinelleTests" */;
-			buildPhases = (
-				CFAE000000000000000000C2 /* Sources */,
-				CFAE000000000000000000C3 /* Frameworks */,
-				CFAE000000000000000000C4 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				CFAE000000000000000000C9 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				CFAE000000000000000000C7 /* SentinelleTests */,
-			);
-			name = SentinelleTests;
-			packageProductDependencies = (
-			);
-			productName = SentinelleTests;
-			productReference = CFAE000000000000000000C8 /* SentinelleTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
 		63D20FA62CD6D32800BAA3B1 /* Sentinelle */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 63D20FB82CD6D32A00BAA3B1 /* Build configuration list for PBXNativeTarget "Sentinelle" */;
@@ -288,6 +201,29 @@
 			productReference = CFAE000000000000000000A1 /* SentinelleWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		CFAE000000000000000000C0 /* SentinelleTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFAE000000000000000000C1 /* Build configuration list for PBXNativeTarget "SentinelleTests" */;
+			buildPhases = (
+				CFAE000000000000000000C2 /* Sources */,
+				CFAE000000000000000000C3 /* Frameworks */,
+				CFAE000000000000000000C4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CFAE000000000000000000C9 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CFAE000000000000000000C7 /* SentinelleTests */,
+			);
+			name = SentinelleTests;
+			packageProductDependencies = (
+			);
+			productName = SentinelleTests;
+			productReference = CFAE000000000000000000C8 /* SentinelleTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -298,12 +234,12 @@
 				LastSwiftUpdateCheck = 1610;
 				LastUpgradeCheck = 2620;
 				TargetAttributes = {
+					63D20FA62CD6D32800BAA3B1 = {
+						CreatedOnToolsVersion = 16.1;
+					};
 					CFAE000000000000000000C0 = {
 						CreatedOnToolsVersion = 26.0;
 						TestTargetID = 63D20FA62CD6D32800BAA3B1;
-					};
-					63D20FA62CD6D32800BAA3B1 = {
-						CreatedOnToolsVersion = 16.1;
 					};
 				};
 			};
@@ -322,40 +258,8 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = CFEEAEF52FC72A1600BFC361 /* Products */;
-					ProjectRef = CFEEAEF42FC72A1600BFC361 /* Sentinelle.xcodeproj */;
-				},
-				{
-					ProductGroup = CFB203152F579EAF004906A0 /* Products */;
-					ProjectRef = CFB203142F579EAF004906A0 /* Sentinelle.xcodeproj */;
-				},
-				{
-					ProductGroup = CF8490782FECC01C00D1C216 /* Products */;
-					ProjectRef = CF8490772FECC01C00D1C216 /* Sentinelle.xcodeproj */;
-				},
-				{
-					ProductGroup = CF3179762FD2BF2D003B0CB9 /* Products */;
-					ProjectRef = CF3179752FD2BF2D003B0CB9 /* Sentinelle.xcodeproj */;
-				},
-				{
-					ProductGroup = CF354B202FECC13200D4E057 /* Products */;
-					ProjectRef = CF354B1F2FECC13200D4E057 /* Sentinelle.xcodeproj */;
-				},
-				{
-					ProductGroup = CF8C5B1A2F6DBA6C0045AF26 /* Products */;
-					ProjectRef = CF8C5B192F6DBA6C0045AF26 /* Sentinelle.xcodeproj */;
-				},
-				{
-					ProductGroup = CF8E737C2FD2DE9F005CD2C4 /* Products */;
-					ProjectRef = CF8E737B2FD2DE9F005CD2C4 /* Sentinelle.xcodeproj */;
-				},
-				{
-					ProductGroup = CFE9F0052FECC1D50042FA33 /* Products */;
-					ProjectRef = CFE9F0042FECC1D50042FA33 /* Sentinelle.xcodeproj */;
-				},
-				{
-					ProductGroup = CFBC892930309157001F17AE /* Products */;
-					ProjectRef = CFBC892830309157001F17AE /* Sentinelle.xcodeproj */;
+					ProductGroup = CF89E2E430C0BCBF00877E3C /* Products */;
+					ProjectRef = CF89E2E330C0BCBF00877E3C /* Sentinelle.xcodeproj */;
 				},
 			);
 			projectRoot = "";
@@ -368,13 +272,6 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		CFAE000000000000000000C4 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		63D20FA52CD6D32800BAA3B1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -390,16 +287,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXResourcesBuildPhase section */
-
-/* Begin PBXSourcesBuildPhase section */
-		CFAE000000000000000000C2 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
+		CFAE000000000000000000C4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
 		63D20FA32CD6D32800BAA3B1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -414,66 +311,29 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CFAE000000000000000000C2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		CFAE000000000000000000C9 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 63D20FA62CD6D32800BAA3B1 /* Sentinelle */;
-			targetProxy = CFAE000000000000000000CA /* PBXContainerItemProxy */;
-		};
 		CFAE000000000000000000A7 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = CFAE000000000000000000B0 /* SentinelleWidgetExtension */;
 			targetProxy = CFAE000000000000000000A6 /* PBXContainerItemProxy */;
 		};
+		CFAE000000000000000000C9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 63D20FA62CD6D32800BAA3B1 /* Sentinelle */;
+			targetProxy = CFAE000000000000000000CA /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		CFAE000000000000000000C5 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry.SentinelleTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sentinelle.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sentinelle";
-			};
-			name = Debug;
-		};
-		CFAE000000000000000000C6 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry.SentinelleTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sentinelle.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sentinelle";
-			};
-			name = Release;
-		};
 		63D20FB92CD6D32A00BAA3B1 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -745,18 +605,53 @@
 			};
 			name = Release;
 		};
+		CFAE000000000000000000C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry.SentinelleTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sentinelle.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sentinelle";
+			};
+			name = Debug;
+		};
+		CFAE000000000000000000C6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry.SentinelleTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sentinelle.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sentinelle";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		CFAE000000000000000000C1 /* Build configuration list for PBXNativeTarget "SentinelleTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				CFAE000000000000000000C5 /* Debug */,
-				CFAE000000000000000000C6 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		63D20FA22CD6D32800BAA3B1 /* Build configuration list for PBXProject "Sentinelle" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -780,6 +675,15 @@
 			buildConfigurations = (
 				CFAE000000000000000000B5 /* Debug */,
 				CFAE000000000000000000B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CFAE000000000000000000C1 /* Build configuration list for PBXNativeTarget "SentinelleTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CFAE000000000000000000C5 /* Debug */,
+				CFAE000000000000000000C6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

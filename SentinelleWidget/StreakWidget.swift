@@ -135,7 +135,7 @@ struct StreakWidgetEntryView: View {
         HStack {
             Image(systemName: "flame.fill")
             VStack(alignment: .leading) {
-                Text("\(entry.currentStreak) \(entry.currentStreak > 1 ? "jours" : "jour")")
+                Text("\(entry.currentStreak) jour")
                     .font(.headline)
                 Text(entry.hasWrittenToday ? "Journal rempli ✓" : "Écrivez aujourd'hui")
                     .font(.caption)

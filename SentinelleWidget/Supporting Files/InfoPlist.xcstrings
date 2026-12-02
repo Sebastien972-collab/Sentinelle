@@ -3,12 +3,17 @@
   "strings" : {
     "CFBundleDisplayName" : {
       "comment" : "Bundle display name",
-      "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Noctis"
+            "state" : "machine_translated",
+            "value" : "Sentinelle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sentinelle"
           }
         }
       }
@@ -22,6 +27,12 @@
             "state" : "new",
             "value" : "SentinelleWidgetExtension"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SentinelleWidgetExtension"
+          }
         }
       }
     },
@@ -32,6 +43,12 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : ""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
             "value" : ""
           }
         }

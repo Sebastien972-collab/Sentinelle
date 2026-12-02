@@ -17,7 +17,6 @@ struct CapsuleRowView: View {
                     HStack {
                         Text("Créer le:")
                         Text(capsule.creationDate, style: .date)
-                            .environment(\.locale, Locale(identifier: "fr_FR"))
                             
                     }
                     .fontWeight(.heavy)

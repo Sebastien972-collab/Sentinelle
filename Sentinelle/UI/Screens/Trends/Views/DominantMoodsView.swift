@@ -49,7 +49,7 @@ struct DominantMoodsView: View {
             Text(mood.moodType.rawValue)
                 .font(.subheadline)
             Spacer()
-            Text("\(mood.count) entrée\(mood.count > 1 ? "s" : "")")
+            Text("\(mood.count) entrée")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Text("\(mood.sharePercent)%")

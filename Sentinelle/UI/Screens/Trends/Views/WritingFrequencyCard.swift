@@ -10,7 +10,7 @@ struct WritingFrequencyCard: View {
             subtitle: stats.regularityLabel
         ) {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Vous avez écrit \(stats.activeDays) jour\(stats.activeDays > 1 ? "s" : "") sur les \(period.days) derniers jours.")
+                Text("Vous avez écrit \(stats.activeDays) jour sur les \(period.days) derniers jours.")
                     .font(.subheadline)
                     .foregroundStyle(.primary)
 
