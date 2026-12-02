@@ -12,7 +12,7 @@ import JournalingSuggestions
 
 struct JournalsManagerSheetView: View {
     @Environment(AppDependencies.self) private var dependencies
-    let buttonTitle = "Montrer mes événements personnels"
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         @Bindable var viewModel = dependencies.journalViewModel
@@ -29,7 +29,7 @@ struct JournalsManagerSheetView: View {
                     }
 #if canImport(JournalingSuggestions)
                     JournalingSuggestionsPicker {
-                        Label(buttonTitle, systemImage:"wand.and.sparkles")
+                        Label("Ajouter un moment", systemImage:"wand.and.sparkles")
                             .font(.headline)
                             .foregroundColor(.white)
                             .padding()
@@ -41,9 +41,8 @@ struct JournalsManagerSheetView: View {
                             )
                             .padding()
                     } onCompletion: { suggestion in
-                        let journal = await Journal.convertSuggestionToJournal(suggestion)
-                        viewModel.draft = JournalDraft(journal: journal)
-                        viewModel.isEditorPresented = true
+                        if !viewModel.isEditorPresented { viewModel.startCreating() }
+                        await viewModel.importSuggestion(suggestion)
                     }
 #endif
                     Spacer()
@@ -54,6 +53,7 @@ struct JournalsManagerSheetView: View {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Annuler") {
                             viewModel.closeEditor()
+                            dismiss()
                         }
                     }
                 }
@@ -69,7 +69,7 @@ struct JournalsManagerSheetView: View {
 
 
 struct AddJournalButtonView: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImageName: String?
     var action: () -> Void
     var body: some View {

@@ -17,6 +17,14 @@ class Journal: Identifiable {
     var text: String = ""
     var dailyMood: String = MoodType.neutral.rawValue
     var imageData: [Data] = []
+    // Additive optional attribute: existing stores migrate without replacing
+    // entries or changing the image schema; compatible with CloudKit defaults.
+    @Attribute(.externalStorage) var momentsData: Data? = nil
+
+    var moments: [JournalMoment] {
+        guard let momentsData else { return [] }
+        return (try? JSONDecoder().decode([JournalMoment].self, from: momentsData)) ?? []
+    }
     
     init(date: Date, title: String, text: String, dailyMood: MoodType) {
         self.date = date

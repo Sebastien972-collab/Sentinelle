@@ -7,13 +7,14 @@ import Observation
 /// - les préférences utilisateur,
 /// - la disponibilité Apple Intelligence,
 /// - le choix automatique du moteur (Apple Intelligence ou local),
-/// - le fallback systématique vers le local en cas d'indisponibilité.
+/// - le fallback local des analyses ; la réécriture signale l'indisponibilité
+///   plutôt que de fabriquer un texte à partir d'une heuristique.
 ///
 /// Les vues ne consomment que cette façade via leur ViewModel. Elles n'ont
 /// jamais à connaître l'existence d'Apple Intelligence ni du modèle d'appareil.
 @MainActor
 @Observable
-final class WellbeingAssistantService {
+final class WellbeingAssistantService: JournalRephrasing {
 
     private let availabilityProvider: WellbeingAssistantAvailabilityProviding
     private let preferencesStore: WellbeingAssistantPreferencesStore
@@ -53,6 +54,8 @@ final class WellbeingAssistantService {
     /// `false` couvre : préférence désactivée OU absence d'entrées disponibles.
     var isAssistantActive: Bool { preferences.isEnabled }
 
+    var isRephrasingEnabled: Bool { preferences.isEnabled && preferences.enableRephrasing }
+
     /// Indique si on doit, à ce moment, router vers Apple Intelligence.
     /// Toujours faux si la fonctionnalité n'est pas vraiment utilisable :
     /// l'utilisateur ne peut donc pas se retrouver avec une fonctionnalité cassée.
@@ -65,10 +68,20 @@ final class WellbeingAssistantService {
 
     // MARK: - Public analysis API
 
-    func rephraseEntry(_ entry: JournalEntrySnapshot) async throws -> WellbeingRephraseResult {
+    func rephraseEntry(
+        _ entry: JournalEntrySnapshot,
+        mode: JournalRewriteMode = .rephrase
+    ) async throws -> WellbeingRephraseResult {
+        try Task.checkCancellation()
         try requireEnabled()
         guard preferences.enableRephrasing else { throw AssistantError.disabled }
-        return try await analyzer().rephraseEntry(entry)
+        try JournalRewritePrompt.validate(entry.text)
+        guard preferences.useAdvancedIntelligenceIfAvailable, !preferences.preferLocalAnalysisOnly else {
+            throw AssistantError.rephrasingDisabledByPreference
+        }
+        refreshAvailability()
+        guard availability.isAppleIntelligenceAvailable else { throw AssistantError.unavailable }
+        return try await advancedAnalyzer.rephraseEntry(entry, mode: mode)
     }
 
     func reflectionSuggestions(for entry: JournalEntrySnapshot) async throws -> [ReflectionSuggestion] {

@@ -1,11 +1,3 @@
-//
-//  NoteEditorView.swift
-//  Sentinelle
-//
-//  Created by Sébastien DAGUIN on 15/01/2026.
-//
-
-
 import SwiftUI
 import PhotosUI
 #if canImport(JournalingSuggestions)
@@ -15,211 +7,224 @@ import JournalingSuggestions
 struct NoteEditorView: View {
     @Environment(AppDependencies.self) private var dependencies
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.dismiss) private var dismiss
-    @State private var selectedItems = [PhotosPickerItem]()
-    @State private var moodViewIsPresented: Bool = false
+    @State private var selectedItems: [PhotosPickerItem] = []
+    @State private var isPhotoPickerPresented = false
+    @State private var moodViewIsPresented = false
     @State private var rephraseSheetEntry: JournalEntrySnapshot?
+    @State private var showRewriteConflict = false
     @FocusState private var focusedField: Field?
 
-    enum Field {
-        case title, text
-    }
+    private enum Field { case title, text }
 
     private var canRephrase: Bool {
-        let prefs = dependencies.wellbeingAssistantService.preferences
-        let hasText = !dependencies.journalViewModel.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        return prefs.isEnabled && prefs.enableRephrasing && hasText
+        let preferences = dependencies.wellbeingAssistantService.preferences
+        return preferences.isEnabled && preferences.enableRephrasing
+            && !dependencies.journalViewModel.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
-    private func currentDraftSnapshot() -> JournalEntrySnapshot {
-        let draft = dependencies.journalViewModel.draft
-        return JournalEntrySnapshot(
-            id: UUID().uuidString,
-            date: draft.date,
-            title: draft.title,
-            text: draft.text,
-            moodType: draft.dailyMood
-        )
+    private var canAddPhotos: Bool {
+        let model = dependencies.journalViewModel
+        return model.draft.remainingPhotoCapacity > 0 && !model.isImportingPhotos && !model.isImportingSuggestion
     }
-    
+
     var body: some View {
         @Bindable var viewModel = dependencies.journalViewModel
 
-        NavigationStack {
-            VStack(spacing: 0) {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 15) {
-                        TextField("Titre", text: $viewModel.draft.title)
-                            .font(.system(size: 24, weight: .bold))
-                            .foregroundStyle(.primary)
-                            .focused($focusedField, equals: .title)
-                        if !viewModel.draft.imageData.isEmpty {
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                layoutPhotos()
-                            }
-                            .frame(height: 110)
-                        }
-                        
-                        TextField("Commencer à écrire...", text: $viewModel.draft.text, axis: .vertical)
-                            .foregroundStyle(.primary)
-                            .focused($focusedField, equals: .text)
-                            .lineLimit(5...)
-                    }
-                    .padding()
-                }
-                
-                customToolbar
-            }
-            .background(Color(uiColor: .systemBackground).edgesIgnoringSafeArea(.all))
-            .toolbar {
-                ToolbarItemGroup(placement: .navigationBarTrailing) {
-                    HStack(spacing: 20) {
-                        Button(action: {
-                            viewModel.closeEditor()
-                            dismiss()
-                        }) {
-                            Image(systemName: "arrow.uturn.backward")
-                        }
-                        
-                        Button(action: {
-                            viewModel.saveDraft(modelContext: modelContext)
-                            if !viewModel.showError {
-                                dismiss()
-                            }
-                        }) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .symbolRenderingMode(.palette)
-                                .foregroundStyle(.white, .blue)
-                                .font(.title3)
-                        }
-                    }
-                    .foregroundColor(.gray)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                TextField("Titre", text: $viewModel.draft.title)
+                    .font(.title2.bold())
+                    .focused($focusedField, equals: .title)
+
+                JournalPhotoCarousel(
+                    photos: viewModel.draft.photos,
+                    onAdd: canAddPhotos ? openPhotos : nil,
+                    onRemove: viewModel.removePhoto(id:),
+                    onMove: { id, offset in viewModel.draft.movePhoto(id: id, by: offset) },
+                    onRetry: viewModel.isImportingPhotos ? nil : viewModel.retryPhoto(id:)
+                )
+
+                attachmentStatus
+
+                TextField("Commencer à écrire...", text: $viewModel.draft.text, axis: .vertical)
+                    .font(.body)
+                    .focused($focusedField, equals: .text)
+                    .lineLimit(8...)
+                    .accessibilityLabel("Texte du journal")
+
+                JournalMomentsView(moments: viewModel.draft.moments) { id in
+                    viewModel.draft.moments.removeAll { $0.id == id }
                 }
             }
-            .transition(.opacity.combined(with: .move(edge: .bottom)))
-            .toolbarRole(.editor)
-            .alert("Erreur", isPresented: $viewModel.showError) {
-                Button("OK", role: .cancel) { }
-            } message: {
-                Text(viewModel.error.localizedDescription)
+            .padding()
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .background(Color(uiColor: .systemBackground))
+        .navigationTitle(viewModel.isEditing ? Text("Modifier l’entrée") : Text("Nouvelle entrée"))
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            editorToolbar
+                .padding(.horizontal)
+                .padding(.vertical, 8)
+        }
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Annuler") { viewModel.closeEditor() }
+                    .frame(minHeight: 44)
+            }
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Enregistrer", systemImage: "checkmark") {
+                    focusedField = nil
+                    viewModel.saveDraft(modelContext: modelContext)
+                }
+                .labelStyle(.iconOnly)
+                .frame(minWidth: 44, minHeight: 44)
+                .disabled(viewModel.draft.hasUnfinishedPhotos || viewModel.isImportingSuggestion)
+            }
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Terminer") { focusedField = nil }
             }
         }
-    }
-
-    private var customToolbar: some View {
-        @Bindable var viewModel = dependencies.journalViewModel
-
-        return HStack(spacing: 25) {
-            Group {
-#if canImport(JournalingSuggestions)
-                JournalingSuggestionsPicker {
-                    Image(systemName: "sparkles")
-                } onCompletion: { suggestion in
-                    let suggestionJournal = await Journal.convertSuggestionToJournal(suggestion)
-                    viewModel.draft = JournalDraft(journal: suggestionJournal)
-                }
-#endif
-                PhotosPicker(selection: $selectedItems,
-                             maxSelectionCount: 10,
-                             matching: .images) {
-                    Image(systemName: "photo")
-                }
-                .onChange(of: selectedItems) { _, _ in
-                    loadSelectedItems()
-                }
-
-                Button {
-                    moodViewIsPresented.toggle()
-                } label: {
-                    Text(Mood(type: viewModel.draft.dailyMood).icon)
-                }
-
-                if canRephrase {
-                    Button {
-                        rephraseSheetEntry = currentDraftSnapshot()
-                    } label: {
-                        Image(systemName: "wand.and.stars")
-                    }
-                    .accessibilityLabel("Reformuler en plus doux")
-                }
-            }
-            .font(.system(size: 20))
-            .foregroundColor(.primary)
-        }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 25)
-        .background(
-            Capsule()
-                .fill(.ultraThinMaterial)
-                .shadow(color: .black.opacity(0.1), radius: 5)
+        .photosPicker(
+            isPresented: $isPhotoPickerPresented,
+            selection: $selectedItems,
+            maxSelectionCount: max(1, viewModel.draft.remainingPhotoCapacity),
+            selectionBehavior: .ordered,
+            matching: .images,
+            preferredItemEncoding: .current
         )
-        .padding(.bottom, 10)
+        .onChange(of: selectedItems) { _, items in
+            guard !items.isEmpty else { return }
+            viewModel.importPhotos(items)
+            // Picker selections are temporary; the draft owns its attachments.
+            selectedItems = []
+        }
         .sheet(isPresented: $moodViewIsPresented) {
             MoodSelector(mood: Binding(
-                get: { Mood(type: dependencies.journalViewModel.draft.dailyMood) },
-                set: { newMood in
-                    dependencies.journalViewModel.draft.dailyMood = newMood.type
-                }
+                get: { Mood(type: viewModel.draft.dailyMood) },
+                set: { viewModel.draft.dailyMood = $0.type }
             ))
-                .presentationDragIndicator(.hidden)
-                .presentationDetents([.fraction(0.3)])
+            .presentationDragIndicator(.visible)
+            .presentationDetents([.medium, .large])
         }
         .sheet(item: $rephraseSheetEntry) { snapshot in
-            EntryRephraseSheet(entry: snapshot) { newText in
-                dependencies.journalViewModel.draft.text = newText
+            EntryRephraseSheet(entry: snapshot) { proposedText in
+                // iCloud, another edit, or a stale completion must never silently
+                // overwrite text that changed after this proposal was requested.
+                guard viewModel.draftIdentifier == snapshot.id, viewModel.draft.text == snapshot.text else {
+                    showRewriteConflict = true
+                    return
+                }
+                viewModel.draft.text = proposedText
             }
             .environment(dependencies)
         }
-    }
-    
-    @ViewBuilder
-    private func layoutPhotos() -> some View {
-        HStack(spacing: 12) {
-            ForEach(dependencies.journalViewModel.draft.imageData, id: \.self) { data in
-                if let uiImage = UIImage(data: data) {
-                    ZStack(alignment: .topTrailing) {
-                        Image(uiImage: uiImage)
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 100, height: 100)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                        
-                        Button(action: { removePhoto(data: data) }) {
-                            Image(systemName: "xmark.circle.fill")
-                                .foregroundStyle(.white, .black.opacity(0.7))
-                        }
-                        .padding(4)
-                    }
-                }
-            }
+        .alert("Erreur", isPresented: $viewModel.showError) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(viewModel.error.localizedDescription)
+        }
+        .alert("Le texte a changé", isPresented: $showRewriteConflict) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text("Vos modifications ont été conservées. Demandez une nouvelle proposition à partir du texte actuel.")
+        }
+        .onDisappear {
+            if !viewModel.isEditorPresented { viewModel.closeEditor() }
         }
     }
 
-    private func loadSelectedItems() {
-        Task {
-            var newImages = [Data]()
-            for item in selectedItems {
-                if let data = try? await item.loadTransferable(type: Data.self) {
-                    newImages.append(data)
+    private var editorToolbar: some View {
+        let viewModel = dependencies.journalViewModel
+        return HStack(spacing: 8) {
+#if canImport(JournalingSuggestions)
+            JournalingSuggestionsPicker {
+                Label("Ajouter un moment", systemImage: "sparkles")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            } onCompletion: { suggestion in
+                await viewModel.importSuggestion(suggestion)
+            }
+            .disabled(viewModel.isImportingSuggestion || viewModel.isImportingPhotos)
+#endif
+            Button(action: openPhotos) {
+                Label("Ajouter des photos", systemImage: "photo.badge.plus")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .disabled(!canAddPhotos)
+
+            Button {
+                focusedField = nil
+                moodViewIsPresented = true
+            } label: {
+                Text(Mood(type: viewModel.draft.dailyMood).icon)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .accessibilityLabel("Choisir mon humeur")
+
+            if canRephrase {
+                Button {
+                    focusedField = nil
+                    let draft = viewModel.draft
+                    rephraseSheetEntry = JournalEntrySnapshot(
+                        id: viewModel.draftIdentifier,
+                        date: draft.date,
+                        title: draft.title,
+                        text: draft.text,
+                        moodType: draft.dailyMood
+                    )
+                } label: {
+                    Label("Améliorer mon texte", systemImage: "wand.and.stars")
+                        .frame(maxWidth: .infinity, minHeight: 44)
                 }
             }
-            await MainActor.run {
-                dependencies.journalViewModel.draft.imageData = newImages
+        }
+        .font(.title3)
+        .labelStyle(.iconOnly)
+        .buttonStyle(.plain)
+        .padding(6)
+        .glassEffect(.regular, in: Capsule())
+    }
+
+    @ViewBuilder
+    private var attachmentStatus: some View {
+        let viewModel = dependencies.journalViewModel
+        if viewModel.isImportingPhotos {
+            VStack(alignment: .leading, spacing: 8) {
+                ProgressView(value: Double(viewModel.importedPhotoCount), total: Double(max(1, viewModel.photoImportTotal))) {
+                    Text("Importation des photos…")
+                }
+                Button("Interrompre l’importation") { viewModel.cancelPhotoImport() }
+                    .frame(minHeight: 44)
             }
+            .font(.footnote)
+        }
+        if viewModel.isImportingSuggestion {
+            ProgressView("Ajout du moment…")
+                .font(.footnote)
+        }
+        if viewModel.draft.hasUnfinishedPhotos && !viewModel.isImportingPhotos {
+            Text("Réessayez ou retirez les photos en attente pour enregistrer l’entrée.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        ForEach(Array(viewModel.attachmentNotices.enumerated()), id: \.offset) { _, notice in
+            Text(notice)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
-    
-    private func removePhoto(data: Data) {
-        if let index = dependencies.journalViewModel.draft.imageData.firstIndex(of: data) {
-            dependencies.journalViewModel.draft.imageData.remove(at: index)
-            if index < selectedItems.count {
-                selectedItems.remove(at: index)
-            }
-        }
+
+    private func openPhotos() {
+        guard canAddPhotos else { return }
+        focusedField = nil
+        isPhotoPickerPresented = true
     }
 }
 
 #Preview {
-    NoteEditorView()
+    NavigationStack { NoteEditorView() }
         .environment(AppDependencies())
 }

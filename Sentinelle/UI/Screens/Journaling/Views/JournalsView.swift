@@ -12,7 +12,6 @@ struct JournalsView: View {
     @Environment(AppDependencies.self) private var dependencies
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Journal.date, order: .reverse) private var journals: [Journal]
-    @Namespace private var animationNamespace
 
     @State private var searchText: String = ""
 
@@ -34,10 +33,7 @@ struct JournalsView: View {
         @Bindable var viewModel = dependencies.journalViewModel
 
         NavigationStack {
-            ZStack(alignment: .bottomTrailing) {
-                SunsetGradientView()
-                    .ignoresSafeArea()
-
+            ZStack {
                 if journals.isEmpty {
                     emptyStateView
                 } else {
@@ -56,13 +52,19 @@ struct JournalsView: View {
                         }
                         .padding(.horizontal)
                         .padding(.top, 8)
-                        .padding(.bottom, 100)
                     }
+                    .scrollDismissesKeyboard(.interactively)
                 }
-                
-                plusButtonOverlay
-                    .padding(.trailing, 20)
-                    .padding(.bottom, 20)
+            }
+            .background {
+                SunsetGradientView().ignoresSafeArea()
+            }
+            // SwiftUI reserves the button's actual height, including when a toolbar
+            // or the search keyboard changes the available safe area.
+            .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 12) {
+                addEntryButton
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 8)
             }
             .navigationTitle("Mon Journal")
             // Barre de recherche en haut, rétractable au scroll
@@ -76,6 +78,11 @@ struct JournalsView: View {
                     mainMenu
                 }
             }
+            .navigationDestination(isPresented: $viewModel.isEditorPresented) {
+                // Use the system transition for both creation and editing. It also
+                // follows Reduce Motion without zooming an edited row from the +.
+                NoteEditorView()
+            }
             .task {
                 // Met à jour la série d'écriture affichée par le widget (changement de jour, synchro iCloud…).
                 viewModel.refreshStreak(modelContext: modelContext)
@@ -85,22 +92,15 @@ struct JournalsView: View {
 
     // MARK: - Subviews
     
-    private var plusButtonOverlay: some View {
-        @Bindable var viewModel = dependencies.journalViewModel
-
-        return PlusButtonView {
-            viewModel.startCreating()
-        }
-        .matchedGeometryEffect(id: "plusButton", in: animationNamespace)
-        .navigationDestination(isPresented: $viewModel.isEditorPresented) {
-            NoteEditorView()
-                .navigationTransition(.zoom(sourceID: "plusButton", in: animationNamespace))
+    private var addEntryButton: some View {
+        PlusButtonView {
+            dependencies.journalViewModel.startCreating()
         }
     }
 
     private var headerInfoView: some View {
         HStack {
-            Text("\(searchResult.count) \(searchResult.count > 1 ? "entrées" : "entrée")")
+            Text("Entrées : \(searchResult.count)")
                 .font(.system(.subheadline, design: .serif, weight: .bold))
                 .foregroundStyle(.secondary)
             Spacer()

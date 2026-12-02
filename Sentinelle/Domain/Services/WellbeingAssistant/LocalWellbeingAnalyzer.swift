@@ -1,6 +1,6 @@
 import Foundation
 
-/// Moteur d'analyse 100% local. Toujours disponible.
+/// Moteur d'analyse heuristique 100% local. Toujours disponible pour les analyses.
 /// Aucune donnée ne quitte l'appareil.
 struct LocalWellbeingAnalyzer: WellbeingAnalyzing {
 
@@ -12,36 +12,12 @@ struct LocalWellbeingAnalyzer: WellbeingAnalyzing {
 
     // MARK: - Rephrasing
 
-    func rephraseEntry(_ entry: JournalEntrySnapshot) async throws -> WellbeingRephraseResult {
-        let trimmed = entry.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { throw AssistantError.notEnoughContent }
-
-        let rephrased = Self.localRephrase(trimmed)
-        return WellbeingRephraseResult(
-            originalText: entry.text,
-            rephrasedText: rephrased,
-            source: .local
-        )
-    }
-
-    static func localRephrase(_ text: String) -> String {
-        let sentences = text
-            .split(whereSeparator: { ".!?\n".contains($0) })
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
-
-        guard !sentences.isEmpty else { return text }
-
-        let first = sentences.first ?? text
-        let condensed = first.prefix(160)
-        var rephrased = "Cette journée semble avoir été marquée par : « \(condensed) »."
-
-        if sentences.count > 1 {
-            rephrased += " Plusieurs éléments semblent avoir compté aujourd'hui."
-        }
-
-        rephrased += " Prendre un moment pour respirer et identifier ce qui pèse le plus pourrait aider à retrouver un peu d'espace."
-        return rephrased
+    func rephraseEntry(_ entry: JournalEntrySnapshot, mode: JournalRewriteMode) async throws -> WellbeingRephraseResult {
+        try Task.checkCancellation()
+        try JournalRewritePrompt.validate(entry.text)
+        // Une heuristique ne sait pas réécrire fidèlement un journal libre.
+        // Ne pas substituer un résumé ou un conseil au texte personnel.
+        throw AssistantError.unavailable
     }
 
     // MARK: - Reflection suggestions
