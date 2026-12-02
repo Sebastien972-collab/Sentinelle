@@ -45,7 +45,6 @@
 /* Begin PBXFileReference section */
 		63D20FA72CD6D32800BAA3B1 /* Sentinelle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sentinelle.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF4A519E2F313BC4003BB358 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		CF89E2E330C0BCBF00877E3C /* Sentinelle.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Sentinelle.xcodeproj; sourceTree = "<group>"; };
 		CFAE000000000000000000A1 /* SentinelleWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SentinelleWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFAE000000000000000000C8 /* SentinelleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SentinelleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -144,11 +143,6 @@
 				CFAE000000000000000000A1 /* SentinelleWidgetExtension.appex */,
 				CFAE000000000000000000C8 /* SentinelleTests.xctest */,
 			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		CF89E2E430C0BCBF00877E3C /* Products */ = {
-			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
 		};
@@ -256,12 +250,6 @@
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 63D20FA82CD6D32800BAA3B1 /* Products */;
 			projectDirPath = "";
-			projectReferences = (
-				{
-					ProductGroup = CF89E2E430C0BCBF00877E3C /* Products */;
-					ProjectRef = CF89E2E330C0BCBF00877E3C /* Sentinelle.xcodeproj */;
-				},
-			);
 			projectRoot = "";
 			targets = (
 				63D20FA62CD6D32800BAA3B1 /* Sentinelle */,
@@ -366,7 +354,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -411,7 +399,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -565,7 +553,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry.SentinelleWidget";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -594,7 +582,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sebastiendaguin.-MySentry.SentinelleWidget";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
