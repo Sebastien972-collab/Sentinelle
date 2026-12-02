@@ -1,0 +1,37 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld" : {
+
+    },
+    "%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "Écrivez aujourd'hui" : {
+
+    },
+    "jour d'affilée" : {
+
+    },
+    "Journal rempli ✓" : {
+
+    },
+    "jours d'affilée" : {
+
+    },
+    "Série d'écriture" : {
+
+    },
+    "Vos jours d'écriture consécutifs, pour ne pas briser la chaîne." : {
+
+    }
+  },
+  "version" : "1.3"
+}
