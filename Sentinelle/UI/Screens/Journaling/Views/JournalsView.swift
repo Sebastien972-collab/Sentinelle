@@ -53,6 +53,7 @@ struct JournalsView: View {
                         .padding(.horizontal)
                         .padding(.top, 8)
                     }
+                    .scrollEdgeEffectHidden(for: .top)
                     .scrollDismissesKeyboard(.interactively)
                 }
             }
@@ -67,6 +68,7 @@ struct JournalsView: View {
                     .padding(.bottom, 8)
             }
             .navigationTitle("Mon Journal")
+            .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
             // Barre de recherche en haut, rétractable au scroll
             .searchable(
                 text: $searchText,
