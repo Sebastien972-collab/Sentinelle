@@ -153,7 +153,7 @@ struct SecurityView: View {
                                 Label("Version", systemImage: "app.badge.fill")
                                     .font(.subheadline)
                                 Spacer()
-                                Text(version ?? "1.0.0")
+                                Text(verbatim: version ?? "—")
                                     .font(.subheadline)
                                     .monospacedDigit()
                                     .foregroundStyle(.secondary)
