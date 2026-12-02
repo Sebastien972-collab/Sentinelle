@@ -42,10 +42,10 @@ final class JournalSuggestionImportTests: XCTestCase {
     }
 
     func test_importPreservesOrderAndSkipsFailuresAndExactDuplicates() async throws {
-        let importer = JournalSuggestionImporter { url in
+        let importer = JournalSuggestionImporter(loadImage: { url in
             if url.lastPathComponent == "failed" { throw ImportFailure.unavailable }
             return Data(url.lastPathComponent.utf8)
-        }
+        })
         let content = JournalSuggestionContent(
             title: "Photos du jour",
             photoURLs: ["first", "failed", "second", "first"].map { URL(fileURLWithPath: "/temporary/\($0)") }
@@ -58,7 +58,7 @@ final class JournalSuggestionImportTests: XCTestCase {
     }
 
     func test_failedArtworkKeepsTheSharedMoment() async throws {
-        let importer = JournalSuggestionImporter { _ in throw ImportFailure.unavailable }
+        let importer = JournalSuggestionImporter(loadArtwork: { _ in throw ImportFailure.unavailable })
         let moment = JournalMoment(kind: .song, title: "Titre partagé", subtitle: "Artiste partagé")
         let content = JournalSuggestionContent(
             title: "Musique",
@@ -73,7 +73,7 @@ final class JournalSuggestionImportTests: XCTestCase {
     }
 
     func test_importHonorsImageCapacityWithoutDroppingOtherMoments() async throws {
-        let importer = JournalSuggestionImporter { url in Data(url.lastPathComponent.utf8) }
+        let importer = JournalSuggestionImporter(loadImage: { url in Data(url.lastPathComponent.utf8) })
         let moment = JournalMoment(kind: .location, title: "Lieu", coordinate: .init(latitude: 48.8, longitude: 2.3))
         let content = JournalSuggestionContent(
             title: "Sortie",
@@ -89,7 +89,7 @@ final class JournalSuggestionImportTests: XCTestCase {
     }
 
     func test_cancelledImportDoesNotReturnAPartialResult() async {
-        let importer = JournalSuggestionImporter { _ in throw CancellationError() }
+        let importer = JournalSuggestionImporter(loadImage: { _ in throw CancellationError() })
         let content = JournalSuggestionContent(title: "Moment", photoURLs: [URL(fileURLWithPath: "/photo")])
 
         do {
@@ -103,7 +103,7 @@ final class JournalSuggestionImportTests: XCTestCase {
     }
 
     func test_importResultNeverPersistsTemporaryMediaURLs() async throws {
-        let importer = JournalSuggestionImporter { _ in Data([8, 9]) }
+        let importer = JournalSuggestionImporter(loadArtwork: { _ in Data([8, 9]) })
         let content = JournalSuggestionContent(
             title: "Musique",
             moments: [.init(
@@ -116,6 +116,41 @@ final class JournalSuggestionImportTests: XCTestCase {
 
         XCTAssertFalse(String(decoding: encoded, as: UTF8.self).contains("/private/temporary"))
         XCTAssertEqual(result.moments.first?.artworkData, Data([8, 9]))
+    }
+
+    func test_albumCoverBecomesOneGalleryPhotoAndRetainsBothSongDetails() async throws {
+        let artwork = URL(fileURLWithPath: "/shared/album.jpg")
+        let bytes = Data([1, 2, 3])
+        let importer = JournalSuggestionImporter(loadArtwork: { _ in bytes })
+        let first = JournalMoment(kind: .song, title: "Track one", songArtist: "Artist", songAlbum: "Album")
+        let second = JournalMoment(kind: .song, title: "Track two", songArtist: "Artist", songAlbum: "Album")
+        let content = JournalSuggestionContent(title: "Album", moments: [
+            .init(value: first, artworkURL: artwork), .init(value: second, artworkURL: artwork)
+        ])
+
+        let result = try await importer.importContent(content)
+
+        XCTAssertEqual(result.imageData, [bytes])
+        XCTAssertEqual(result.moments.map(\.artworkData), [bytes, bytes])
+        XCTAssertEqual(result.moments.map(\.title), ["Track one", "Track two"])
+        XCTAssertEqual(result.moments.first?.songArtist, "Artist")
+        XCTAssertTrue(result.warnings.isEmpty)
+    }
+
+    func test_videoImportKeepsPlayableDataAndPosterDespiteFailedSibling() async throws {
+        let video = JournalVideoImport(data: Data([1, 2, 3]), posterData: Data([4]), fileExtension: "mov")
+        let importer = JournalSuggestionImporter(loadVideo: { url in
+            guard url.lastPathComponent == "playable" else { throw ImportFailure.unavailable }
+            return video
+        })
+        let content = JournalSuggestionContent(title: "Vidéos", videoURLs: [
+            URL(fileURLWithPath: "/failed"), URL(fileURLWithPath: "/playable")
+        ])
+
+        let result = try await importer.importContent(content)
+
+        XCTAssertEqual(result.videos, [video])
+        XCTAssertEqual(result.warnings.count, 1)
     }
 
     private enum ImportFailure: Error {

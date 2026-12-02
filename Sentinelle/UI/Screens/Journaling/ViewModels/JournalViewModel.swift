@@ -80,6 +80,11 @@ final class JournalViewModel {
         }
 
         let previousDraft = editingJournal.map(JournalDraft.init(journal:))
+        let previousMediaOrder = editingJournal?.mediaOrder
+        let previousVideos = editingJournal?.videos ?? []
+        let keptVideoIDs = Set(draft.photos.compactMap { $0.video?.id })
+        let removedVideos = previousVideos.filter { !keptVideoIDs.contains($0.id) }
+        let newVideos = draft.photos.compactMap(\.video).filter { $0.modelContext == nil }
         var insertedJournal: Journal?
         do {
             // Encode before touching a managed object; failures keep the draft.
@@ -94,10 +99,12 @@ final class JournalViewModel {
                     dailyMood: draft.dailyMood,
                     imageData: draft.imageData
                 )
+                draft.applyMedia(to: newJournal)
                 newJournal.momentsData = momentsData
                 modelContext.insert(newJournal)
                 insertedJournal = newJournal
             }
+            for video in removedVideos { modelContext.delete(video) }
             try modelContext.save()
             let mood = draft.dailyMood
             let entryDate = draft.date
@@ -110,9 +117,12 @@ final class JournalViewModel {
         } catch {
             // Undo only this editor's mutation, not unrelated context changes.
             if let insertedJournal { modelContext.delete(insertedJournal) }
+            for video in removedVideos { modelContext.insert(video) }
             if let editingJournal, let previousDraft {
                 apply(previousDraft, momentsData: try? previousDraft.encodedMoments(), to: editingJournal)
+                editingJournal.mediaOrder = previousMediaOrder
             }
+            for video in newVideos where video.modelContext != nil { modelContext.delete(video) }
             self.error = .unknown
             self.showError = true
             return false
@@ -155,16 +165,16 @@ final class JournalViewModel {
                 continue
             }
             guard draft.remainingPhotoCapacity > 0 else {
-                attachmentNotices.append(String(localized: "La limite de 20 photos par entrée est atteinte."))
+                attachmentNotices.append(String(localized: "La limite de 20 photos ou vidéos par entrée est atteinte."))
                 break
             }
-            let photo = JournalPhoto(sourceIdentifier: item.itemIdentifier)
+            let photo = JournalPhoto(sourceIdentifier: item.itemIdentifier, isVideo: item.isJournalVideo)
             draft.photos.append(photo)
             photoRequests[photo.id] = item
             ids.append(photo.id)
         }
         if skippedDuplicates {
-            attachmentNotices.append(String(localized: "Les photos déjà présentes n’ont pas été ajoutées une seconde fois."))
+            attachmentNotices.append(String(localized: "Les médias déjà présents n’ont pas été ajoutés une seconde fois."))
         }
         loadPhotos(ids: ids)
     }
@@ -187,7 +197,7 @@ final class JournalViewModel {
         for index in draft.photos.indices where draft.photos[index].data == nil {
             switch draft.photos[index].state {
             case .loading, .waiting:
-                draft.photos[index].state = .failed(String(localized: "Importation interrompue. Réessayez ou retirez cette photo."))
+                draft.photos[index].state = .failed(String(localized: "Importation interrompue. Réessayez ou retirez ce média."))
             case .ready, .failed:
                 break
             }
@@ -213,25 +223,19 @@ final class JournalViewModel {
                       let index = self.draft.photos.firstIndex(where: { $0.id == id }) else { continue }
                 self.draft.photos[index].state = .loading
                 do {
-                    let data = try await self.photoLoader.loadPhoto(from: item)
+                    let imported = try await self.photoLoader.loadMedia(from: item)
                     try Task.checkCancellation()
                     guard self.draftSessionID == sessionID, self.photoRequestID == requestID else { return }
                     guard let current = self.draft.photos.firstIndex(where: { $0.id == id }) else { continue }
-                    if self.draft.photos.contains(where: { $0.id != id && $0.data == data }) {
-                        self.removePhoto(id: id)
-                        let notice = String(localized: "Les photos déjà présentes n’ont pas été ajoutées une seconde fois.")
-                        if !self.attachmentNotices.contains(notice) { self.attachmentNotices.append(notice) }
-                    } else {
-                        self.draft.photos[current].data = data
-                        self.draft.photos[current].state = .ready
-                        self.photoRequests[id] = nil
-                    }
+                    try self.completeImport(imported, at: current)
+                    self.photoRequests[id] = nil
                 } catch {
                     guard !Task.isCancelled, self.draftSessionID == sessionID,
                           self.photoRequestID == requestID else { return }
                     if let current = self.draft.photos.firstIndex(where: { $0.id == id }) {
-                        let message = (error as? JournalPhotoProcessingError)?.localizedDescription
-                            ?? String(localized: "Impossible de charger cette photo. Vérifiez la connexion pour une photo iCloud, puis réessayez.")
+                        let message = (error as? JournalVideoError)?.localizedDescription
+                            ?? (error as? JournalPhotoProcessingError)?.localizedDescription
+                            ?? String(localized: "Impossible de charger ce média. Vérifiez la connexion pour un élément iCloud, puis réessayez.")
                         self.draft.photos[current].state = .failed(message)
                     }
                 }
@@ -258,7 +262,7 @@ final class JournalViewModel {
                 let skipped = self.draft.merge(imported)
                 self.attachmentNotices = imported.warnings
                 if skipped > 0 {
-                    self.attachmentNotices.append(String(localized: "La limite de 20 photos par entrée est atteinte."))
+                    self.attachmentNotices.append(String(localized: "Certains médias dépassent la capacité restante de cette entrée."))
                 }
             } catch {
                 guard !Task.isCancelled, self.draftSessionID == sessionID else { return }
@@ -272,6 +276,32 @@ final class JournalViewModel {
         await task.value
     }
 #endif
+
+    private func completeImport(_ imported: JournalImportedMedia, at index: Int) throws {
+        let photo = draft.photos[index]
+        let duplicate: Bool
+        switch imported {
+        case .image(let bytes):
+            duplicate = draft.photos.contains { !$0.isVideo && $0.data == bytes }
+            if !duplicate {
+                draft.photos[index] = JournalPhoto(id: photo.id, data: bytes, sourceIdentifier: photo.sourceIdentifier)
+            }
+        case .video(let file):
+            duplicate = draft.photos.contains { $0.video?.fingerprint == file.fingerprint }
+            if !duplicate {
+                guard draft.videoByteCount + file.data.count <= JournalVideoImport.maximumTotalBytes else {
+                    throw JournalVideoError.entryLimit
+                }
+                let video = JournalVideo(id: photo.id, imported: file)
+                draft.photos[index] = JournalPhoto(video: video, sourceIdentifier: photo.sourceIdentifier)
+            }
+        }
+        if duplicate {
+            removePhoto(id: photo.id)
+            let notice = String(localized: "Les médias déjà présents n’ont pas été ajoutés une seconde fois.")
+            if !attachmentNotices.contains(notice) { attachmentNotices.append(notice) }
+        }
+    }
 
     private func resetImports() {
         draftSessionID = UUID()
@@ -288,7 +318,7 @@ final class JournalViewModel {
         journal.title = draft.title
         journal.text = draft.text
         journal.dailyMood = draft.dailyMood.rawValue
-        journal.imageData = draft.imageData
+        draft.applyMedia(to: journal)
         journal.date = draft.date
         journal.momentsData = momentsData
     }
@@ -296,7 +326,7 @@ final class JournalViewModel {
     private var isDraftValid: Bool {
         !draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         || !draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        || !draft.imageData.isEmpty
+        || !draft.photos.isEmpty
         || !draft.moments.isEmpty
     }
 }

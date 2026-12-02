@@ -82,6 +82,43 @@ final class JournalPersistenceTests: XCTestCase {
         XCTAssertTrue(saved.moments.isEmpty)
     }
 
+    func testMixedMediaKeepOrderAndPayloadAcrossRelaunchAndRemoval() throws {
+        let directory = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("mixed.store")
+        let movieID = UUID()
+        let bytes = Data([13, 14])
+        let poster = Data([15, 16])
+        try autoreleasepool {
+            let context = ModelContext(try makeContainer(at: url))
+            let viewModel = JournalViewModel()
+            viewModel.startCreating()
+            viewModel.draft.imageData = [Data([1]), Data([2])]
+            let file = JournalVideoImport(data: bytes, posterData: poster, fileExtension: "mp4")
+            viewModel.draft.photos.insert(JournalPhoto(video: JournalVideo(id: movieID, imported: file)), at: 1)
+            XCTAssertTrue(viewModel.saveDraft(modelContext: context))
+        }
+        try autoreleasepool {
+            let context = ModelContext(try makeContainer(at: url))
+            let journal = try XCTUnwrap(context.fetch(FetchDescriptor<Journal>()).first)
+            XCTAssertEqual(journal.imageData, [Data([1]), Data([2])])
+            let photos = journal.mediaPhotos
+            XCTAssertEqual(photos.compactMap(\.data), [Data([1]), poster, Data([2])])
+            let video = try XCTUnwrap(photos[1].video)
+            XCTAssertEqual(video.id, movieID)
+            XCTAssertEqual(video.data, bytes)
+            XCTAssertEqual(video.fileExtension, "mp4")
+            let viewModel = JournalViewModel()
+            viewModel.startEditing(journal)
+            viewModel.removePhoto(id: movieID)
+            XCTAssertTrue(viewModel.saveDraft(modelContext: context))
+        }
+        let context = ModelContext(try makeContainer(at: url))
+        XCTAssertEqual(try context.fetchCount(FetchDescriptor<JournalVideo>()), 0)
+        let journal = try XCTUnwrap(context.fetch(FetchDescriptor<Journal>()).first)
+        XCTAssertEqual(journal.mediaPhotos.compactMap(\.data), [Data([1]), Data([2])])
+    }
+
     private func write(_ draft: JournalDraft, to storeURL: URL) throws {
         try autoreleasepool {
             let container = try makeContainer(at: storeURL)
@@ -125,7 +162,7 @@ final class JournalPersistenceTests: XCTestCase {
     }
 
     private func makeContainer(at url: URL) throws -> ModelContainer {
-        let schema = Schema([Journal.self])
+        let schema = Schema([Journal.self, JournalVideo.self])
         let configuration = ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
         return try ModelContainer(for: schema, configurations: [configuration])
     }

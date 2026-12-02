@@ -1,4 +1,5 @@
 import PhotosUI
+import SwiftUI
 import XCTest
 @testable import Sentinelle
 
@@ -24,6 +25,21 @@ final class JournalDraftTests: XCTestCase {
         XCTAssertEqual(draft.imageData, [existingPhoto, addedPhoto])
         XCTAssertEqual(draft.photos.first?.id, existingPhotoID)
         XCTAssertEqual(draft.moments, [moment])
+    }
+
+    func testLegacySongCoversAppearOnceAndCanBeRemovedWhileKeepingDetails() throws {
+        let journal = Journal(date: .now, title: "", text: "", dailyMood: .neutral)
+        let art = Data([4, 5])
+        let first = JournalMoment(kind: .song, title: "Première chanson", artworkData: art)
+        let second = JournalMoment(kind: .song, title: "Deuxième chanson", artworkData: art)
+        journal.momentsData = try JSONEncoder().encode([first, second])
+        var draft = JournalDraft(journal: journal)
+        XCTAssertEqual(draft.imageData, [art])
+        XCTAssertEqual(draft.photos.first?.id, journal.mediaPhotos.first?.id)
+        draft.photos.removeAll()
+        draft.applyMedia(to: journal)
+        XCTAssertTrue(journal.mediaPhotos.isEmpty)
+        XCTAssertEqual(journal.moments, [first, second])
     }
 
     func testSuggestionProvidesTitleOnlyWhenAuthorHasNotWrittenOne() {
@@ -168,13 +184,13 @@ final class JournalDraftTests: XCTestCase {
 private final class RetryingPhotoLoader: JournalPhotoLoading {
     private(set) var requests: [String] = []
 
-    func loadPhoto(from item: PhotosPickerItem) async throws -> Data {
+    func loadMedia(from item: PhotosPickerItem) async throws -> JournalImportedMedia {
         let identifier = item.itemIdentifier ?? "missing"
         requests.append(identifier)
         if identifier == "first", requests.filter({ $0 == "first" }).count == 1 {
             throw JournalPhotoProcessingError.unsupportedImage
         }
-        return identifier == "first" ? Data([1]) : Data([2])
+        return .image(identifier == "first" ? Data([1]) : Data([2]))
     }
 }
 
@@ -183,9 +199,9 @@ private final class SuspendedPhotoLoader: JournalPhotoLoading {
     var continuation: CheckedContinuation<Data, any Error>?
     private(set) var didReturn = false
 
-    func loadPhoto(from item: PhotosPickerItem) async throws -> Data {
+    func loadMedia(from item: PhotosPickerItem) async throws -> JournalImportedMedia {
         let data: Data = try await withCheckedThrowingContinuation { continuation = $0 }
         didReturn = true
-        return data
+        return .image(data)
     }
 }

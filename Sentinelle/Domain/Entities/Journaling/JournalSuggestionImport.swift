@@ -5,6 +5,7 @@ struct JournalSuggestionImport: Codable, Equatable, Sendable {
     var title: String
     var date: Date?
     var imageData: [Data]
+    var videos: [JournalVideoImport] = []
     var moments: [JournalMoment]
     var warnings: [String]
 }
@@ -19,6 +20,7 @@ struct JournalSuggestionContent: Sendable {
     var title: String
     var date: Date?
     var photoURLs: [URL] = []
+    var videoURLs: [URL] = []
     var moments: [Moment] = []
     var warnings: [String] = []
 }

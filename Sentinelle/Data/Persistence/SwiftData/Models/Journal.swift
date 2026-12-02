@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import CryptoKit
 import SwiftData
 
 @Model
@@ -17,6 +18,49 @@ class Journal: Identifiable {
     var text: String = ""
     var dailyMood: String = MoodType.neutral.rawValue
     var imageData: [Data] = []
+    @Relationship(deleteRule: .cascade, inverse: \JournalVideo.journal) var videos: [JournalVideo]?
+    // Prefix distinguishes missing iCloud movie records from image slots during sync.
+    var mediaOrder: [String]?
+
+    var mediaPhotos: [JournalPhoto] {
+        let images = imageData
+        let movies = videos ?? []
+        let byID = Dictionary(movies.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        var imageIndex = 0
+        var result: [JournalPhoto] = []
+        var usedVideoIDs = Set<UUID>()
+        for key in mediaOrder ?? [] {
+            guard let uuid = UUID(uuidString: String(key.dropFirst())) else { continue }
+            if key.first == "v", let movie = byID[uuid], usedVideoIDs.insert(uuid).inserted {
+                result.append(JournalPhoto(video: movie))
+            } else if key.first == "p", imageIndex < images.count {
+                result.append(JournalPhoto(id: uuid, data: images[imageIndex]))
+                imageIndex += 1
+            }
+        }
+        for index in imageIndex..<images.count {
+            // Stable between renders for journals created before mediaOrder existed.
+            result.append(JournalPhoto(id: legacyMediaID(seed: String(index)), data: images[index]))
+        }
+        for movie in movies where usedVideoIDs.insert(movie.id).inserted {
+            result.append(JournalPhoto(video: movie))
+        }
+        if mediaOrder == nil {
+            for moment in moments where moment.kind == .song {
+                guard let cover = moment.artworkData, !cover.isEmpty,
+                      !result.contains(where: { !$0.isVideo && $0.data == cover }) else { continue }
+                result.append(JournalPhoto(id: legacyMediaID(seed: "cover/\(moment.id)"), data: cover))
+            }
+        }
+        return result
+    }
+
+    private func legacyMediaID(seed: String) -> UUID {
+        let bytes = Array(SHA256.hash(data: Data("\(id)/\(seed)".utf8)))
+        return UUID(uuid: (bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7],
+                           bytes[8], bytes[9], bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]))
+    }
+
     // Additive optional attribute: existing stores migrate without replacing
     // entries or changing the image schema; compatible with CloudKit defaults.
     @Attribute(.externalStorage) var momentsData: Data? = nil

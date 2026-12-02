@@ -32,9 +32,10 @@ struct NoteEditorView: View {
                     .font(.title2.bold())
                     .focused($focusedField, equals: .title)
 
-                if !viewModel.draft.photos.isEmpty {
+                if !viewModel.draft.photos.isEmpty || !viewModel.draft.moments.isEmpty {
                     JournalPhotoCarousel(
                         photos: viewModel.draft.photos,
+                        moments: viewModel.draft.moments,
                         onRemove: { id in viewModel.removePhoto(id: id) },
                         onMove: { id, offset in viewModel.draft.movePhoto(id: id, by: offset) },
                         onRetry: retryPhoto
@@ -80,7 +81,7 @@ struct NoteEditorView: View {
             selection: $selectedItems,
             maxSelectionCount: max(1, viewModel.draft.remainingPhotoCapacity),
             selectionBehavior: .ordered,
-            matching: .images,
+            matching: .any(of: [.images, .videos]),
             preferredItemEncoding: .current
         )
         .onChange(of: selectedItems) { _, items in
@@ -120,7 +121,7 @@ struct NoteEditorView: View {
             .disabled(viewModel.isImportingSuggestion || viewModel.isImportingPhotos)
 #endif
             Button(action: openPhotos) {
-                Label("Ajouter des photos", systemImage: "photo.badge.plus")
+                Label("Ajouter des photos ou vidéos", systemImage: "photo.badge.plus")
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .disabled(!canAddPhotos)
@@ -147,7 +148,7 @@ struct NoteEditorView: View {
         if viewModel.isImportingPhotos {
             VStack(alignment: .leading, spacing: 8) {
                 ProgressView(value: Double(viewModel.importedPhotoCount), total: Double(max(1, viewModel.photoImportTotal))) {
-                    Text("Importation des photos…")
+                    Text("Importation des médias…")
                 }
                 Button("Interrompre l’importation") { viewModel.cancelPhotoImport() }
                     .frame(minHeight: 44)
@@ -159,7 +160,7 @@ struct NoteEditorView: View {
                 .font(.footnote)
         }
         if viewModel.draft.hasUnfinishedPhotos && !viewModel.isImportingPhotos {
-            Text("Réessayez ou retirez les photos en attente pour enregistrer l’entrée.")
+            Text("Réessayez ou retirez les médias en attente pour enregistrer l’entrée.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

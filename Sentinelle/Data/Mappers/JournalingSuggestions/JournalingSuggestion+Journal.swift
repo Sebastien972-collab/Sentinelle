@@ -2,6 +2,7 @@
 import Foundation
 import HealthKit
 import JournalingSuggestions
+import UIKit
 
 @MainActor
 protocol JournalSuggestionImporting {
@@ -21,54 +22,83 @@ struct SystemJournalSuggestionImporter: JournalSuggestionImporting {
 
     func importSuggestion(_ suggestion: JournalingSuggestion) async throws -> JournalSuggestionImport {
         var content = JournalSuggestionContent(title: suggestion.title, date: suggestion.date?.start)
-        try await appendPhotos(from: suggestion, to: &content)
-        try await appendLocations(from: suggestion, to: &content)
-        try await appendWorkouts(from: suggestion, to: &content)
-        try await appendListeningMoments(from: suggestion, to: &content)
-        try await appendPersonalMoments(from: suggestion, to: &content)
-
-        if #available(iOS 26.0, *) {
-            try await appendEvents(from: suggestion, to: &content)
+        for item in suggestion.items {
+            try Task.checkCancellation()
+            var part = JournalSuggestionContent(title: suggestion.title, date: suggestion.date?.start)
+            try await appendPhotos(from: item, to: &part)
+            try await appendLocations(from: item, to: &part)
+            try await appendWorkouts(from: item, to: &part)
+            try await appendListeningMoments(from: item, to: &part)
+            try await appendPersonalMoments(from: item, to: &part)
+            if #available(iOS 26.0, *) {
+                try await appendEvents(from: item, to: &part)
+            }
+            if part.photoURLs.isEmpty && part.videoURLs.isEmpty {
+                // Some items share only a preview, with no typed artwork or asset.
+                if part.moments.isEmpty {
+                    part.moments.append(.init(
+                        value: JournalMoment(kind: .other, title: suggestion.title, date: part.date, sharedItemID: item.id),
+                        artworkURL: nil
+                    ))
+                }
+                if part.moments.allSatisfy({ $0.artworkURL == nil }),
+                   let image = try await shared(UIImage.self, from: item),
+                   let preview = await image.byPreparingThumbnail(ofSize: CGSize(width: 512, height: 512)) {
+                    part.moments[0].value.artworkData = preview.jpegData(compressionQuality: 0.88)
+                }
+            }
+            content.photoURLs += part.photoURLs
+            content.videoURLs += part.videoURLs
+            content.moments += part.moments
         }
         if content.moments.isEmpty {
             content.moments.append(.init(
                 value: JournalMoment(kind: .other, title: suggestion.title, date: suggestion.date?.start),
                 artworkURL: nil
             ))
-            if content.photoURLs.isEmpty {
-                content.warnings.append(String(localized: "Ce moment ne contient pas de contenu compatible. Son titre et sa date ont été conservés."))
-            }
         }
         return try await importer.importContent(content, maximumImageCount: maximumImageCount)
     }
 
+    private func shared<Asset: JournalingSuggestionAsset>(
+        _ type: Asset.Type, from item: JournalingSuggestion.ItemContent
+    ) async throws -> Asset? {
+        guard item.hasContent(ofType: type) else { return nil }
+        do {
+            return try await item.content(forType: type)
+        } catch {
+            try Task.checkCancellation()
+            if error is CancellationError { throw error }
+            return nil
+        }
+    }
+
     private func appendPhotos(
-        from suggestion: JournalingSuggestion,
+        from item: JournalingSuggestion.ItemContent,
         to content: inout JournalSuggestionContent
     ) async throws {
-        try Task.checkCancellation()
-        let photos = await suggestion.content(forType: JournalingSuggestion.Photo.self)
-        content.photoURLs.append(contentsOf: photos.map(\.photo))
-        let livePhotos = await suggestion.content(forType: JournalingSuggestion.LivePhoto.self)
-        content.photoURLs.append(contentsOf: livePhotos.map(\.image))
-        if !livePhotos.isEmpty {
-            content.warnings.append(String(localized: "Les Live Photos sont ajoutées comme photos fixes ; leur animation n’est pas conservée."))
+        if let live = try await shared(JournalingSuggestion.LivePhoto.self, from: item) {
+            content.photoURLs.append(live.image)
+            content.videoURLs.append(live.video)
+        } else {
+            if let photo = try await shared(JournalingSuggestion.Photo.self, from: item) {
+                content.photoURLs.append(photo.photo)
+            }
+            if let video = try await shared(JournalingSuggestion.Video.self, from: item) {
+                content.videoURLs.append(video.url)
+            }
         }
-        let videos = await suggestion.content(forType: JournalingSuggestion.Video.self)
-        if !videos.isEmpty {
-            content.warnings.append(String(localized: "Les vidéos de ce moment ne sont pas prises en charge et n’ont pas été ajoutées."))
-        }
-        try Task.checkCancellation()
     }
 
     private func appendLocations(
-        from suggestion: JournalingSuggestion,
+        from item: JournalingSuggestion.ItemContent,
         to content: inout JournalSuggestionContent
     ) async throws {
         try Task.checkCancellation()
-        var locations = await suggestion.content(forType: JournalingSuggestion.Location.self)
-        let groups = await suggestion.content(forType: JournalingSuggestion.LocationGroup.self)
-        locations.append(contentsOf: groups.flatMap(\.locations))
+        var locations = try await shared(JournalingSuggestion.LocationGroup.self, from: item)?.locations ?? []
+        if let individual = try await shared(JournalingSuggestion.Location.self, from: item) {
+            locations.append(individual)
+        }
         for location in locations {
             let place = Self.nonEmpty(location.place)
             let city = Self.nonEmpty(location.city)
@@ -88,13 +118,14 @@ struct SystemJournalSuggestionImporter: JournalSuggestionImporting {
     }
 
     private func appendWorkouts(
-        from suggestion: JournalingSuggestion,
+        from item: JournalingSuggestion.ItemContent,
         to content: inout JournalSuggestionContent
     ) async throws {
         try Task.checkCancellation()
-        var workouts = await suggestion.content(forType: JournalingSuggestion.Workout.self)
-        let groups = await suggestion.content(forType: JournalingSuggestion.WorkoutGroup.self)
-        workouts.append(contentsOf: groups.flatMap(\.workouts))
+        var workouts = try await shared(JournalingSuggestion.WorkoutGroup.self, from: item)?.workouts ?? []
+        if let individual = try await shared(JournalingSuggestion.Workout.self, from: item) {
+            workouts.append(individual)
+        }
         for workout in workouts {
             let details = workout.details
             var title = String(localized: "Activité physique")
@@ -116,8 +147,7 @@ struct SystemJournalSuggestionImporter: JournalSuggestionImporting {
             )
             content.moments.append(.init(value: moment, artworkURL: workout.icon))
         }
-        let activities = await suggestion.content(forType: JournalingSuggestion.MotionActivity.self)
-        for activity in activities {
+        if let activity = try await shared(JournalingSuggestion.MotionActivity.self, from: item) {
             let moment = JournalMoment(
                 kind: .motion,
                 title: String(localized: "Activité du moment"),
@@ -131,24 +161,24 @@ struct SystemJournalSuggestionImporter: JournalSuggestionImporting {
     }
 
     private func appendListeningMoments(
-        from suggestion: JournalingSuggestion,
+        from item: JournalingSuggestion.ItemContent,
         to content: inout JournalSuggestionContent
     ) async throws {
         try Task.checkCancellation()
-        let songs = await suggestion.content(forType: JournalingSuggestion.Song.self)
-        for song in songs {
+        if let song = try await shared(JournalingSuggestion.Song.self, from: item) {
             content.moments.append(.init(
                 value: JournalMoment(
                     kind: .song,
                     title: Self.nonEmpty(song.song) ?? String(localized: "Musique"),
                     subtitle: Self.joined(song.artist, song.album),
-                    date: song.date
+                    date: song.date,
+                    songArtist: Self.nonEmpty(song.artist),
+                    songAlbum: Self.nonEmpty(song.album)
                 ),
                 artworkURL: song.artwork
             ))
         }
-        let podcasts = await suggestion.content(forType: JournalingSuggestion.Podcast.self)
-        for podcast in podcasts {
+        if let podcast = try await shared(JournalingSuggestion.Podcast.self, from: item) {
             content.moments.append(.init(
                 value: JournalMoment(
                     kind: .podcast,
@@ -160,8 +190,7 @@ struct SystemJournalSuggestionImporter: JournalSuggestionImporting {
             ))
         }
         if #available(iOS 18.0, *) {
-            let media = await suggestion.content(forType: JournalingSuggestion.GenericMedia.self)
-            for item in media {
+            if let item = try await shared(JournalingSuggestion.GenericMedia.self, from: item) {
                 content.moments.append(.init(
                     value: JournalMoment(
                         kind: .media,
@@ -177,20 +206,18 @@ struct SystemJournalSuggestionImporter: JournalSuggestionImporting {
     }
 
     private func appendPersonalMoments(
-        from suggestion: JournalingSuggestion,
+        from item: JournalingSuggestion.ItemContent,
         to content: inout JournalSuggestionContent
     ) async throws {
         try Task.checkCancellation()
-        let contacts = await suggestion.content(forType: JournalingSuggestion.Contact.self)
-        for contact in contacts {
+        if let contact = try await shared(JournalingSuggestion.Contact.self, from: item) {
             content.moments.append(.init(
                 value: JournalMoment(kind: .contact, title: contact.name),
                 artworkURL: contact.photo
             ))
         }
         if #available(iOS 18.0, *) {
-            let reflections = await suggestion.content(forType: JournalingSuggestion.Reflection.self)
-            for reflection in reflections {
+            if let reflection = try await shared(JournalingSuggestion.Reflection.self, from: item) {
                 content.moments.append(.init(
                     value: JournalMoment(
                         kind: .reflection,
@@ -200,8 +227,7 @@ struct SystemJournalSuggestionImporter: JournalSuggestionImporting {
                     artworkURL: nil
                 ))
             }
-            let states = await suggestion.content(forType: JournalingSuggestion.StateOfMind.self)
-            for item in states {
+            if let item = try await shared(JournalingSuggestion.StateOfMind.self, from: item) {
                 let state = item.state
                 let snapshot = JournalMoment.StateOfMind(
                     valence: state.valence,
@@ -226,12 +252,11 @@ struct SystemJournalSuggestionImporter: JournalSuggestionImporting {
 
     @available(iOS 26.0, *)
     private func appendEvents(
-        from suggestion: JournalingSuggestion,
+        from item: JournalingSuggestion.ItemContent,
         to content: inout JournalSuggestionContent
     ) async throws {
         try Task.checkCancellation()
-        let events = await suggestion.content(forType: JournalingSuggestion.EventPoster.self)
-        for event in events {
+        if let event = try await shared(JournalingSuggestion.EventPoster.self, from: item) {
             content.moments.append(.init(
                 value: JournalMoment(
                     kind: .event,

@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 struct JournalPhotoViewer: View {
     let photos: [JournalPhoto]
     @State private var selectedID: UUID
+    @State private var shareableMovie: JournalVideoPage.ShareableMovie?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -20,7 +21,11 @@ struct JournalPhotoViewer: View {
             TabView(selection: $selectedID) {
                 ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
                     Group {
-                        if let data = photo.data, abs(index - currentIndex) <= 1 {
+                        if index == currentIndex, let video = photo.video {
+                            JournalVideoPage(video: video, shareableMovie: $shareableMovie)
+                        } else if photo.isVideo, abs(index - currentIndex) <= 1 {
+                            JournalMediaThumbnail(photo: photo)
+                        } else if let data = photo.data, abs(index - currentIndex) <= 1 {
                             ZoomableScrollView {
                                 JournalPhotoThumbnail(id: photo.id, data: data, contentMode: .fit)
                             }
@@ -35,7 +40,7 @@ struct JournalPhotoViewer: View {
             .tabViewStyle(.page(indexDisplayMode: .never))
             .background(.black)
             .safeAreaInset(edge: .bottom, spacing: 0) { thumbnails }
-            .navigationTitle(Text("Photo \(currentIndex + 1) sur \(photos.count)"))
+            .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -44,11 +49,20 @@ struct JournalPhotoViewer: View {
                         .frame(minWidth: 44, minHeight: 44)
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    if let data = photos.first(where: { $0.id == selectedID })?.data {
-                        ShareLink(item: JournalPhotoExport(data: data), preview: SharePreview("Photo du journal")) {
-                            Image(systemName: "square.and.arrow.up").frame(minWidth: 44, minHeight: 44)
+                    if let selected = photos.first(where: { $0.id == selectedID }) {
+                        if selected.isVideo {
+                            if let movie = shareableMovie, movie.id == selectedID {
+                                ShareLink(item: movie.url, preview: SharePreview("Vidéo du journal")) {
+                                    shareIcon
+                                }
+                                .accessibilityLabel("Partager la vidéo")
+                            }
+                        } else if let data = selected.data {
+                            ShareLink(item: JournalPhotoExport(data: data), preview: SharePreview("Photo du journal")) {
+                                shareIcon
+                            }
+                            .accessibilityLabel("Partager la photo")
                         }
-                        .accessibilityLabel("Partager la photo")
                     }
                 }
             }
@@ -60,29 +74,38 @@ struct JournalPhotoViewer: View {
         }
     }
 
+    private var navigationTitle: Text {
+        if photos.indices.contains(currentIndex), photos[currentIndex].isVideo {
+            return Text("Vidéo \(currentIndex + 1) sur \(photos.count)")
+        }
+        return Text("Photo \(currentIndex + 1) sur \(photos.count)")
+    }
+
+    private var shareIcon: some View {
+        Image(systemName: "square.and.arrow.up").frame(minWidth: 44, minHeight: 44)
+    }
+
     private var thumbnails: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: 8) {
                     ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
-                        if let data = photo.data {
-                            Button {
-                                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { selectedID = photo.id }
-                            } label: {
-                                JournalPhotoThumbnail(id: photo.id, data: data)
-                                    .frame(width: 52, height: 52)
-                                    .clipShape(RoundedRectangle(cornerRadius: 8))
-                                    .overlay {
-                                        RoundedRectangle(cornerRadius: 8)
-                                            .stroke(photo.id == selectedID ? Color.accentColor : .clear, lineWidth: 3)
-                                    }
-                                    .padding(3)
-                            }
-                            .buttonStyle(.plain)
-                            .id(photo.id)
-                            .accessibilityLabel("Afficher la photo \(index + 1)")
-                            .accessibilityAddTraits(photo.id == selectedID ? .isSelected : [])
+                        Button {
+                            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { selectedID = photo.id }
+                        } label: {
+                            JournalMediaThumbnail(photo: photo)
+                                .frame(width: 52, height: 52)
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 8)
+                                        .stroke(photo.id == selectedID ? Color.accentColor : .clear, lineWidth: 3)
+                                }
+                                .padding(3)
                         }
+                        .buttonStyle(.plain)
+                        .id(photo.id)
+                        .accessibilityLabel(photo.isVideo ? Text("Afficher la vidéo \(index + 1)") : Text("Afficher la photo \(index + 1)"))
+                        .accessibilityAddTraits(photo.id == selectedID ? .isSelected : [])
                     }
                 }
                 .padding(.horizontal)

@@ -7,6 +7,7 @@ final class AppDependencies {
     let appearanceManager: AppearanceManager
     let authenticationManager: LocalAuthenticationManager
     let notificationManager: NotificationManager
+    let journalSongPlayback = JournalSongPlayback()
     let journalViewModel: JournalViewModel
     let timeCapsuleViewModel: TimeCapsuleViewModel
     let wellbeingAssistantService: WellbeingAssistantService
