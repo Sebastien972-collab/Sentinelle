@@ -44,11 +44,11 @@ final class JournalViewModel {
     init(
         healthMoodService: HealthKitMoodService = HealthKitMoodService(),
         streakStore: StreakStore = StreakStore(),
-        photoLoader: any JournalPhotoLoading = SystemJournalPhotoLoader()
+        photoLoader: (any JournalPhotoLoading)? = nil
     ) {
         self.healthMoodService = healthMoodService
         self.streakStore = streakStore
-        self.photoLoader = photoLoader
+        self.photoLoader = photoLoader ?? SystemJournalPhotoLoader()
     }
 
     func startCreating() {

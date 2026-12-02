@@ -41,7 +41,7 @@ final class JournalPhotoProcessorTests: XCTestCase {
         let image = try decodedImage(imageData(width: 300, height: 150))
         let encoded = NSMutableData()
         let destination = try XCTUnwrap(CGImageDestinationCreateWithData(
-            encoded, UTType.jpeg.identifier as CFString, 1, nil
+            encoded as CFMutableData, UTType.jpeg.identifier as CFString, 1, nil
         ))
         CGImageDestinationAddImage(destination, image, [
             kCGImagePropertyOrientation: 6,

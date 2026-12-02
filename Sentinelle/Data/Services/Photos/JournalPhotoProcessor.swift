@@ -75,7 +75,7 @@ enum JournalPhotoProcessor {
             try Task.checkCancellation()
             let bytes = NSMutableData()
             guard let destination = CGImageDestinationCreateWithData(
-                bytes, UTType.jpeg.identifier as CFString, 1, nil
+                bytes as CFMutableData, UTType.jpeg.identifier as CFString, 1, nil
             ) else { throw JournalPhotoProcessingError.unsupportedImage }
             // Deliberately omit the original EXIF/GPS metadata.
             CGImageDestinationAddImage(destination, image, [
