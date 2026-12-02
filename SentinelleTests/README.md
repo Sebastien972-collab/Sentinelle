@@ -42,7 +42,7 @@ Le dépôt ne configure pas actuellement d'outil de lint tiers. Les erreurs et a
 
 ## GitHub Actions
 
-Le workflow **iOS validation** se déclenche sur les pull requests vers `main` qui touchent l’application, les tests ou le projet, ainsi que manuellement (`workflow_dispatch`). Il utilise `macos-latest`, sélectionne un iPhone disponible sous iOS 26 ou ultérieur, puis compile et exécute XCTest sans signature. Chaque test est limité à 60 secondes par défaut (120 au maximum). Les logs et le bundle `.xcresult` sont conservés comme artefacts pendant sept jours.
+Le workflow **iOS validation** se déclenche sur les pull requests vers `main` qui touchent l’application, les tests ou le projet, ainsi que manuellement (`workflow_dispatch`). Un déclencheur `push` limité à `feat/journal-experience-enhancements` permet également de valider cette première branche avant l’intégration du workflow dans `main`. Les exécutions concurrentes de la même branche sont remplacées par la plus récente. Le runner `macos-latest` sélectionne un iPhone disponible sous iOS 26 ou ultérieur, puis compile et exécute XCTest sans signature. Chaque test est limité à 60 secondes par défaut (120 au maximum). Les logs et le bundle `.xcresult` sont conservés comme artefacts pendant sept jours.
 
 GitHub doit connaître le workflow sur la branche par défaut avant de proposer son déclenchement manuel. Sa présence sur une branche de travail seule ne garantit pas qu'un dispatch soit possible.
 

@@ -2,6 +2,9 @@ name: iOS validation
 
 on:
   workflow_dispatch:
+  # Validate the feature branch before this new workflow exists on main.
+  push:
+    branches: [feat/journal-experience-enhancements]
   pull_request:
     branches: [main]
     paths:
@@ -12,6 +15,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ios-validation-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
   test:
