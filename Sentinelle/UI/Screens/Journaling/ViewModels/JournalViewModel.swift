@@ -80,6 +80,7 @@ final class JournalViewModel {
         }
 
         let previousDraft = editingJournal.map(JournalDraft.init(journal:))
+        let previousImages = editingJournal?.imageData ?? []
         let previousMediaOrder = editingJournal?.mediaOrder
         let previousVideos = editingJournal?.videos ?? []
         let keptVideoIDs = Set(draft.photos.compactMap { $0.video?.id })
@@ -120,6 +121,8 @@ final class JournalViewModel {
             for video in removedVideos { modelContext.insert(video) }
             if let editingJournal, let previousDraft {
                 apply(previousDraft, momentsData: try? previousDraft.encodedMoments(), to: editingJournal)
+                // A legacy draft may expose covers that were stored only in its moments.
+                editingJournal.imageData = previousImages
                 editingJournal.mediaOrder = previousMediaOrder
             }
             for video in newVideos where video.modelContext != nil { modelContext.delete(video) }
