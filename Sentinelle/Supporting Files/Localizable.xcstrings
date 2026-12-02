@@ -1,6 +1,54 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Apple Intelligence est disponible pour les synthèses." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence is available for summaries."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence est disponible pour les synthèses."
+          }
+        }
+      }
+    },
+    "Les suggestions et les synthèses sont disponibles en mode local." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggestions and summaries are available on device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les suggestions et les synthèses sont disponibles en mode local."
+          }
+        }
+      }
+    },
+    "Retrouvez des suggestions de réflexion et des synthèses de vos entrées." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore reflection prompts and summaries of your entries."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retrouvez des suggestions de réflexion et des synthèses de vos entrées."
+          }
+        }
+      }
+    },
     "" : {
       "localizations" : {
         "fr" : {

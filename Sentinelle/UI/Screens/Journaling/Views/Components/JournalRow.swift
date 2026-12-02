@@ -18,9 +18,11 @@ struct JournalRow: View {
     var body: some View {
         let moments = journal.moments
         VStack(spacing: 0) {
-            JournalImagesView(journal: journal)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .padding(8)
+            if !journal.imageData.isEmpty {
+                JournalImagesView(journal: journal)
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .padding(8)
+            }
 
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .firstTextBaseline) {
@@ -71,6 +73,7 @@ struct JournalRow: View {
                     }
                 }
             }
+            .padding(.top, journal.imageData.isEmpty ? 16 : 0)
             .padding([.horizontal, .bottom], 16)
         }
         .background(.ultraThinMaterial)

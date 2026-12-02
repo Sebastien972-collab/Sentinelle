@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 import PhotosUI
 #if canImport(JournalingSuggestions)
 import JournalingSuggestions
@@ -10,17 +11,9 @@ struct NoteEditorView: View {
     @State private var selectedItems: [PhotosPickerItem] = []
     @State private var isPhotoPickerPresented = false
     @State private var moodViewIsPresented = false
-    @State private var rephraseSheetEntry: JournalEntrySnapshot?
-    @State private var showRewriteConflict = false
     @FocusState private var focusedField: Field?
 
     private enum Field { case title, text }
-
-    private var canRephrase: Bool {
-        let preferences = dependencies.wellbeingAssistantService.preferences
-        return preferences.isEnabled && preferences.enableRephrasing
-            && !dependencies.journalViewModel.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
 
     private var canAddPhotos: Bool {
         let model = dependencies.journalViewModel
@@ -29,6 +22,9 @@ struct NoteEditorView: View {
 
     var body: some View {
         @Bindable var viewModel = dependencies.journalViewModel
+        let retryPhoto: ((UUID) -> Void)? = viewModel.isImportingPhotos ? nil : { id in
+            viewModel.retryPhoto(id: id)
+        }
 
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -36,13 +32,14 @@ struct NoteEditorView: View {
                     .font(.title2.bold())
                     .focused($focusedField, equals: .title)
 
-                JournalPhotoCarousel(
-                    photos: viewModel.draft.photos,
-                    onAdd: canAddPhotos ? openPhotos : nil,
-                    onRemove: viewModel.removePhoto(id:),
-                    onMove: { id, offset in viewModel.draft.movePhoto(id: id, by: offset) },
-                    onRetry: viewModel.isImportingPhotos ? nil : viewModel.retryPhoto(id:)
-                )
+                if !viewModel.draft.photos.isEmpty {
+                    JournalPhotoCarousel(
+                        photos: viewModel.draft.photos,
+                        onRemove: { id in viewModel.removePhoto(id: id) },
+                        onMove: { id, offset in viewModel.draft.movePhoto(id: id, by: offset) },
+                        onRetry: retryPhoto
+                    )
+                }
 
                 attachmentStatus
 
@@ -62,17 +59,12 @@ struct NoteEditorView: View {
         .background(Color(uiColor: .systemBackground))
         .navigationTitle(viewModel.isEditing ? Text("Modifier l’entrée") : Text("Nouvelle entrée"))
         .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden(true)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             editorToolbar
                 .padding(.horizontal)
                 .padding(.vertical, 8)
         }
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Annuler") { viewModel.closeEditor() }
-                    .frame(minHeight: 44)
-            }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Enregistrer", systemImage: "checkmark") {
                     focusedField = nil
@@ -81,10 +73,6 @@ struct NoteEditorView: View {
                 .labelStyle(.iconOnly)
                 .frame(minWidth: 44, minHeight: 44)
                 .disabled(viewModel.draft.hasUnfinishedPhotos || viewModel.isImportingSuggestion)
-            }
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Terminer") { focusedField = nil }
             }
         }
         .photosPicker(
@@ -109,27 +97,10 @@ struct NoteEditorView: View {
             .presentationDragIndicator(.visible)
             .presentationDetents([.medium, .large])
         }
-        .sheet(item: $rephraseSheetEntry) { snapshot in
-            EntryRephraseSheet(entry: snapshot) { proposedText in
-                // iCloud, another edit, or a stale completion must never silently
-                // overwrite text that changed after this proposal was requested.
-                guard viewModel.draftIdentifier == snapshot.id, viewModel.draft.text == snapshot.text else {
-                    showRewriteConflict = true
-                    return
-                }
-                viewModel.draft.text = proposedText
-            }
-            .environment(dependencies)
-        }
         .alert("Erreur", isPresented: $viewModel.showError) {
             Button("OK", role: .cancel) { }
         } message: {
             Text(viewModel.error.localizedDescription)
-        }
-        .alert("Le texte a changé", isPresented: $showRewriteConflict) {
-            Button("OK", role: .cancel) { }
-        } message: {
-            Text("Vos modifications ont été conservées. Demandez une nouvelle proposition à partir du texte actuel.")
         }
         .onDisappear {
             if !viewModel.isEditorPresented { viewModel.closeEditor() }
@@ -162,23 +133,6 @@ struct NoteEditorView: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .accessibilityLabel("Choisir mon humeur")
-
-            if canRephrase {
-                Button {
-                    focusedField = nil
-                    let draft = viewModel.draft
-                    rephraseSheetEntry = JournalEntrySnapshot(
-                        id: viewModel.draftIdentifier,
-                        date: draft.date,
-                        title: draft.title,
-                        text: draft.text,
-                        moodType: draft.dailyMood
-                    )
-                } label: {
-                    Label("Améliorer mon texte", systemImage: "wand.and.stars")
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-            }
         }
         .font(.title3)
         .labelStyle(.iconOnly)

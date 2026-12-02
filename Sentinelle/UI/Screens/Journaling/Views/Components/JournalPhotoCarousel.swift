@@ -3,7 +3,6 @@ import SwiftUI
 /// Shared by the editor and saved entries; editing controls are opt-in.
 struct JournalPhotoCarousel: View {
     let photos: [JournalPhoto]
-    var onAdd: (() -> Void)?
     var onRemove: ((UUID) -> Void)?
     var onMove: ((UUID, Int) -> Void)?
     var onRetry: ((UUID) -> Void)?
@@ -17,50 +16,29 @@ struct JournalPhotoCarousel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if photos.isEmpty {
-                if let onAdd {
-                    Button(action: onAdd) {
-                        Label("Ajouter des photos", systemImage: "photo.badge.plus")
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                    }
-                    .buttonStyle(.bordered)
-                }
-            } else {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: 12) {
-                        ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
-                            photoCard(photo, index: index)
-                                .containerRelativeFrame(.horizontal) { width, _ in
-                                    max(1, width - (photos.count > 1 ? 36 : 0))
-                                }
-                                .id(photo.id)
-                        }
-                    }
-                    .scrollTargetLayout()
-                }
-                .frame(height: cardHeight)
-                .scrollTargetBehavior(.viewAligned)
-                .scrollPosition(id: $visibleID)
-                HStack {
-                    Text("Photo \(visibleIndex + 1) sur \(photos.count)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Spacer(minLength: 8)
-                    if let onAdd {
-                        Button(action: onAdd) {
-                            Label("Ajouter", systemImage: "plus")
-                                .font(.subheadline)
-                                .frame(minHeight: 44)
-                        }
-                        .accessibilityLabel("Ajouter des photos")
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: 12) {
+                    ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
+                        photoCard(photo, index: index)
+                            .containerRelativeFrame(.horizontal) { width, _ in
+                                max(1, width - (photos.count > 1 ? 36 : 0))
+                            }
+                            .id(photo.id)
                     }
                 }
-                if photos.indices.contains(visibleIndex), case .failed(let message) = photos[visibleIndex].state {
-                    Text(message)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                .scrollTargetLayout()
+            }
+            .frame(height: cardHeight)
+            .scrollTargetBehavior(.viewAligned)
+            .scrollPosition(id: $visibleID)
+            Text("Photo \(visibleIndex + 1) sur \(photos.count)")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            if photos.indices.contains(visibleIndex), case .failed(let message) = photos[visibleIndex].state {
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .onChange(of: photos.map(\.id), initial: true) { _, ids in
