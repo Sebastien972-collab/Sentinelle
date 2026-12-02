@@ -29,23 +29,56 @@ Noctis a été conçu pour encourager des moments de pause et de clarté. À tra
 
 ## Technologies
 
-- Swift (concurrency moderne)
-- SwiftUI (interface déclarative, animations)
-- Observation / Combine ou Swift Concurrency pour la réactivité
-- Swift Data / Core Data pour la persistance locale
-- CloudKit / iCloud pour la synchronisation (optionnelle)
-- WidgetKit pour les widgets (si applicable)
-- StoreKit (si des achats intégrés sont proposés)
-- XCTest / Swift Testing pour les tests
+- Swift et Swift Concurrency
+- SwiftUI et Observation
+- SwiftData et CloudKit
+- Foundation Models pour l’assistant de bien-être compatible Apple Intelligence
+- HealthKit pour les données d’humeur autorisées par l’utilisateur
+- WidgetKit
+- XCTest
 
-Note: La stack exacte peut varier selon la branche; consultez `Package.swift` et le projet Xcode pour le détail.
+Le projet ne dépend actuellement d’aucune bibliothèque tierce. Le premier échange avec l’API utilise `URLSession`; les futures solutions de réseau, d’espacement et de toast seront choisies séparément.
+
+## Architecture
+
+Le projet suit une architecture MVVM organisée par responsabilité :
+
+```text
+Sentinelle/
+├── UI/
+│   ├── Screens/              # Écrans et ViewModels regroupés par fonctionnalité
+│   └── ReusableComponents/   # Composants SwiftUI partagés
+├── Core/
+│   ├── DI/                   # Composition des dépendances de l’application
+│   ├── Managers/             # Services transverses liés au cycle de l’app
+│   ├── Security/
+│   └── Errors/
+├── Data/
+│   ├── Network/              # Client HTTP natif
+│   ├── DTOs/                 # Contrats de transport avec l’API
+│   ├── Repositories/         # Implémentations des accès distants
+│   ├── Persistence/          # Modèles SwiftData
+│   ├── Services/             # Intégrations Apple Intelligence et HealthKit
+│   ├── Stores/               # Keychain, App Group et UserDefaults
+│   └── Mappers/              # Conversion des données externes
+├── Domain/
+│   ├── Entities/
+│   ├── Enums/
+│   ├── Protocols/
+│   ├── Repositories/
+│   ├── Services/
+│   └── UseCases/
+└── Supporting Files/         # Point d’entrée, assets et configuration
+```
+
+Le journal s’ouvre sans compte. Le client de connexion, actuellement désactivé, utilise `POST /auth/login` et `POST /auth/password-reset`. En développement, l’API cible `http://127.0.0.1:8080`. La variable d’environnement `SENTINELLE_API_BASE_URL` permet de remplacer cette adresse dans le scheme Xcode.
 
 ## Installation / Lancement du projet
 
-1. Prérequis
-   - Xcode 15+ (ou version indiquée dans le projet)
-   - iOS 17+ comme cible minimale recommandée
-   - Compte Apple Developer (pour exécuter sur appareil et activer iCloud)
+1. Installer une version de Xcode prenant en charge iOS 26.
+2. Cloner le dépôt.
+3. Ouvrir `Sentinelle.xcodeproj`.
+4. Sélectionner le scheme `Sentinelle` et une destination iOS compatible.
+5. Configurer son équipe de signature pour tester sur un appareil et utiliser les capacités iCloud ou HealthKit.
 
-2. Cloner le dépôt
-
+Certaines fonctionnalités dépendent de la disponibilité d’Apple Intelligence, de HealthKit ou des autorisations accordées sur l’appareil.

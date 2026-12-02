@@ -1,0 +1,828 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "— %@" : {
+
+    },
+    "\"%@\"" : {
+
+    },
+    "#%@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "#%@"
+          }
+        }
+      }
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld"
+          }
+        }
+      }
+    },
+    "%lld / %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld / %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "%lld entrée%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld entrée%2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld entrée%2$@"
+          }
+        }
+      }
+    },
+    "%lld sur %lld apparition%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld sur %2$lld apparition%3$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld sur %2$lld apparition%3$@"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld%%"
+          }
+        }
+      }
+    },
+    "%lldx" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lldx"
+          }
+        }
+      }
+    },
+    "À propos" : {
+
+    },
+    "Accès Sécurisé" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Accès Sécurisé"
+          }
+        }
+      }
+    },
+    "Activer l'assistant" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Activer l'assistant"
+          }
+        }
+      }
+    },
+    "Afficher le mot de passe" : {
+
+    },
+    "Aidez-nous à continuer de développer Sentinelle et à offrir des outils pour le bien-être mental. Voici comment vous pouvez nous soutenir :" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aidez-nous à continuer de développer Sentinelle et à offrir des outils pour le bien-être mental. Voici comment vous pouvez nous soutenir :"
+          }
+        }
+      }
+    },
+    "Ajoutez Face ID, Touch ID ou un code numérique pour verrouiller l'app." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ajoutez Face ID, Touch ID ou un code numérique pour verrouiller l'app."
+          }
+        }
+      }
+    },
+    "Ajoutez un code local à 4 chiffres" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ajoutez un code local à 4 chiffres"
+          }
+        }
+      }
+    },
+    "Améliore la sensation tactile lors de l'utilisation des boutons et des menus." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Améliore la sensation tactile lors de l’utilisation des boutons et des menus."
+          }
+        }
+      }
+    },
+    "Annuler" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Annuler"
+          }
+        }
+      }
+    },
+    "Aperçu du thème" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aperçu du thème"
+          }
+        }
+      }
+    },
+    "Apparence" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apparence"
+          }
+        }
+      }
+    },
+    "Appuyez sur le bouton '+' pour commencer votre premier journal." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Appuyez sur le bouton « + » pour commencer votre premier journal."
+          }
+        }
+      }
+    },
+    "Assistant" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Assistant"
+          }
+        }
+      }
+    },
+    "Assistant de bien-être" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Assistant de bien-être"
+          }
+        }
+      }
+    },
+    "Astuce : insérez des mots-clés sous la forme #travail ou #famille dans vos entrées pour suivre les sujets qui reviennent." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Astuce : insérez des mots-clés sous la forme #travail ou #famille dans vos entrées pour suivre les sujets qui reviennent."
+          }
+        }
+      }
+    },
+    "Aucun thème ne ressort encore sur cette période." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aucun thème ne ressort encore sur cette période."
+          }
+        }
+      }
+    },
+    "Aucune capsule" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aucune capsule"
+          }
+        }
+      }
+    },
+    "Aucune corrélation pour l'instant." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aucune corrélation pour l’instant."
+          }
+        }
+      }
+    },
+    "Aucune suggestion à proposer pour le moment." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aucune suggestion à proposer pour le moment."
+          }
+        }
+      }
+    },
+    "Authentification" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Authentification"
+          }
+        }
+      }
+    },
+    "Bien-être" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bien-être"
+          }
+        }
+      }
+    },
+    "Capsule" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Capsule"
+          }
+        }
+      }
+    },
+    "Capsule Ouverte" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Capsule Ouverte"
+          }
+        }
+      }
+    },
+    "Capsule scellée" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Capsule scellée"
+          }
+        }
+      }
+    },
+    "Capsule Temporelle" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Capsule Temporelle"
+          }
+        }
+      }
+    },
+    "Capsules" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Capsules"
+          }
+        }
+      }
+    },
+    "Catégorie: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Catégorie: %@"
+          }
+        }
+      }
+    },
+    "Ce message a été écrit pour votre futur vous. Il ne pourra être révélé que le :" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ce message a été écrit pour votre futur vous. Il ne pourra être révélé que le :"
+          }
+        }
+      }
+    },
+    "Code à 4 chiffres actif" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Code à 4 chiffres actif"
+          }
+        }
+      }
+    },
+    "Code numérique" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Code numérique"
+          }
+        }
+      }
+    },
+    "Commencer à écrire..." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Commencer à écrire..."
+          }
+        }
+      }
+    },
+    "Commencer mon parcours" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Commencer mon parcours"
+          }
+        }
+      }
+    },
+    "Comment vous sentez-vous ?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Comment vous sentez-vous ?"
+          }
+        }
+      }
+    },
+    "Confidentialité" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Confidentialité"
+          }
+        }
+      }
+    },
+    "Configurez comment Sentinelle doit vous accompagner dans votre routine." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Configurez comment Sentinelle doit vous accompagner dans votre routine."
+          }
+        }
+      }
+    },
+    "Couleur d'accentuation" : {
+
+    },
+    "CRÉÉE LE" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CRÉÉE LE"
+          }
+        }
+      }
+    },
+    "Créer le:" : {
+
+    },
+    "Créez votre premier message pour le futur en appuyant sur le bouton +." : {
+
+    },
+    "Date de réouverture" : {
+
+    },
+    "Découvrez comment l'écriture peut transformer votre bien-être émotionnel." : {
+
+    },
+    "Dernière mise à jour : 31 août 2026" : {
+
+    },
+    "Des questions ?" : {
+
+    },
+    "Détails" : {
+
+    },
+    "Développeur iOS & Créateur de Sentinelle" : {
+
+    },
+    "Déverrouillage biométrique" : {
+
+    },
+    "Déverrouillage..." : {
+
+    },
+    "Déverrouiller" : {
+
+    },
+    "Écrivez à votre futur vous.\nCe message restera scellé jusqu'à la date choisie." : {
+
+    },
+    "Entrez votre code pour accéder à vos journaux." : {
+
+    },
+    "Erreur" : {
+
+    },
+    "Face ID / Touch ID" : {
+
+    },
+    "Fermer" : {
+
+    },
+    "Filtre" : {
+
+    },
+    "Fonctionnalités avancées" : {
+
+    },
+    "Fonds d'écran" : {
+
+    },
+    "Hello" : {
+
+    },
+    "Humeur principale" : {
+
+    },
+    "Jour" : {
+
+    },
+    "Journal Sécurisé" : {
+
+    },
+    "L'accès à vos pensées est protégé par vos réglages biométriques et votre code local." : {
+
+    },
+    "L'approche Sentinelle" : {
+
+    },
+    "La capsule temporelle est un espace unique où vous pouvez écrire un message pour votre futur vous. Partagez vos pensées, vos rêves ou même vos défis du moment, et fixez une date pour rouvrir cette capsule. À la date choisie, vous recevrez votre message, comme une lettre venue du passé. " : {
+
+    },
+    "La reformulation reste à titre indicatif et n'est jamais appliquée sans votre validation." : {
+
+    },
+    "Le code numérique sert aussi de secours si Face ID ou Touch ID n'est pas disponible." : {
+
+    },
+    "Le code sera demandé pour déverrouiller Sentinelle." : {
+
+    },
+    "Le design est l'ambassadeur silencieux de votre marque." : {
+
+    },
+    "Ma pensée du jour" : {
+
+    },
+    "Masquer le mot de passe" : {
+
+    },
+    "Mes Capsules" : {
+
+    },
+    "Message du passé" : {
+
+    },
+    "Modifier" : {
+
+    },
+    "Modifier le code" : {
+
+    },
+    "Mon Journal" : {
+
+    },
+    "Mot de passe oublié ?" : {
+
+    },
+    "Nom: %@" : {
+
+    },
+    "Notifications" : {
+
+    },
+    "Nous soutenir" : {
+
+    },
+    "OK" : {
+
+    },
+    "Ouvrir la Capsule Temporelle" : {
+
+    },
+    "Partagez Noctis avec vos proches" : {
+
+    },
+    "Pas encore assez d'humeurs renseignées sur cette période." : {
+
+    },
+    "Pas encore assez de jours différents pour tracer une évolution." : {
+
+    },
+    "Patience..." : {
+
+    },
+    "Période" : {
+
+    },
+    "Période d'analyse" : {
+
+    },
+    "Photo du journal" : {
+
+    },
+    "Politique de confidentialité" : {
+
+    },
+    "Pourquoi utiliser un journal d'émotions ?" : {
+
+    },
+    "Préférences" : {
+
+    },
+    "Préférer l'analyse locale uniquement" : {
+
+    },
+    "Prévue pour le" : {
+
+    },
+    "Proposition" : {
+
+    },
+    "Protection inactive" : {
+
+    },
+    "Qu'est ce que c'est ?" : {
+
+    },
+    "Rappel quotidien" : {
+
+    },
+    "Rechercher dans mes pensées..." : {
+
+    },
+    "Réessayer" : {
+
+    },
+    "Réessayer avec Face ID / Touch ID" : {
+
+    },
+    "Refermer pour plus tard" : {
+
+    },
+    "Reformulation" : {
+
+    },
+    "Reformulations apaisantes" : {
+
+    },
+    "Reformulations, suggestions et synthèses douces." : {
+
+    },
+    "Reformuler en plus doux" : {
+
+    },
+    "Réglages" : {
+
+    },
+    "Régularité %lld pour cent" : {
+
+    },
+    "Retour" : {
+
+    },
+    "Retour haptique" : {
+
+    },
+    "Saisissez les informations associées à votre compte." : {
+
+    },
+    "Scellage en cours..." : {
+
+    },
+    "Sceller la Capsule" : {
+
+    },
+    "Se connecter" : {
+
+    },
+    "Se déconnecter" : {
+
+    },
+    "Se déconnecter ?" : {
+
+    },
+    "Sébastien" : {
+
+    },
+    "Sébastien DAGUIN Group s'engage à protéger votre jardin secret numérique. Contactez-nous pour toute précision." : {
+
+    },
+    "Sécurité" : {
+
+    },
+    "SENTINELLE" : {
+
+    },
+    "Si un compte correspond à cette adresse, vous recevrez un e-mail. Pensez à vérifier vos courriers indésirables." : {
+
+    },
+    "Soutenir le projet" : {
+
+    },
+    "Souvent associé à %@" : {
+
+    },
+    "Style visuel" : {
+
+    },
+    "Suggestions de réflexion" : {
+
+    },
+    "Supprimer" : {
+
+    },
+    "Supprimer le code numérique ?" : {
+
+    },
+    "Synthèses de tendances" : {
+
+    },
+    "Tendances" : {
+
+    },
+    "Tester la notification" : {
+
+    },
+    "Tester les fonctionnalitées de Noctis avant tout le monde." : {
+
+    },
+    "Titre" : {
+
+    },
+    "Une lecture douce de votre période" : {
+
+    },
+    "Utiliser cette reformulation" : {
+
+    },
+    "Utiliser le code numérique" : {
+
+    },
+    "Utiliser les fonctionnalités intelligentes avancées" : {
+
+    },
+    "Version" : {
+
+    },
+    "Version 1.0 • Fait avec ❤️" : {
+
+    },
+    "Veuillez déverrouiller pour accéder à vos journaux." : {
+
+    },
+    "Visiter mon portfolio" : {
+
+    },
+    "Vos données sont cryptées localement" : {
+
+    },
+    "Votre journal reste privé et protégé" : {
+
+    },
+    "Votre message" : {
+
+    },
+    "Votre texte" : {
+
+    },
+    "Votre vie privée avant tout" : {
+
+    },
+    "Votre voyage intérieur" : {
+
+    },
+    "Vous avez écrit %lld jour%@ sur les %lld derniers jours." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Vous avez écrit %1$lld jour%2$@ sur les %3$lld derniers jours."
+          }
+        }
+      }
+    },
+    "Vous devrez saisir de nouveau vos identifiants pour accéder à votre compte." : {
+
+    },
+    "Vous pourrez toujours réactiver un code plus tard depuis cet écran." : {
+
+    }
+  },
+  "version" : "1.3"
+}
