@@ -18,10 +18,11 @@ struct JournalRow: View {
     var body: some View {
         let moments = journal.moments
         let media = journal.mediaPhotos
-        let hasCarousel = !media.isEmpty || !moments.isEmpty
+        let carouselMoments = moments.filter { $0.kind != .song }
+        let hasCarousel = !media.isEmpty || !carouselMoments.isEmpty
         VStack(spacing: 0) {
             if hasCarousel {
-                JournalPhotoCarousel(photos: media, moments: moments)
+                JournalPhotoCarousel(photos: media, moments: carouselMoments)
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                     .padding(8)
             }
